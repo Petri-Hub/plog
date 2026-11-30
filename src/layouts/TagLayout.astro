@@ -28,11 +28,12 @@ const alternates: AlternateLanguageLinks = {
 }
 
 const hashtag = `#${tag}`
+const title = strings.tag.title.replace('{tag}', hashtag)
 const otherTags = tags.filter((entry) => entry.tag !== tag)
 ---
 
 <BaseLayout
-  title={strings.tag.title.replace('{tag}', hashtag)}
+  title={title}
   description={strings.tag.description.replace('{tag}', hashtag)}
   alternates={alternates}
   searchPosts={searchPosts}
@@ -43,7 +44,7 @@ const otherTags = tags.filter((entry) => entry.tag !== tag)
     homeUrl={getRelativeLocaleUrl(language)}
     strings={strings.tag}
   />
-  <TagPostList posts={posts} language={language} />
+  <TagPostList title={title} posts={posts} language={language} />
   {otherTags.length > 0 && (
     <Section id="other-tags" title={strings.tag.others}>
       <TagChips

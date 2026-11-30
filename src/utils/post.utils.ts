@@ -49,7 +49,7 @@ export const toTagCounts = (posts: Post[]): TagCount[] => {
   const counts = new Map<string, number>()
 
   for (const { data } of posts) {
-    for (const tag of data.tags) {
+    for (const tag of new Set(data.tags)) {
       counts.set(tag, (counts.get(tag) ?? 0) + 1)
     }
   }

@@ -6,14 +6,16 @@ import type { Language } from '@/types/language.types'
 import { toLocalizedDate } from '@/utils/date.utils'
 
 type Props = {
+  title: string
   posts: Post[]
   language: Language
 }
 
-const { posts, language } = Astro.props
+const { title, posts, language } = Astro.props
 ---
 
 <Column>
+  <h2 class="sr-only">{title}</h2>
   <ul class="rows">
     {posts.map((post) => (
       <PostRow

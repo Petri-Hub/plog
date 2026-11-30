@@ -7,6 +7,7 @@ import Footer from '@/components/shared/Footer.astro'
 import Header from '@/components/shared/Header.astro'
 import RoughFilter from '@/components/shared/RoughFilter.astro'
 import Sheet from '@/components/shared/Sheet.astro'
+import Sounds from '@/components/shared/Sounds.astro'
 import { getStrings } from '@/i18n/strings'
 import '@/styles/tokens.css'
 import '@/styles/base.css'
@@ -84,6 +85,7 @@ const rssUrl = getRelativeLocaleUrl(language, 'rss.xml')
   </head>
   <body>
     <RoughFilter />
+    <Sounds />
     <Desk language={language} isCleared={isDeskCleared} strings={strings.desk} />
     <slot name="desk" />
     <Sheet>

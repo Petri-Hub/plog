@@ -1,0 +1,44 @@
+<script>
+  import { handleUserGesture, playClick, playHover } from '@/sound/sound.engine'
+
+  const interactive = 'a[href], button:not(:disabled), [role="option"], summary'
+
+  const getInteractive = (event: Event): Element | null => {
+    return event.target instanceof Element ? event.target.closest(interactive) : null
+  }
+
+  const handlePointerDown = (event: PointerEvent): void => {
+    handleUserGesture()
+
+    if (event.button === 0 && getInteractive(event)) {
+      playClick()
+    }
+  }
+
+  const handleClick = (event: MouseEvent): void => {
+    if (event.detail === 0 && getInteractive(event)) {
+      playClick()
+    }
+  }
+
+  const handlePointerOver = (event: PointerEvent): void => {
+    const target = getInteractive(event)
+
+    if (event.pointerType !== 'mouse' || !target || target.closest('[data-quiet]')) {
+      return
+    }
+
+    if (event.relatedTarget instanceof Node && target.contains(event.relatedTarget)) {
+      return
+    }
+
+    const row = target.closest('li') ?? target
+
+    playHover(Array.from(row.parentElement?.children ?? []).indexOf(row))
+  }
+
+  document.addEventListener('pointerdown', handlePointerDown, { capture: true, passive: true })
+  document.addEventListener('keydown', handleUserGesture, { capture: true, passive: true })
+  document.addEventListener('click', handleClick, { capture: true, passive: true })
+  document.addEventListener('pointerover', handlePointerOver, { passive: true })
+</script>

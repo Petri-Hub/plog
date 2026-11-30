@@ -27,5 +27,6 @@ Posts need comments, and the site is static on Vercel with no server of its own 
 - The wobble and the site's sounds do not reach inside an iframe, and a click in the comments makes no click sound.
 - Local previews show the unstyled widget, because the browser will not load a theme from `localhost` into the `giscus.app` frame. Setting `PUBLIC_GISCUS_THEME_ORIGIN` to a public HTTPS address that serves `public/` with an `Access-Control-Allow-Origin` header fixes that. A tunnel alone is not enough, because it does not add the header.
 - The thread lookup is strict: Giscus finds a post's discussion by the hash of its title, so a post named `posts/dns` can never pick up the thread of `posts/dns-cache`. Discussions Giscus creates carry that hash on their own.
+- A post's comments belong to its slug. Renaming a slug leaves its Discussion behind under the old name, so rename the Discussion on GitHub in the same change, and never reuse a slug for a different post.
 - Any site can embed these discussions, because `giscus.json` does not restrict origins. Adding `origins` there would stop that, and would also stop Vercel previews and tunnels from showing comments.
 - Comments are Discussions in a public repository, so anyone can read them on GitHub, and deleting one there removes it from the site.

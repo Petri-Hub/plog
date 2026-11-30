@@ -43,7 +43,6 @@ type NotebookPage = {
   duration: number
 }
 
-const pentatonicSteps = [-5, -3, 0, 2, 4, 7]
 const masterVolume = 0.22
 const paperVolume = 0.5
 const noiseSeconds = 0.6
@@ -53,10 +52,6 @@ let lastPaperSound = -1
 
 const between = (min: number, max: number): number => {
   return min + Math.random() * (max - min)
-}
-
-const toPentatonicRatio = (index: number): number => {
-  return 2 ** (pentatonicSteps[Math.abs(index) % pentatonicSteps.length] / 12)
 }
 
 const createNoiseBuffer = (context: AudioContext, toSample: (index: number) => number) => {
@@ -305,31 +300,6 @@ export const playClick = (): void => {
     peak: 0.028,
     duration: 0.008,
     delay: 0.11,
-  })
-}
-
-export const playHover = (index: number): void => {
-  const running = getRunningEngine()
-
-  if (!running) {
-    return
-  }
-
-  const ratio = toPentatonicRatio(index)
-
-  playTone(running, {
-    from: 263 * ratio,
-    to: 235 * ratio,
-    peak: 1,
-    attack: 0.002,
-    duration: 0.04,
-  })
-  playTone(running, {
-    from: 425 * ratio,
-    to: 400 * ratio,
-    peak: 0.4,
-    attack: 0.002,
-    duration: 0.025,
   })
 }
 

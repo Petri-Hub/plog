@@ -165,7 +165,7 @@ pnpm dev
 - ✅ Rules for coding agents on components and styles, ahead of the visual design
 - ✅ Light and dark modes for reading at night, following the system until the reader picks one
 - ✅ The search as an accessible dialog in the header of every page, with ranked and highlighted matches
-- ✅ Sounds synthesized in the browser: paper, click and hover
+- ✅ Sounds synthesized in the browser: paper and click
 
 ### Open
 

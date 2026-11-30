@@ -56,7 +56,7 @@ const tldrUrl = `https://claude.ai/new?q=${encodeURIComponent(tldrPrompt)}`
     <Column>
       <PostTldr url={tldrUrl} strings={strings.post} />
       <PostContents sections={sections} strings={strings.post} />
-      <div class="prose" data-quiet>
+      <div class="prose">
         <slot />
       </div>
       <PostCodeCopy />

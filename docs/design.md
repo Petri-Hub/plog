@@ -32,7 +32,7 @@ These rules apply to every page and every new piece of interface.
 7. **One of everything.** One content column, one card style, one section pattern, one list-row pattern and one chip style, reused everywhere. A new pattern is discussed before it is built, as the repository's rules require.
 8. **Reading is calm.** On a post page, the desk clears and only reading aids stay. Effects never move text the reader is reading.
 9. **Humor lives at the edges.** Jokes belong on desk papers, sticky notes, empty states and small handwritten notes. Navigation, buttons and headings stay plain and clear.
-10. **Motion and sound have a physical reason.** Paper slides, nudges and rustles; buttons click; hovering taps softly. Nothing animates or sounds without a reason the metaphor explains.
+10. **Motion and sound have a physical reason.** Paper slides, nudges and rustles; buttons click. Nothing animates or sounds without a reason the metaphor explains.
 11. **Accessibility is part of the design.** Lighthouse holds accessibility, best practices and SEO at 100. Every control is reachable by keyboard with a visible dashed focus outline. Text keeps a contrast of at least about 5.5:1 for muted text, and much more for body text. Reduced motion is respected. Decoration is hidden from screen readers.
 12. **Simple to maintain.** Prefer an effect that can be expressed once and reused over one-off flourishes. If a detail would need custom work on every page, it probably does not belong.
 
@@ -264,13 +264,12 @@ The desk is where the blog's personality lives. It is decoration only, visible f
 
 All sounds are synthesized in the browser; there are no sound files. The volume is low, and sound starts only after the visitor's first click or key press, as browsers require.
 
-| Moment                       | Sound                                                                                                                                                               |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Clicking anywhere            | "Mouse click": a dry, bright click like a mouse switch, about 12ms long, with a faint release click 0.11s later. Keyboard activation clicks too.                    |
-| Hovering a link, card or row | "Soft tap": a dull, low tap of about 260Hz and 25ms. Its pitch follows a pentatonic scale along a list, so moving down a list plays a gentle scale.                 |
-| Paper moving                 | A random pick from the paper mix (a notebook page, a quick page, a spiral-bound page, a sheet sliding over another), never the same twice in a row, at half volume. |
+| Moment            | Sound                                                                                                                                                               |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Clicking anywhere | "Mouse click": a dry, bright click like a mouse switch, about 12ms long, with a faint release click 0.11s later. Keyboard activation clicks too.                    |
+| Paper moving      | A random pick from the paper mix (a notebook page, a quick page, a spiral-bound page, a sheet sliding over another), never the same twice in a row, at half volume. |
 
-There is no sound on scrolling, on page load or in the draft's own controls, and no sound toggle on the page. Links inside post and About text stay silent on hover, so reading is not ticked at, and the paper sounds follow reduced motion because they go with paper that moves.
+There is no sound on scrolling, on page load or in the draft's own controls, and no sound toggle on the page. The paper sounds follow reduced motion because they go with paper that moves.
 
 ### Motion
 
@@ -324,25 +323,25 @@ The link can be built for each post and language when the site is built. Caveats
 
 Recorded so nobody spends time on them again without a new reason.
 
-| Idea                                                                           | Outcome                                                                                |
-| ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------- |
-| Pixel art and dithered textures as the main style                              | The paper direction was chosen instead.                                                |
-| Sans-serif titles                                                              | The serif stays.                                                                       |
-| Buttons in the hero (boxed buttons, handwritten links, RSS, the Ctrl K hint)   | All removed; the hero has no actions.                                                  |
-| Archive rows aligned into shared columns                                       | Reverted.                                                                              |
-| Other dark palettes (blueprint navy, chalkboard, lamplight, carbon, cyanotype) | Graphite chosen.                                                                       |
-| Muting desk papers to grey or soft tones, with a gap around the sheet          | Felt lifeless; reverted. Fewer papers is the preferred fix if the desk gets busy.      |
-| Papers reacting to the pointer from a distance                                 | Hover only.                                                                            |
-| Other paper, click and hover sounds                                            | Paper mix kept; the clicky pen and pencil tick gave way to a mouse click and soft tap. |
-| A sound on/off button                                                          | Removed; the browser's tab mute is enough.                                             |
-| Tinted bands behind the hero or the post title                                 | Removed; bands are only for boards.                                                    |
-| Grain variations (coarse, specks, fibers, mottled, halftone, cardboard)        | Fine grain kept.                                                                       |
-| A dithered gradient behind post titles                                         | Removed.                                                                               |
-| Titles morphing between pages                                                  | Removed; crossfade only.                                                               |
-| Footnotes in the margin                                                        | Not supported by Astro's Markdown; footnotes stay at the end of the post.              |
-| Tag chips above the post list                                                  | Moved to the end.                                                                      |
-| Flat comments without cards, and reactions beside the comments title           | Reverted to cards and a single toolbar row.                                            |
-| A sign-off line at the end of posts                                            | Removed.                                                                               |
+| Idea                                                                           | Outcome                                                                                                  |
+| ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
+| Pixel art and dithered textures as the main style                              | The paper direction was chosen instead.                                                                  |
+| Sans-serif titles                                                              | The serif stays.                                                                                         |
+| Buttons in the hero (boxed buttons, handwritten links, RSS, the Ctrl K hint)   | All removed; the hero has no actions.                                                                    |
+| Archive rows aligned into shared columns                                       | Reverted.                                                                                                |
+| Other dark palettes (blueprint navy, chalkboard, lamplight, carbon, cyanotype) | Graphite chosen.                                                                                         |
+| Muting desk papers to grey or soft tones, with a gap around the sheet          | Felt lifeless; reverted. Fewer papers is the preferred fix if the desk gets busy.                        |
+| Papers reacting to the pointer from a distance                                 | Hover only.                                                                                              |
+| Other paper and click sounds, a hover sound                                    | Paper mix kept; the clicky pen gave way to a mouse click, and a soft tap on hover was tried and removed. |
+| A sound on/off button                                                          | Removed; the browser's tab mute is enough.                                                               |
+| Tinted bands behind the hero or the post title                                 | Removed; bands are only for boards.                                                                      |
+| Grain variations (coarse, specks, fibers, mottled, halftone, cardboard)        | Fine grain kept.                                                                                         |
+| A dithered gradient behind post titles                                         | Removed.                                                                                                 |
+| Titles morphing between pages                                                  | Removed; crossfade only.                                                                                 |
+| Footnotes in the margin                                                        | Not supported by Astro's Markdown; footnotes stay at the end of the post.                                |
+| Tag chips above the post list                                                  | Moved to the end.                                                                                        |
+| Flat comments without cards, and reactions beside the comments title           | Reverted to cards and a single toolbar row.                                                              |
+| A sign-off line at the end of posts                                            | Removed.                                                                                                 |
 
 ## 14. Open questions
 

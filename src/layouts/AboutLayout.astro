@@ -38,8 +38,17 @@ const alternates: AlternateLanguageLinks = {
       <p>{strings.about.why}</p>
       <h2>{strings.about.nowTitle}</h2>
       <p>{strings.about.now}</p>
-      <h2>{strings.about.topicsTitle}</h2>
-      <TagChips tags={tags} language={language} label={strings.tags.label} strings={strings.tags} />
+      {tags.length > 0 && (
+        <>
+          <h2>{strings.about.topicsTitle}</h2>
+          <TagChips
+            tags={tags}
+            language={language}
+            label={strings.tags.label}
+            strings={strings.tags}
+          />
+        </>
+      )}
       <h2>{strings.about.elsewhereTitle}</h2>
       <ul>
         <li>

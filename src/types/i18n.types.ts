@@ -15,11 +15,16 @@ export type Strings = {
     subtitle: string
     language: string
     theme: string
+    about: string
+    home: string
+    menu: string
+    close: string
   }
   footer: {
     tagline: string
     blog: string
     home: string
+    about: string
     sitemap: string
     elsewhere: string
     portfolio: string
@@ -142,6 +147,21 @@ export type Strings = {
     keepReadingNote: string
     newer: string
     older: string
+  }
+  about: {
+    title: string
+    description: string
+    back: string
+    kicker: string
+    heading: string
+    lede: string
+    whyTitle: string
+    why: string
+    nowTitle: string
+    now: string
+    elsewhereTitle: string
+    colophonTitle: string
+    colophon: string
   }
   rss: {
     title: string

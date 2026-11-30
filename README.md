@@ -175,7 +175,7 @@ The comment widget needs its theme files from a public address, so a local page 
 - ✅ Code blocks in the site's colors, with a file label and a copy button
 - ✅ A contents card and a TL;DR note on the desk of every post
 - ✅ An About page and a full-screen menu on small screens
-- ✅ Eight sample posts in both languages
+- ✅ Sample posts in both languages to build the blog against, cleared before launch
 - ✅ A dark mode in Espresso brown
 - ✅ Comments with Giscus, one thread per post for both languages
 - ✅ Tag pages in both languages, with the tag chips on the home and About pages

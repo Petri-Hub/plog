@@ -1,6 +1,6 @@
 # 0022. Sounds are synthesized in the browser, from `src/sound/`
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-11-30
 
 ## Context

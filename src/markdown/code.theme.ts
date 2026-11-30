@@ -14,19 +14,22 @@ export const codeTheme: ShikiTheme = {
       settings: { foreground: 'var(--color-muted)', fontStyle: 'italic' },
     },
     {
-      scope: [
-        'keyword',
-        'storage',
-        'entity.name.tag',
-        'entity.name.function',
-        'support.function',
-        'support.type.property-name',
-      ],
-      settings: { foreground: 'var(--color-crimson)' },
+      scope: ['keyword', 'storage', 'entity.name.tag', 'constant'],
+      settings: { foreground: 'var(--color-code-keyword)' },
     },
     {
-      scope: ['string', 'constant', 'variable.parameter', 'entity.other.attribute-name'],
-      settings: { foreground: 'var(--color-blue)' },
+      scope: [
+        'entity.name.function',
+        'entity.name.type',
+        'support.function',
+        'support.type',
+        'entity.other.attribute-name',
+      ],
+      settings: { foreground: 'var(--color-code-function)' },
+    },
+    {
+      scope: ['string'],
+      settings: { foreground: 'var(--color-code-string)' },
     },
   ],
 }

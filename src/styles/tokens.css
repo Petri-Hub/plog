@@ -30,6 +30,10 @@
   --color-sticky-ink: light-dark(#3d3520, #e9e0c8);
   --color-sticky-red: light-dark(#a3172f, #ff8fa3);
 
+  --color-code-keyword: light-dark(#6a3d8f, #c9a8ec);
+  --color-code-function: light-dark(#1d6a72, #7fd0d6);
+  --color-code-string: light-dark(#9a4b2a, #e8a07e);
+
   --color-scrap-paper: light-dark(#f3ecdd, #18191b);
   --color-scrap-white: light-dark(#f8f4ea, #232427);
   --color-scrap-back: light-dark(#e9e0cd, #171819);

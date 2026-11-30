@@ -17,7 +17,7 @@ const notes = [
 
 <ul class="notes">
   {notes.map(({ title, text, status, color, tilt, isJoke }) => (
-    <li class="note" data-color={color} style={`--tilt: ${tilt}deg`}>
+    <li class="note" data-nudge data-color={color} style={`--tilt: ${tilt}deg`}>
       <h3 class="title">{title}</h3>
       <p class="text">{text}</p>
       <p class="status" data-joke={isJoke ? '' : undefined}>
@@ -58,7 +58,11 @@ const notes = [
       4px 12px 18px -12px var(--color-shadow-paper);
     color: var(--color-sticky-ink);
     font-family: var(--font-hand);
-    rotate: var(--tilt);
+    translate: var(--dx, 0px) var(--dy, 0px);
+    rotate: calc(var(--tilt) + var(--dr, 0deg));
+    transition:
+      translate 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.2),
+      rotate 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.2);
 
     &::after {
       content: '';

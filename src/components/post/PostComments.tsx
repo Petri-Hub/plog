@@ -52,6 +52,7 @@ export const PostComments = ({ term, language, themes }: Props) => {
           categoryId="DIC_kwDOVzwEpc4DMVsc"
           mapping="specific"
           term={term}
+          strict="1"
           reactionsEnabled="1"
           emitMetadata="0"
           inputPosition="top"

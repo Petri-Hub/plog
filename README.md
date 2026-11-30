@@ -134,7 +134,7 @@ pnpm dev
 
 ### Comments
 
-The comment widget needs its theme files from a public address, so a local page shows it unstyled. To preview the real look, serve `public/` over HTTPS (for example with a Cloudflare quick tunnel) and start the dev server with `PUBLIC_GISCUS_THEME_ORIGIN` set to that address.
+The comment widget needs its theme files from a public address, so a local page shows it unstyled. To preview the real look, serve `public/` over HTTPS and start the dev server with `PUBLIC_GISCUS_THEME_ORIGIN` set to that address. The server must also send an `Access-Control-Allow-Origin: *` header, which `vercel.json` does in production but a tunnel does not add by itself. For example, run a small static server that adds the header and put a Cloudflare quick tunnel in front of it.
 
 ### Commands
 

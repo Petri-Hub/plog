@@ -87,7 +87,8 @@ main .gsc-loading-image {
 }
 
 /* One header row: the reactions on the left and the newest/oldest switch on the right.
-   The comment count stays in the page for screen readers but is not shown. */
+   The linked comment count stays in the page for screen readers but is not shown. A message without
+   a link (an error, or "0 comments") stays visible on its own line below the row. */
 main .gsc-main {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -96,7 +97,8 @@ main .gsc-main {
 }
 
 main .gsc-comments,
-main .gsc-header {
+main .gsc-header,
+main .gsc-left-header {
   display: contents;
 }
 
@@ -104,13 +106,25 @@ main .gsc-comments > :not(.gsc-header) {
   grid-column: 1 / -1;
 }
 
-main .gsc-left-header,
+main .gsc-left-header > :not(.gsc-comments-count) {
+  display: none;
+}
+
+main .gsc-comments-count:has(a),
 main .gsc-reactions-count {
   position: absolute;
   width: 1px;
   height: 1px;
   overflow: hidden;
   clip: rect(0 0 0 0);
+}
+
+main .gsc-comments-count:not(:has(a)) {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  margin: 0;
+  color: #9f9384;
+  font-size: 0.95rem;
 }
 
 main .gsc-reactions {

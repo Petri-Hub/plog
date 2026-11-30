@@ -76,62 +76,62 @@ Typical spacing is about 2.75rem above the content and 3.25rem below. The end of
 
 ## 4. Color
 
-Dark mode is **Graphite**: it changes the surfaces and keeps the roles. Every color is used through its role, never directly.
+Dark mode is **Espresso**: a dark coffee brown with clay red and a dusty blue. It changes the surfaces and keeps the roles. Every color is used through its role, never directly.
 
-| Role           | Light                                 | Dark (Graphite)              | Used for                                      |
-| -------------- | ------------------------------------- | ---------------------------- | --------------------------------------------- |
-| Paper          | `#f5efe3`                             | `#1c1d1f`                    | The sheet                                     |
-| Raised paper   | `#fbf8f1`                             | `#232427`                    | Cards, inputs, chips, code blocks             |
-| Desk           | `#ece4d4`                             | `#141516`                    | Everything around the sheet                   |
-| Ink            | `#211e1a`                             | `#eee8dc`                    | Section titles, strong text                   |
-| Body           | `#46413a`                             | `#cfc8bb`                    | Reading text                                  |
-| Muted          | `#6b645a`                             | `#a49d90`                    | Descriptions, secondary text, separators      |
-| Crimson        | `#a3172f`                             | `#f2728a`                    | Logo, post and card titles, emphasis, hover   |
-| Blue           | `#24539e`                             | `#86aef0`                    | Handwritten notes, links, meta, guides, focus |
-| Guide line     | Blue at 45%                           | Blue at 45%                  | Dashed lines and borders                      |
-| Inset band     | Kraft: `#b08a5a` mixed 13% into paper | `#16181a`, a deeper graphite | "Coming up" and the comments section          |
-| Hatched shadow | Crimson at 40%                        | Crimson at 40%               | Diagonal lines under cards                    |
-| Shadow         | `#3b2a12` at 10%                      | Black at 35%                 | The sheet's shadow on the desk                |
-| Paper shadow   | `#3b2a12` at 24%                      | Black at 60%                 | Sticky notes and loose papers                 |
-| Code keyword   | `#6a3d8f`, plum                       | `#c9a8ec`                    | Keywords, tags and constants in code blocks   |
-| Code function  | `#1d6a72`, teal                       | `#7fd0d6`                    | Functions, types and attribute names in code  |
-| Code string    | `#9a4b2a`, terracotta                 | `#e8a07e`                    | Strings in code blocks                        |
+| Role           | Light                                 | Dark (Espresso)           | Used for                                      |
+| -------------- | ------------------------------------- | ------------------------- | --------------------------------------------- |
+| Paper          | `#f5efe3`                             | `#231e1b`                 | The sheet                                     |
+| Raised paper   | `#fbf8f1`                             | `#2b2522`                 | Cards, inputs, chips, code blocks             |
+| Desk           | `#ece4d4`                             | `#191513`                 | Everything around the sheet                   |
+| Ink            | `#211e1a`                             | `#ece2d4`                 | Section titles, strong text                   |
+| Body           | `#46413a`                             | `#cbc0b1`                 | Reading text                                  |
+| Muted          | `#6b645a`                             | `#9f9384`                 | Descriptions, secondary text, separators      |
+| Crimson        | `#a3172f`                             | `#c98272`                 | Logo, post and card titles, emphasis, hover   |
+| Blue           | `#24539e`                             | `#8fa5be`                 | Handwritten notes, links, meta, guides, focus |
+| Guide line     | Blue at 45%                           | Blue at 45%               | Dashed lines and borders                      |
+| Inset band     | Kraft: `#b08a5a` mixed 13% into paper | `#1c1816`, a deeper brown | "Coming up" and the comments section          |
+| Hatched shadow | Crimson at 40%                        | Crimson at 40%            | Diagonal lines under cards                    |
+| Shadow         | `#3b2a12` at 10%                      | Black at 35%              | The sheet's shadow on the desk                |
+| Paper shadow   | `#3b2a12` at 24%                      | Black at 60%              | Sticky notes and loose papers                 |
+| Code keyword   | `#6a3d8f`, plum                       | `#bda5b8`                 | Keywords, tags and constants in code blocks   |
+| Code function  | `#1d6a72`, teal                       | `#8bb0a6`                 | Functions, types and attribute names in code  |
+| Code string    | `#9a4b2a`, terracotta                 | `#d4a373`                 | Strings in code blocks                        |
 
 Sticky notes come in four colors, and dark mode uses dim versions with light text. Their text uses the sticky ink, and the joke status uses the sticky red, which is lighter than the dark crimson so it keeps a 4.5:1 contrast on the dim notes:
 
 | Sticky | Light     | Dark      |
 | ------ | --------- | --------- |
-| Yellow | `#f1dc7a` | `#433e2a` |
-| Pink   | `#f0c3b9` | `#412f34` |
-| Mint   | `#cfe3bf` | `#2e3d35` |
-| Blue   | `#cfdff2` | `#313b4a` |
-| Ink    | `#3d3520` | `#e9e0c8` |
-| Red    | `#a3172f` | `#ff8fa3` |
+| Yellow | `#f1dc7a` | `#453c28` |
+| Pink   | `#f0c3b9` | `#432f2e` |
+| Mint   | `#cfe3bf` | `#323b2d` |
+| Blue   | `#cfdff2` | `#333a46` |
+| Ink    | `#3d3520` | `#eadfc6` |
+| Red    | `#a3172f` | `#e69b8a` |
 
 Desk papers have their own palette, named `scrap` in the tokens, so it never mixes with the colors that build the page. Sticky notes on the desk use the sticky colors above, and loose papers cast the paper shadow:
 
 | Scrap  | Light            | Dark             | Used for                                                |
 | ------ | ---------------- | ---------------- | ------------------------------------------------------- |
-| Paper  | `#f3ecdd`        | `#18191b`        | Loose front papers                                      |
-| White  | `#f8f4ea`        | `#232427`        | Index cards, slips, receipts, the certificate, calendar |
-| Back   | `#e9e0cd`        | `#171819`        | Back papers                                             |
-| Fold   | `#e2d9c6`        | `#141516`        | The folded corner                                       |
-| Pencil | `#4a443c`        | `#cfc8bb`        | Writing on front papers                                 |
-| Ink    | `#2f5fae`        | `#86aef0`        | Titles, sketches and checkboxes in blue pen             |
-| Faint  | `#6f675b`        | `#a49d90`        | Writing on back papers                                  |
-| Red    | Crimson at 85%   | Crimson at 85%   | Handwritten notes, circles and strikes in red pen       |
+| Paper  | `#f3ecdd`        | `#1e1a17`        | Loose front papers                                      |
+| White  | `#f8f4ea`        | `#2b2522`        | Index cards, slips, receipts, the certificate, calendar |
+| Back   | `#e9e0cd`        | `#1b1714`        | Back papers                                             |
+| Fold   | `#e2d9c6`        | `#191513`        | The folded corner                                       |
+| Pencil | `#4a443c`        | `#cbc0b1`        | Writing on front papers                                 |
+| Ink    | `#2f5fae`        | `#8fa5be`        | Titles, sketches and checkboxes in blue pen             |
+| Faint  | `#6f675b`        | `#9f9384`        | Writing on back papers                                  |
+| Red    | Crimson at 85%   | Crimson          | Handwritten notes, circles and strikes in red pen       |
 | Stamp  | Crimson at 75%   | Crimson at 75%   | The "works on my machine" stamp                         |
 | Margin | Crimson at 50%   | Crimson at 50%   | Margin lines and crossed-out items                      |
 | Line   | Blue at 24%      | Blue at 24%      | Ruled lines                                             |
 | Grid   | Blue at 16%      | Blue at 16%      | Graph paper                                             |
-| Tape   | `#e6d7ae` at 72% | `#86aef0` at 16% | Masking tape                                            |
+| Tape   | `#e6d7ae` at 72% | `#8fa5be` at 16% | Masking tape                                            |
 | Stain  | `#8a5a2b` at 38% | Black at 40%     | The coffee ring                                         |
 
-Writing on scrap papers keeps at least 4.5:1, except faint on back paper in light mode, which sits at 4.25:1 on purpose so the back layer recedes. Desk papers are hidden from screen readers.
+Red pen is full crimson in dark mode, because at 85% it fell below 4.5:1 on the white papers. Writing on scrap papers keeps at least 4.5:1, except faint on back paper in light mode, which sits at 4.25:1 on purpose so the back layer recedes. Desk papers are hidden from screen readers.
 
 Rules:
 
-- **Kraft is light mode only.** In dark mode a warm kraft clashes with graphite; the inset band becomes a slightly darker graphite instead, so it still reads as recessed.
+- **Kraft is light mode only.** In dark mode the inset band is a slightly deeper brown than the paper instead, so it still reads as recessed without adding a second hue.
 - **Inset bands are for boards, not titles.** A darker band reads as a recess, which suits a board that holds notes or comments, and works against a title that should feel like the front of the page.
 - **New colors need a role.** Adding a color means adding a role to this table, with a light and a dark value and a contrast check.
 
@@ -323,25 +323,25 @@ The link can be built for each post and language when the site is built. Caveats
 
 Recorded so nobody spends time on them again without a new reason.
 
-| Idea                                                                           | Outcome                                                                                                  |
-| ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
-| Pixel art and dithered textures as the main style                              | The paper direction was chosen instead.                                                                  |
-| Sans-serif titles                                                              | The serif stays.                                                                                         |
-| Buttons in the hero (boxed buttons, handwritten links, RSS, the Ctrl K hint)   | All removed; the hero has no actions.                                                                    |
-| Archive rows aligned into shared columns                                       | Reverted.                                                                                                |
-| Other dark palettes (blueprint navy, chalkboard, lamplight, carbon, cyanotype) | Graphite chosen.                                                                                         |
-| Muting desk papers to grey or soft tones, with a gap around the sheet          | Felt lifeless; reverted. Fewer papers is the preferred fix if the desk gets busy.                        |
-| Papers reacting to the pointer from a distance                                 | Hover only.                                                                                              |
-| Other paper and click sounds, a hover sound                                    | Paper mix kept; the clicky pen gave way to a mouse click, and a soft tap on hover was tried and removed. |
-| A sound on/off button                                                          | Removed; the browser's tab mute is enough.                                                               |
-| Tinted bands behind the hero or the post title                                 | Removed; bands are only for boards.                                                                      |
-| Grain variations (coarse, specks, fibers, mottled, halftone, cardboard)        | Fine grain kept.                                                                                         |
-| A dithered gradient behind post titles                                         | Removed.                                                                                                 |
-| Titles morphing between pages                                                  | Removed; crossfade only.                                                                                 |
-| Footnotes in the margin                                                        | Not supported by Astro's Markdown; footnotes stay at the end of the post.                                |
-| Tag chips above the post list                                                  | Moved to the end.                                                                                        |
-| Flat comments without cards, and reactions beside the comments title           | Reverted to cards and a single toolbar row.                                                              |
-| A sign-off line at the end of posts                                            | Removed.                                                                                                 |
+| Idea                                                                                                                               | Outcome                                                                                                  |
+| ---------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Pixel art and dithered textures as the main style                                                                                  | The paper direction was chosen instead.                                                                  |
+| Sans-serif titles                                                                                                                  | The serif stays.                                                                                         |
+| Buttons in the hero (boxed buttons, handwritten links, RSS, the Ctrl K hint)                                                       | All removed; the hero has no actions.                                                                    |
+| Archive rows aligned into shared columns                                                                                           | Reverted.                                                                                                |
+| Other dark palettes (graphite, blueprint navy, chalkboard, lamplight, carbon, cyanotype, plum night, slate dusk, moss, stone, fog) | Espresso chosen.                                                                                         |
+| Muting desk papers to grey or soft tones, with a gap around the sheet                                                              | Felt lifeless; reverted. Fewer papers is the preferred fix if the desk gets busy.                        |
+| Papers reacting to the pointer from a distance                                                                                     | Hover only.                                                                                              |
+| Other paper and click sounds, a hover sound                                                                                        | Paper mix kept; the clicky pen gave way to a mouse click, and a soft tap on hover was tried and removed. |
+| A sound on/off button                                                                                                              | Removed; the browser's tab mute is enough.                                                               |
+| Tinted bands behind the hero or the post title                                                                                     | Removed; bands are only for boards.                                                                      |
+| Grain variations (coarse, specks, fibers, mottled, halftone, cardboard)                                                            | Fine grain kept.                                                                                         |
+| A dithered gradient behind post titles                                                                                             | Removed.                                                                                                 |
+| Titles morphing between pages                                                                                                      | Removed; crossfade only.                                                                                 |
+| Footnotes in the margin                                                                                                            | Not supported by Astro's Markdown; footnotes stay at the end of the post.                                |
+| Tag chips above the post list                                                                                                      | Moved to the end.                                                                                        |
+| Flat comments without cards, and reactions beside the comments title                                                               | Reverted to cards and a single toolbar row.                                                              |
+| A sign-off line at the end of posts                                                                                                | Removed.                                                                                                 |
 
 ## 14. Open questions
 

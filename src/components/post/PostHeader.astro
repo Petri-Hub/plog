@@ -1,10 +1,11 @@
 ---
 import Column from '@/components/shared/Column.astro'
+import TagLinks from '@/components/shared/TagLinks.astro'
 import type { Post } from '@/types/content.types'
 import type { Strings } from '@/types/i18n.types'
 import type { Language } from '@/types/language.types'
 import { toLocalizedDate } from '@/utils/date.utils'
-import { toHashtags, toReadingMinutes } from '@/utils/post.utils'
+import { toReadingMinutes } from '@/utils/post.utils'
 
 type Props = {
   post: Post
@@ -28,7 +29,11 @@ const { title, description, date, tags } = post.data
       <span>
         {toReadingMinutes(post)} {strings.minutes}
       </span>
-      {tags.length > 0 && <span>{toHashtags(tags)}</span>}
+      {tags.length > 0 && (
+        <span>
+          <TagLinks tags={tags} language={language} />
+        </span>
+      )}
     </p>
     <h1 class="title">{title}</h1>
     <p class="summary">{description}</p>

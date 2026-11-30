@@ -1,0 +1,71 @@
+---
+import Column from '@/components/shared/Column.astro'
+import type { Strings } from '@/types/i18n.types'
+
+type Props = {
+  tag: string
+  count: number
+  homeUrl: string
+  strings: Strings['tag']
+}
+
+const { tag, count, homeUrl, strings } = Astro.props
+
+const summary = count === 1 ? strings.countOne : strings.countMany.replace('{count}', String(count))
+---
+
+<header class="header">
+  <Column>
+    <a class="back" href={homeUrl}>
+      <span aria-hidden="true">←</span> {strings.back}
+    </a>
+    <p class="kicker">{strings.kicker}</p>
+    <h1 class="title">#{tag}</h1>
+    <p class="summary">{summary}</p>
+  </Column>
+</header>
+
+<style>
+  .header {
+    padding-block: 2rem 2.25rem;
+    border-bottom: var(--line-guide);
+  }
+
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2.75rem;
+    margin-bottom: 1.5rem;
+    color: var(--color-blue);
+    font-family: var(--font-hand);
+    font-size: 1.05rem;
+    text-decoration: none;
+
+    &:hover {
+      color: var(--color-crimson);
+    }
+  }
+
+  .kicker {
+    margin: 0;
+    color: var(--color-blue);
+    font-family: var(--font-hand);
+    font-size: 1.05rem;
+    rotate: -2deg;
+    transform-origin: left;
+  }
+
+  .title {
+    margin: 0.5rem 0 0;
+    color: var(--color-crimson);
+    font-size: clamp(1.9rem, 4.2vw, 2.6rem);
+  }
+
+  .summary {
+    margin: 1rem 0 0;
+    color: var(--color-muted);
+    font-size: 1.1rem;
+    line-height: 1.55;
+  }
+</style>

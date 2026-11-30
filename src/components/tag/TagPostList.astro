@@ -1,0 +1,36 @@
+---
+import Column from '@/components/shared/Column.astro'
+import PostRow from '@/components/shared/PostRow.astro'
+import type { Post } from '@/types/content.types'
+import type { Language } from '@/types/language.types'
+import { toLocalizedDate } from '@/utils/date.utils'
+
+type Props = {
+  posts: Post[]
+  language: Language
+}
+
+const { posts, language } = Astro.props
+---
+
+<Column>
+  <ul class="rows">
+    {posts.map((post) => (
+      <PostRow
+        post={post}
+        language={language}
+        dateText={toLocalizedDate(post.data.date, language)}
+      />
+    ))}
+  </ul>
+</Column>
+
+<style>
+  .rows {
+    --date-width: 6.75rem;
+
+    margin: 0;
+    padding: 1.25rem 0 2.75rem;
+    list-style: none;
+  }
+</style>

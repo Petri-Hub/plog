@@ -1,8 +1,9 @@
 ---
 import AboutLayout from '@/layouts/AboutLayout.astro'
-import { getRecentPosts } from '@/contents/services/post.service'
+import { getRecentPosts, getTags } from '@/contents/services/post.service'
 
 const searchPosts = await getRecentPosts('pt-br')
+const tags = await getTags('pt-br')
 ---
 
-<AboutLayout searchPosts={searchPosts} />
+<AboutLayout searchPosts={searchPosts} tags={tags} />

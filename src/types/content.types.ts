@@ -6,3 +6,8 @@ export type AdjacentPosts = {
   newer: Post | undefined
   older: Post | undefined
 }
+
+export type TagCount = {
+  tag: string
+  count: number
+}

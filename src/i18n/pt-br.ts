@@ -165,6 +165,21 @@ export const ptBr: Strings = {
     newer: '← mais novo',
     older: 'mais antigo →',
   },
+  tags: {
+    label: 'Navegar por tag',
+    note: 'ou navegue por tag',
+    postOne: 'post',
+    postMany: 'posts',
+  },
+  tag: {
+    title: 'Posts com a tag {tag}',
+    description: 'Todos os posts com a tag {tag}, do mais novo ao mais antigo.',
+    back: 'todos os posts',
+    kicker: 'posts com a tag',
+    countOne: '1 post, do mais novo ao mais antigo',
+    countMany: '{count} posts, do mais novo ao mais antigo',
+    others: 'Outras tags',
+  },
   about: {
     title: 'Sobre',
     description: 'Quem escreve o PLOG e por que ele existe.',
@@ -176,6 +191,7 @@ export const ptBr: Strings = {
     why: 'O melhor jeito que conheço de aprender algo é explicando. Antes de escrever um conceito para outra pessoa, preciso entendê-lo, então cada post é o registro de algo que estudei bem o bastante para ensinar.',
     nowTitle: 'Agora',
     now: '[O que você está estudando ou construindo agora.]',
+    topicsTitle: 'Sobre o que eu escrevo',
     elsewhereTitle: 'Em outros lugares',
     colophonTitle: 'Colofão',
     colophon:

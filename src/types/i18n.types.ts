@@ -148,6 +148,21 @@ export type Strings = {
     newer: string
     older: string
   }
+  tags: {
+    label: string
+    note: string
+    postOne: string
+    postMany: string
+  }
+  tag: {
+    title: string
+    description: string
+    back: string
+    kicker: string
+    countOne: string
+    countMany: string
+    others: string
+  }
   about: {
     title: string
     description: string
@@ -159,6 +174,7 @@ export type Strings = {
     why: string
     nowTitle: string
     now: string
+    topicsTitle: string
     elsewhereTitle: string
     colophonTitle: string
     colophon: string

@@ -2,7 +2,8 @@
 import type { Post } from '@/types/content.types'
 import type { Language } from '@/types/language.types'
 import { toLocalizedDate } from '@/utils/date.utils'
-import { createUrlFromPostId, toHashtags } from '@/utils/post.utils'
+import { createUrlFromPostId } from '@/utils/post.utils'
+import TagLinks from './TagLinks.astro'
 
 type Props = {
   post: Post
@@ -19,7 +20,11 @@ const { title, description, date, tags } = post.data
   <p class="meta">
     {label && <span>{label}</span>}
     <time datetime={date.toISOString()}>{toLocalizedDate(date, language)}</time>
-    {tags.length > 0 && <span>{toHashtags(tags)}</span>}
+    {tags.length > 0 && (
+      <span>
+        <TagLinks tags={tags} language={language} />
+      </span>
+    )}
   </p>
   <h3 class="title">
     <a href={createUrlFromPostId(post.id)}>{title}</a>

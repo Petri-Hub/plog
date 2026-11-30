@@ -1,0 +1,76 @@
+---
+import type { TagCount } from '@/types/content.types'
+import type { Strings } from '@/types/i18n.types'
+import type { Language } from '@/types/language.types'
+import { createTagUrl } from '@/utils/post.utils'
+
+type Props = {
+  tags: TagCount[]
+  language: Language
+  label: string
+  note?: string
+  strings: Strings['tags']
+}
+
+const { tags, language, label, note, strings } = Astro.props
+---
+
+{note && <p class="note">{note}</p>}
+<ul class="chips" aria-label={label}>
+  {tags.map(({ tag, count }) => (
+    <li>
+      <a class="chip" href={createTagUrl(tag, language)}>
+        #{tag}
+        <span class="count">
+          {count}
+          <span class="sr-only"> {count === 1 ? strings.postOne : strings.postMany}</span>
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .note {
+    margin: 2.25rem 0 0.75rem;
+    color: var(--color-blue);
+    font-family: var(--font-hand);
+    font-size: 1.05rem;
+    rotate: -2deg;
+    transform-origin: left;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    min-height: 2.125rem;
+    padding: 0.2rem 0.75rem;
+    border: var(--line-guide);
+    border-radius: 999px;
+    color: var(--color-blue);
+    font-family: var(--font-hand);
+    font-size: 1rem;
+    text-decoration: none;
+
+    &:hover {
+      border-color: var(--color-crimson);
+      color: var(--color-crimson);
+    }
+  }
+
+  .count {
+    color: var(--color-muted);
+    font-family: var(--font-text);
+    font-size: 0.78rem;
+  }
+</style>

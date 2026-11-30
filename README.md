@@ -175,6 +175,7 @@ pnpm dev
 - ⬜ Comments that are easy for developers to read and write
 - ⬜ Analytics that show how the blog grows week over week
 - ⬜ A first post about who I am and what I do
+- ⬜ A rewrite of the site's copy, in both languages
 
 ## References
 

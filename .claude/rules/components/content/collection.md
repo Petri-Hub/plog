@@ -14,15 +14,15 @@ paths:
 
 ### ✅ Do
 
-| Rule                                  | Directive                                                                                                                                                                                                                       |
-| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Load one folder per entry**         | Load entries with `glob({ base: './src/contents/<collection>', pattern: '**/index.md' })` — each entry gets the id `<locale>/<slug>`, which routes, alternates and services all parse.                                          |
-| **Require every field**               | Declare every frontmatter field without `.optional()` or `.default()` — a missing field then fails the build instead of rendering an empty title or date.                                                                       |
-| **Coerce and constrain values**       | Use `z.coerce.date()` for dates and `z.string().lowercase()` for tags — frontmatter dates arrive as strings that services sort with `getTime()`, and lowercase tags match without normalizing.                                  |
-| **Link translations by reference**    | Type cross-locale links as `z.array(reference('posts')).min(2)` — each id becomes a typed reference to another entry, and the minimum makes every entry list both language versions.                                            |
-| **Import zod and loaders from Astro** | Import `z` from `astro/zod` and `glob` from `astro/loaders` — the schema then uses the same zod that Astro validates entries with.                                                                                              |
-| **Derive the entry type**             | Export `type Post = CollectionEntry<'posts'>` from `src/types/content.types.ts` with `import type` from `astro:content` — the type follows the schema, and the type-only import keeps `astro:content` out of the search island. |
-| **Give each collection a service**    | Add a `<domain>.service.ts` next to `post.service.ts` for every new collection — services are the only code that queries collections (ADR 0006).                                                                                |
+| Rule                                  | Directive                                                                                                                                                                                                                                                                 |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Load one folder per entry**         | Load entries with `glob({ base: './src/contents/<collection>', pattern: '**/index.md' })` — each entry gets the id `<locale>/<slug>`, which routes, alternates and services all parse.                                                                                    |
+| **Require every field**               | Declare every frontmatter field without `.optional()` or `.default()` — a missing field then fails the build instead of rendering an empty title or date.                                                                                                                 |
+| **Coerce and constrain values**       | Use `z.coerce.date()` for dates and a lowercase-and-hyphens `z.string().regex()` for tags — frontmatter dates arrive as strings that services sort with `getTime()`, and tags are the URL segments of the tag pages, so one that isn't a plain slug would break its page. |
+| **Link translations by reference**    | Type cross-locale links as `z.array(reference('posts')).min(2)` — each id becomes a typed reference to another entry, and the minimum makes every entry list both language versions.                                                                                      |
+| **Import zod and loaders from Astro** | Import `z` from `astro/zod` and `glob` from `astro/loaders` — the schema then uses the same zod that Astro validates entries with.                                                                                                                                        |
+| **Derive the entry type**             | Export `type Post = CollectionEntry<'posts'>` from `src/types/content.types.ts` with `import type` from `astro:content` — the type follows the schema, and the type-only import keeps `astro:content` out of the search island.                                           |
+| **Give each collection a service**    | Add a `<domain>.service.ts` next to `post.service.ts` for every new collection — services are the only code that queries collections (ADR 0006).                                                                                                                          |
 
 ### 🚫 Don't
 
@@ -44,7 +44,7 @@ const posts = defineCollection({
     title: z.string(),
     description: z.string(),
     date: z.coerce.date(),
-    tags: z.array(z.string().lowercase()),
+    tags: z.array(z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/)),
     highlighted: z.boolean(),
     alternates: z.array(reference('posts')).min(2),
   }),

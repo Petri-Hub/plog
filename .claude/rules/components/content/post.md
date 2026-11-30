@@ -37,7 +37,7 @@ paths:
 | `title`       | Text in the post's language                             | No                    |
 | `description` | One sentence in the post's language                     | No                    |
 | `date`        | `'YYYY-MM-DD'`                                          | Yes                   |
-| `tags`        | Lowercase strings, or `[]`                              | Yes                   |
+| `tags`        | Lowercase words joined by hyphens, or `[]`              | Yes                   |
 | `highlighted` | `true` or `false`                                       | Yes                   |
 | `alternates`  | Both ids, such as `'en-us/<slug>'` and `'pt-br/<slug>'` | Yes                   |
 

@@ -1,0 +1,656 @@
+/* Giscus theme for PLOG, light mode. The colors mirror src/styles/tokens.css (Espresso in dark mode). */
+@font-face {
+  font-family: 'Google Sans';
+  src: url('./GoogleSans.woff2') format('woff2');
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('./CormorantGaramond.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Excalifont';
+  src: url('./Excalifont.woff2') format('woff2');
+  font-display: swap;
+}
+
+html {
+  font-size: 112.5%;
+}
+
+html,
+body {
+  background: #ece2d1;
+  color-scheme: light;
+}
+
+main {
+  --color-fg-default: #211e1a;
+  --color-fg-muted: #6b645a;
+  --color-fg-subtle: #6b645a;
+  --color-canvas-default: #fbf8f1;
+  --color-canvas-overlay: #fbf8f1;
+  --color-canvas-inset: #ece2d1;
+  --color-canvas-subtle: #fbf8f1;
+  --color-border-default: rgba(36, 83, 158, 0.45);
+  --color-border-muted: rgba(36, 83, 158, 0.45);
+  --color-neutral-muted: rgba(36, 83, 158, 0.18);
+  --color-accent-fg: #24539e;
+  --color-accent-emphasis: #24539e;
+  --color-accent-muted: rgba(36, 83, 158, 0.45);
+  --color-accent-subtle: rgba(36, 83, 158, 0.18);
+  --color-success-fg: #1d6a72;
+  --color-attention-fg: #9a4b2a;
+  --color-danger-fg: #a3172f;
+  --color-btn-text: #a3172f;
+  --color-btn-bg: #f5efe3;
+  --color-btn-border: #a3172f;
+  --color-btn-hover-bg: #fbf8f1;
+  --color-btn-hover-border: #a3172f;
+  --color-btn-active-bg: #fbf8f1;
+  --color-btn-active-border: #a3172f;
+  --color-btn-selected-bg: #fbf8f1;
+  --color-btn-primary-text: #f5efe3;
+  --color-btn-primary-bg: #a3172f;
+  --color-btn-primary-border: #a3172f;
+  --color-btn-primary-hover-bg: #a3172f;
+  --color-btn-primary-hover-border: #a3172f;
+  --color-btn-primary-selected-bg: #a3172f;
+  --color-btn-primary-disabled-text: #6b645a;
+  --color-btn-primary-disabled-bg: #fbf8f1;
+  --color-btn-primary-disabled-border: rgba(36, 83, 158, 0.45);
+  --color-segmented-control-bg: rgba(36, 83, 158, 0.18);
+  --color-segmented-control-button-bg: #fbf8f1;
+  --color-segmented-control-button-selected-border: #24539e;
+  --color-action-list-item-default-hover-bg: rgba(36, 83, 158, 0.18);
+  --color-social-reaction-bg-hover: rgba(36, 83, 158, 0.18);
+  --color-social-reaction-bg-reacted-hover: rgba(36, 83, 158, 0.18);
+  --color-prettylights-syntax-comment: #6b645a;
+  --color-prettylights-syntax-keyword: #6a3d8f;
+  --color-prettylights-syntax-entity: #1d6a72;
+  --color-prettylights-syntax-string: #9a4b2a;
+  --color-prettylights-syntax-constant: #24539e;
+  --color-prettylights-syntax-variable: #9a4b2a;
+  --color-prettylights-syntax-storage-modifier-import: #46413a;
+
+  color: #46413a;
+  font-family: 'Google Sans', system-ui, sans-serif;
+}
+
+main .gsc-loading-image {
+  display: none;
+}
+
+/* One header row: the reactions on the left and the newest/oldest switch on the right.
+   The linked comment count stays in the page for screen readers but is not shown. A message without
+   a link (an error, or "0 comments") stays visible on its own line below the row. */
+main .gsc-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.25rem 1.5rem;
+}
+
+main .gsc-comments,
+main .gsc-header,
+main .gsc-left-header {
+  display: contents;
+}
+
+main .gsc-comments > :not(.gsc-header) {
+  grid-column: 1 / -1;
+}
+
+main .gsc-left-header > :not(.gsc-comments-count) {
+  display: none;
+}
+
+main .gsc-comments-count:has(a),
+main .gsc-reactions-count {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+main .gsc-comments-count:not(:has(a)) {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  margin: 0;
+  color: #6b645a;
+  font-size: 0.95rem;
+}
+
+main .gsc-reactions {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+main .gsc-reactions > div {
+  justify-content: flex-start !important;
+  margin-top: 0;
+}
+
+main .gsc-right-header {
+  grid-column: 2;
+  grid-row: 1;
+  flex-direction: row-reverse;
+  margin: 0;
+}
+
+main .gsc-comments-count,
+main .gsc-comment-replies-count,
+main .gsc-social-reaction-summary-item-count,
+main .gsc-reactions-count,
+main .gsc-pagination-button,
+main .BtnGroup .btn,
+main .gsc-reply-box .form-control {
+  font-family: 'Excalifont', cursive;
+}
+
+main .gsc-comments-count,
+main .gsc-reactions-count {
+  color: #24539e;
+  font-weight: 400;
+}
+
+/* Square corners everywhere, like paper. Avatars and the badge keep their round shape. */
+main .rounded-md,
+main .rounded,
+main .rounded-t,
+main .gsc-comment > div,
+main .gsc-comment-box,
+main .gsc-comment-box-write,
+main .gsc-comment-box-textarea,
+main .gsc-reply-box .form-control {
+  border-radius: 0 !important;
+}
+
+/* One paper card per comment. Everything inside it is flat: no inner boxes, only dashed lines. */
+main .gsc-comment > div {
+  border: 1px dashed rgba(36, 83, 158, 0.45);
+  background: #fbf8f1;
+}
+
+main .gsc-comment-header,
+main .gsc-reply-header {
+  border: 0;
+  background: transparent;
+}
+
+main .gsc-comment-author-avatar img,
+main .gsc-reply-author-avatar img {
+  border: 1.5px solid #24539e;
+}
+
+main .gsc-comment-author-avatar span,
+main .gsc-reply-author a span {
+  color: #211e1a;
+}
+
+main .gsc-comment-header span.color-box-border-info,
+main .gsc-reply-header span.color-box-border-info {
+  border-color: #a3172f;
+  color: #a3172f;
+  margin-left: 0;
+  padding: 0 0.4rem;
+  font-size: 0;
+  line-height: 1.3;
+}
+
+/* The badge reads "Author" instead of Giscus's "Owner". It replaces the text of every badge, not only the owner's. */
+main .gsc-comment-header span.color-box-border-info::before,
+main .gsc-reply-header span.color-box-border-info::before {
+  content: 'Author';
+  font-size: 0.7rem;
+}
+
+html[lang^='pt'] main .gsc-comment-header span.color-box-border-info::before,
+html[lang^='pt'] main .gsc-reply-header span.color-box-border-info::before {
+  content: 'Autor';
+}
+
+/* Avatar on the left, the name above and a small time below it, like a social feed. */
+main .gsc-comment-author {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: center;
+  justify-content: start;
+  gap: 0 0.6rem;
+}
+
+main .gsc-comment-author-avatar {
+  display: contents;
+}
+
+main .gsc-comment-author-avatar img {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  margin: 0;
+}
+
+main .gsc-comment-author-avatar span {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+main .gsc-comment-author > div {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+main .gsc-reply-author {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0 0.5rem;
+}
+
+main .gsc-reply-author > div {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+main .gsc-comment-author > a.link-secondary,
+main .gsc-reply-author > a.link-secondary {
+  grid-row: 2;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  color: #6b645a;
+  text-decoration: none;
+}
+
+main .gsc-comment-author > a.link-secondary:hover,
+main .gsc-reply-author > a.link-secondary:hover {
+  text-decoration: underline;
+}
+
+main .gsc-comment-author > a.link-secondary {
+  grid-column: 2 / span 2;
+}
+
+main .gsc-reply-author > a.link-secondary {
+  grid-column: 1 / span 2;
+}
+
+main .gsc-comment-footer,
+main .gsc-reply-footer {
+  border: 0;
+  background: transparent;
+}
+
+/* Replies hang off a dashed line instead of sitting in their own boxes. */
+main .gsc-replies {
+  margin: 0 1rem 1rem 1.5rem;
+  padding: 0 0 0 1rem;
+  border: 0;
+  border-left: 1px dashed rgba(36, 83, 158, 0.45);
+  background: transparent;
+}
+
+main .gsc-tl-line {
+  display: none;
+}
+
+main .gsc-reply-box {
+  padding: 0;
+  background: transparent;
+}
+
+main .gsc-reply-box .form-control {
+  border: 0;
+  border-bottom: 1px dashed rgba(36, 83, 158, 0.45);
+  background: transparent;
+  color: #6b645a;
+  padding-left: 0;
+}
+
+main .gsc-reply-box .form-control:hover {
+  color: #24539e;
+}
+
+/* Reactions are plain handwritten counts; a dashed outline appears on hover. */
+main .gsc-social-reaction-summary-item,
+main .gsc-reactions-button,
+main .gsc-direct-reaction-button {
+  border: 1px dashed transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: #46413a;
+}
+
+main .gsc-social-reaction-summary-item:hover,
+main .gsc-reactions-button:hover,
+main .gsc-direct-reaction-button:hover {
+  border-color: rgba(36, 83, 158, 0.45);
+  background: transparent;
+}
+
+main .gsc-social-reaction-summary-item.has-reacted {
+  border-color: #24539e;
+  color: #24539e;
+}
+
+/* Oldest/Newest is two handwritten words, the current one underlined. */
+main .BtnGroup,
+main .BtnGroup-item {
+  border: 0;
+  border-radius: 0 !important;
+  background: transparent;
+}
+
+main .BtnGroup-item.BtnGroup-item--selected {
+  border-color: transparent;
+  background: transparent;
+}
+
+main .BtnGroup .btn {
+  border: 0;
+  background: transparent;
+  color: #6b645a;
+  font-weight: 400;
+}
+
+main .BtnGroup-item--selected .btn {
+  color: #24539e;
+  text-decoration: underline wavy #24539e 1.5px;
+  text-underline-offset: 0.3em;
+}
+
+/* The comment box: one dashed card, tabs as handwritten words, a flat text area. */
+main .gsc-comment-box {
+  border: 1px dashed rgba(36, 83, 158, 0.45);
+  background: #fbf8f1;
+}
+
+main .gsc-comment-box-tabs,
+main .gsc-comment-box-textarea-extras,
+main .gsc-comment-box-md-toolbar {
+  display: none;
+}
+
+main .gsc-comment-box-main {
+  margin: 0;
+}
+
+main .gsc-comment-box-write:focus-within,
+main .gsc-comment-box-textarea:focus {
+  border-color: transparent;
+  box-shadow: none;
+  outline: none;
+}
+
+main .gsc-comment-box-textarea {
+  border: 0;
+  background: #fbf8f1;
+  color: #211e1a;
+  font-family: 'Google Sans', system-ui, sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  padding: 0.75rem 1rem;
+}
+
+main .gsc-comment-box-textarea::placeholder {
+  color: #6b645a;
+  font-family: 'Excalifont', cursive;
+  font-size: 1.05rem;
+}
+
+/* The footer is split from the text area by a dashed blue line. Buttons are plain handwritten words. */
+main .gsc-comment-box-bottom {
+  margin: 0;
+  padding: 0.5rem 1rem;
+  border-top: 1px dashed rgba(36, 83, 158, 0.45);
+}
+
+main .gsc-comment-box-bottom button.link-secondary {
+  color: #6b645a;
+  text-decoration: none;
+  font-family: 'Excalifont', cursive;
+  font-size: 1rem;
+}
+
+main .gsc-comment-box-bottom button.link-secondary:hover {
+  color: #24539e;
+}
+
+main .gsc-comment-box-buttons {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+main .gsc-comment-box-buttons .btn,
+main .gsc-comment-box-buttons .btn-primary {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #24539e;
+  font-family: 'Excalifont', cursive;
+  font-size: 1.1rem;
+  font-weight: 400;
+}
+
+main .gsc-comment-box-buttons .btn:hover:not(:disabled),
+main .gsc-comment-box-buttons .btn-primary:hover:not(:disabled) {
+  background: transparent;
+  text-decoration: underline wavy #24539e 1.5px;
+  text-underline-offset: 0.3em;
+}
+
+main .gsc-comment-box-buttons .btn:disabled,
+main .gsc-comment-box-buttons .btn-primary:disabled {
+  background: transparent;
+  color: #24539e;
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+main .btn {
+  border: 1.5px solid #a3172f;
+  border-radius: 0;
+  background: #f5efe3;
+  color: #a3172f;
+  font-family: 'Google Sans', system-ui, sans-serif;
+  font-weight: 500;
+}
+
+main .gsc-comment-content {
+  padding: 0.5rem 1rem 0.25rem;
+}
+
+main .gsc-comment-content,
+main .gsc-reply-content {
+  font-size: 0.95rem !important;
+  line-height: 1.6;
+}
+
+/* Markdown inside comments, in the site's reading style. */
+main .markdown > *:first-child {
+  margin-top: 0;
+}
+
+main .markdown p,
+main .markdown ul,
+main .markdown ol,
+main .markdown blockquote,
+main .markdown pre,
+main .markdown table,
+main .markdown details,
+main .markdown .markdown-alert {
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+}
+
+main .markdown li {
+  margin: 0.2rem 0;
+}
+
+main .markdown li > ul,
+main .markdown li > ol {
+  margin-bottom: 0;
+}
+
+main .markdown h1,
+main .markdown h2,
+main .markdown h3,
+main .markdown h4,
+main .markdown h5,
+main .markdown h6 {
+  margin: 1.25rem 0 0.5rem;
+  color: #211e1a;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+main .markdown h1 {
+  font-size: 2.1rem;
+}
+
+main .markdown h2 {
+  font-size: 1.8rem;
+}
+
+main .markdown h3 {
+  font-size: 1.5rem;
+}
+
+main .markdown h4 {
+  font-size: 1.3rem;
+}
+
+main .markdown h5,
+main .markdown h6 {
+  font-size: 1.15rem;
+}
+
+main .markdown h1,
+main .markdown h2 {
+  border-bottom: 1px dashed rgba(33, 30, 26, 0.3);
+  padding-bottom: 0.3rem;
+}
+
+main .markdown hr {
+  height: 0;
+  margin: 1.25rem 0;
+  border: 0;
+  border-top: 1px dashed rgba(33, 30, 26, 0.3);
+  background: transparent;
+}
+
+main .markdown blockquote {
+  padding: 0.1rem 0 0.1rem 1rem;
+  border-left: 3px solid #a3172f;
+  color: #46413a;
+  font-style: italic;
+}
+
+main .markdown blockquote blockquote {
+  margin-top: 0.5rem;
+  border-left-color: rgba(36, 83, 158, 0.45);
+}
+
+main .markdown .markdown-alert {
+  padding: 0.25rem 1rem;
+  border-left: 3px solid #24539e;
+}
+
+main .markdown .markdown-alert-tip {
+  border-left-color: #1d6a72;
+}
+
+main .markdown .markdown-alert-important {
+  border-left-color: #6a3d8f;
+}
+
+main .markdown .markdown-alert-warning {
+  border-left-color: #9a4b2a;
+}
+
+main .markdown .markdown-alert-caution {
+  border-left-color: #a3172f;
+}
+
+main .markdown .markdown-alert-title {
+  margin-bottom: 0.25rem;
+  font-family: 'Excalifont', cursive;
+  font-size: 1.05rem;
+}
+
+main .markdown pre,
+main .markdown .highlight pre {
+  padding: 0.75rem 1rem;
+  border: 1px dashed rgba(36, 83, 158, 0.45);
+  border-radius: 0;
+  background: #f5efe3;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+main .markdown .highlight {
+  margin: 0 0 0.75rem;
+}
+
+main .markdown .highlight pre {
+  margin: 0;
+}
+
+/* The reply form inside a comment is a step smaller than the main comment box. */
+main .gsc-reply-box .form-control {
+  font-size: 0.95rem;
+}
+
+main .gsc-comment-box-is-reply .gsc-comment-box-textarea {
+  font-size: 0.85rem;
+}
+
+main .gsc-comment-box-is-reply .gsc-comment-box-textarea::placeholder {
+  font-size: 0.95rem;
+}
+
+main .gsc-comment-box-is-reply .gsc-comment-box-buttons .btn,
+main .gsc-comment-box-is-reply .gsc-comment-box-buttons .btn-primary {
+  font-size: 0.95rem;
+}
+
+main .gsc-comment-box-is-reply .gsc-comment-box-bottom button.link-secondary {
+  font-size: 0.9rem;
+}
+
+main .markdown code {
+  border: 1px solid rgba(36, 83, 158, 0.18);
+  border-radius: 4px;
+  background: #f5efe3;
+  color: #211e1a;
+  font-size: 0.88em;
+}
+
+main .markdown pre code {
+  border: 0;
+  background: transparent;
+  font-size: inherit;
+}
+
+main .markdown .footnotes {
+  margin-top: 1rem;
+  border-top: 1px dashed rgba(33, 30, 26, 0.3) !important;
+  font-size: 0.9rem;
+}
+
+main .markdown details summary {
+  cursor: pointer;
+}
+
+main .markdown sup a,
+main .markdown a[data-footnote-ref] {
+  color: #24539e;
+}

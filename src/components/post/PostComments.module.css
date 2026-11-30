@@ -1,0 +1,7 @@
+.comments {
+  min-height: 12rem;
+}
+
+.comments giscus-widget {
+  display: block;
+}

@@ -6,12 +6,18 @@ type Props = {
   title: string
   note?: string
   isBoard?: boolean
+  isStacked?: boolean
 }
 
-const { id, title, note, isBoard = false } = Astro.props
+const { id, title, note, isBoard = false, isStacked = false } = Astro.props
 ---
 
-<section class="section" aria-labelledby={id} data-board={isBoard ? '' : undefined}>
+<section
+  class="section"
+  aria-labelledby={id}
+  data-board={isBoard ? '' : undefined}
+  data-stacked={isStacked ? '' : undefined}
+>
   <Column>
     <div class="head">
       <h2 class="title" id={id}>
@@ -30,6 +36,13 @@ const { id, title, note, isBoard = false } = Astro.props
 
     &[data-board] {
       background: var(--color-band);
+    }
+
+    &[data-stacked] .head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.45rem;
+      margin-bottom: 2rem;
     }
   }
 

@@ -7,7 +7,7 @@ paths:
 
 ## Purpose
 
-> Preact components are for the few pieces whose markup changes with what the reader does. Today that is only search, which rebuilds its results list on every keystroke. They are `.tsx` files that run in the browser as islands, rendered from an `.astro` file with a client directive, and React libraries reach them through `preact/compat`. Good Preact components take everything they show as props, keep each piece of state in one owner and style themselves with a CSS Module beside them. This rule covers when a component is a Preact component, how it is written, where its state lives and how it uses React libraries. It does not cover Astro components (`astro-component.md`), names (`nomenclature.md`), translated text (`i18n.md`), accessibility (`seo-accessibility.md`), styles (`styling.md`) or client directives (`layout.md`).
+> Preact components are for the few pieces whose markup changes with what the reader does. Today that is search, which rebuilds its results list on every keystroke, and the comments widget, which wraps a React library. They are `.tsx` files that run in the browser as islands, rendered from an `.astro` file with a client directive, and React libraries reach them through `preact/compat`. Good Preact components take everything they show as props, keep each piece of state in one owner and style themselves with a CSS Module beside them. This rule covers when a component is a Preact component, how it is written, where its state lives and how it uses React libraries. It does not cover Astro components (`astro-component.md`), names (`nomenclature.md`), translated text (`i18n.md`), accessibility (`seo-accessibility.md`), styles (`styling.md`) or client directives (`layout.md`).
 
 ## Rules
 

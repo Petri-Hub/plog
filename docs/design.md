@@ -119,7 +119,7 @@ Desk papers have their own palette, named `scrap` in the tokens, so it never mix
 | Pencil | `#4a443c`        | `#cbc0b1`        | Writing on front papers                                 |
 | Ink    | `#2f5fae`        | `#8fa5be`        | Titles, sketches and checkboxes in blue pen             |
 | Faint  | `#6f675b`        | `#9f9384`        | Writing on back papers                                  |
-| Red    | Crimson at 85%   | Crimson at 85%   | Handwritten notes, circles and strikes in red pen       |
+| Red    | Crimson at 85%   | Crimson          | Handwritten notes, circles and strikes in red pen       |
 | Stamp  | Crimson at 75%   | Crimson at 75%   | The "works on my machine" stamp                         |
 | Margin | Crimson at 50%   | Crimson at 50%   | Margin lines and crossed-out items                      |
 | Line   | Blue at 24%      | Blue at 24%      | Ruled lines                                             |
@@ -127,7 +127,7 @@ Desk papers have their own palette, named `scrap` in the tokens, so it never mix
 | Tape   | `#e6d7ae` at 72% | `#8fa5be` at 16% | Masking tape                                            |
 | Stain  | `#8a5a2b` at 38% | Black at 40%     | The coffee ring                                         |
 
-Writing on scrap papers keeps at least 4.5:1, except faint on back paper in light mode, which sits at 4.25:1 on purpose so the back layer recedes. Desk papers are hidden from screen readers.
+Red pen is full crimson in dark mode, because at 85% it fell below 4.5:1 on the white papers. Writing on scrap papers keeps at least 4.5:1, except faint on back paper in light mode, which sits at 4.25:1 on purpose so the back layer recedes. Desk papers are hidden from screen readers.
 
 Rules:
 

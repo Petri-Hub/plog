@@ -166,12 +166,17 @@ pnpm dev
 - ✅ Light and dark modes for reading at night, following the system until the reader picks one
 - ✅ The search as an accessible dialog in the header of every page, with ranked and highlighted matches
 - ✅ Sounds synthesized in the browser: paper and click
+- ✅ The visual design: a notebook sheet on a drafting desk, with loose papers and sticky notes
+- ✅ View transitions between pages, with the desk sweeping away for reading
+- ✅ Code blocks in the site's colors, with a file label and a copy button
+- ✅ A contents card and a TL;DR note on the desk of every post
+- ✅ An About page and a full-screen menu on small screens
+- ✅ Eight sample posts in both languages
+- ✅ A dark mode in Espresso brown
 
 ### Open
 
-- ⬜ The visual design from `docs/design.md`: a notebook sheet on a drafting desk
 - ⬜ Tag pages, and the tag chips that link to them from the home page
-- ⬜ View transitions between posts
 - ⬜ A greeting message for visitors
 - ⬜ Comments that are easy for developers to read and write
 - ⬜ Analytics that show how the blog grows week over week

@@ -112,4 +112,4 @@ paths:
 </style>
 ```
 
-> The raw colors skip dark mode, so the tag stays dark blue on a graphite page, and they lose the meaning their roles carry. `is:global` makes `.tag` reachable from any file, and the modifier class repeats a state that `aria-current` should announce to screen readers. `!important` wins a fight that the layers would have settled, and `16px` ignores the reader's font size setting.
+> The raw colors skip dark mode, so the tag stays dark blue on a dark page, and they lose the meaning their roles carry. `is:global` makes `.tag` reachable from any file, and the modifier class repeats a state that `aria-current` should announce to screen readers. `!important` wins a fight that the layers would have settled, and `16px` ignores the reader's font size setting.

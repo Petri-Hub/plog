@@ -3,16 +3,16 @@
 :root {
   color-scheme: light dark;
 
-  --color-paper: light-dark(#f5efe3, #1c1d1f);
-  --color-raised: light-dark(#fbf8f1, #232427);
-  --color-desk: light-dark(#ece4d4, #141516);
-  --color-ink: light-dark(#211e1a, #eee8dc);
-  --color-body: light-dark(#46413a, #cfc8bb);
-  --color-muted: light-dark(#6b645a, #a49d90);
-  --color-crimson: light-dark(#a3172f, #f2728a);
-  --color-blue: light-dark(#24539e, #86aef0);
+  --color-paper: light-dark(#f5efe3, #231e1b);
+  --color-raised: light-dark(#fbf8f1, #2b2522);
+  --color-desk: light-dark(#ece4d4, #191513);
+  --color-ink: light-dark(#211e1a, #ece2d4);
+  --color-body: light-dark(#46413a, #cbc0b1);
+  --color-muted: light-dark(#6b645a, #9f9384);
+  --color-crimson: light-dark(#a3172f, #c98272);
+  --color-blue: light-dark(#24539e, #8fa5be);
   --color-guide: color-mix(in srgb, var(--color-blue) 45%, transparent);
-  --color-band: light-dark(color-mix(in srgb, #b08a5a 13%, #f5efe3), #16181a);
+  --color-band: light-dark(color-mix(in srgb, #b08a5a 13%, #f5efe3), #1c1816);
   /* Not color-mix(): Firefox draws color-mix() stops in repeating gradients as solid fills */
   --color-hatch: rgb(from var(--color-crimson) r g b / 40%);
   --color-shadow: light-dark(
@@ -23,24 +23,24 @@
     color-mix(in srgb, #3b2a12 24%, transparent),
     color-mix(in srgb, #000 60%, transparent)
   );
-  --color-sticky-yellow: light-dark(#f1dc7a, #433e2a);
-  --color-sticky-pink: light-dark(#f0c3b9, #412f34);
-  --color-sticky-mint: light-dark(#cfe3bf, #2e3d35);
-  --color-sticky-blue: light-dark(#cfdff2, #313b4a);
-  --color-sticky-ink: light-dark(#3d3520, #e9e0c8);
-  --color-sticky-red: light-dark(#a3172f, #ff8fa3);
+  --color-sticky-yellow: light-dark(#f1dc7a, #453c28);
+  --color-sticky-pink: light-dark(#f0c3b9, #432f2e);
+  --color-sticky-mint: light-dark(#cfe3bf, #323b2d);
+  --color-sticky-blue: light-dark(#cfdff2, #333a46);
+  --color-sticky-ink: light-dark(#3d3520, #eadfc6);
+  --color-sticky-red: light-dark(#a3172f, #e69b8a);
 
-  --color-code-keyword: light-dark(#6a3d8f, #c9a8ec);
-  --color-code-function: light-dark(#1d6a72, #7fd0d6);
-  --color-code-string: light-dark(#9a4b2a, #e8a07e);
+  --color-code-keyword: light-dark(#6a3d8f, #bda5b8);
+  --color-code-function: light-dark(#1d6a72, #8bb0a6);
+  --color-code-string: light-dark(#9a4b2a, #d4a373);
 
-  --color-scrap-paper: light-dark(#f3ecdd, #18191b);
-  --color-scrap-white: light-dark(#f8f4ea, #232427);
-  --color-scrap-back: light-dark(#e9e0cd, #171819);
-  --color-scrap-fold: light-dark(#e2d9c6, #141516);
-  --color-scrap-pencil: light-dark(#4a443c, #cfc8bb);
-  --color-scrap-ink: light-dark(#2f5fae, #86aef0);
-  --color-scrap-faint: light-dark(#6f675b, #a49d90);
+  --color-scrap-paper: light-dark(#f3ecdd, #1e1a17);
+  --color-scrap-white: light-dark(#f8f4ea, #2b2522);
+  --color-scrap-back: light-dark(#e9e0cd, #1b1714);
+  --color-scrap-fold: light-dark(#e2d9c6, #191513);
+  --color-scrap-pencil: light-dark(#4a443c, #cbc0b1);
+  --color-scrap-ink: light-dark(#2f5fae, #8fa5be);
+  --color-scrap-faint: light-dark(#6f675b, #9f9384);
   --color-scrap-red: rgb(from var(--color-crimson) r g b / 85%);
   --color-scrap-stamp: rgb(from var(--color-crimson) r g b / 75%);
   --color-scrap-margin: rgb(from var(--color-crimson) r g b / 50%);
@@ -48,7 +48,7 @@
   --color-scrap-grid: rgb(from var(--color-blue) r g b / 16%);
   --color-scrap-tape: light-dark(
     color-mix(in srgb, #e6d7ae 72%, transparent),
-    color-mix(in srgb, #86aef0 16%, transparent)
+    color-mix(in srgb, #8fa5be 16%, transparent)
   );
   --color-scrap-stain: light-dark(
     color-mix(in srgb, #8a5a2b 38%, transparent),

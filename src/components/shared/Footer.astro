@@ -5,11 +5,12 @@ import type { Strings } from '@/types/i18n.types'
 
 type Props = {
   homeUrl: string
+  aboutUrl: string
   rssUrl: string
   strings: Strings['footer']
 }
 
-const { homeUrl, rssUrl, strings } = Astro.props
+const { homeUrl, aboutUrl, rssUrl, strings } = Astro.props
 
 const year = new Date().getFullYear()
 ---
@@ -30,6 +31,9 @@ const year = new Date().getFullYear()
         <ul class="links">
           <li>
             <a href={homeUrl}>{strings.home}</a>
+          </li>
+          <li>
+            <a href={aboutUrl}>{strings.about}</a>
           </li>
           <li>
             <a href={rssUrl}>RSS</a>

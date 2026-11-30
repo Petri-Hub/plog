@@ -1,33 +1,45 @@
 ---
 import Column from './Column.astro'
+import HeaderLanguages from './HeaderLanguages.astro'
+import HeaderMenu from './HeaderMenu.astro'
 import ThemeToggle from './ThemeToggle.astro'
 import Wordmark from './Wordmark.astro'
 import { SearchMenu } from '@/components/search/SearchMenu'
 import type { Post } from '@/types/content.types'
 import type { Strings } from '@/types/i18n.types'
 import type { AlternateLanguageLinks, Language } from '@/types/language.types'
-import { getLanguageDetails, languages } from '@/utils/locale.utils'
 import { toSearchEntries } from '@/utils/search.utils'
 
 type Props = {
   language: Language
   homeUrl: string
+  aboutUrl: string
+  rssUrl: string
   alternates: AlternateLanguageLinks
   strings: Strings['header']
   searchPosts: Post[]
   searchStrings: Strings['search']
 }
 
-const { language, homeUrl, alternates, strings, searchPosts, searchStrings } = Astro.props
+const { language, homeUrl, aboutUrl, rssUrl, alternates, strings, searchPosts, searchStrings } =
+  Astro.props
 ---
 
 <header class="header">
   <Column>
     <div class="bar">
-      <a class="logo" href={homeUrl}>
-        <Wordmark />
-        <span class="subtitle">{strings.subtitle}</span>
-      </a>
+      <div class="start">
+        <a class="logo" href={homeUrl}>
+          <Wordmark />
+          <span class="subtitle">{strings.subtitle}</span>
+        </a>
+        <span class="dot" aria-hidden="true">
+          ·
+        </span>
+        <a class="about" href={aboutUrl}>
+          {strings.about}
+        </a>
+      </div>
       <div class="tools">
         <SearchMenu
           client:idle
@@ -35,29 +47,21 @@ const { language, homeUrl, alternates, strings, searchPosts, searchStrings } = A
           language={language}
           strings={searchStrings}
         />
-        <nav aria-label={strings.language}>
-          <ul class="languages">
-            {languages.map((alternate) => {
-              const { tag, name, label } = getLanguageDetails(alternate)
-
-              return (
-                <li>
-                  <a
-                    class="language"
-                    href={alternates[alternate]}
-                    hreflang={tag}
-                    lang={tag}
-                    title={name}
-                    aria-current={alternate === language ? 'page' : undefined}
-                  >
-                    {label}
-                  </a>
-                </li>
-              )
-            })}
-          </ul>
-        </nav>
-        <ThemeToggle strings={strings} />
+        <div class="desktop-tools">
+          <span class="dot" aria-hidden="true">
+            ·
+          </span>
+          <HeaderLanguages language={language} alternates={alternates} strings={strings} />
+          <ThemeToggle strings={strings} />
+        </div>
+        <HeaderMenu
+          language={language}
+          homeUrl={homeUrl}
+          aboutUrl={aboutUrl}
+          rssUrl={rssUrl}
+          alternates={alternates}
+          strings={strings}
+        />
       </div>
     </div>
   </Column>
@@ -75,6 +79,38 @@ const { language, homeUrl, alternates, strings, searchPosts, searchStrings } = A
     justify-content: space-between;
     gap: 0.75rem 1.5rem;
     padding-block: 1.2rem 1.35rem;
+  }
+
+  .start {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .dot {
+    color: var(--color-muted);
+
+    @media (width < 640px) {
+      display: none;
+    }
+  }
+
+  .about {
+    display: inline-grid;
+    place-items: center;
+    min-height: 2.5rem;
+    color: var(--color-muted);
+    font-family: var(--font-hand);
+    font-size: 1.05rem;
+    text-decoration: none;
+
+    @media (width < 640px) {
+      display: none;
+    }
+
+    &:hover {
+      color: var(--color-crimson);
+    }
   }
 
   .logo {
@@ -99,41 +135,13 @@ const { language, homeUrl, alternates, strings, searchPosts, searchStrings } = A
     gap: 0.35rem;
   }
 
-  .languages {
+  .desktop-tools {
     display: flex;
     align-items: center;
-    margin: 0;
-    padding: 0;
-    color: var(--color-muted);
-    font-family: var(--font-hand);
-    font-size: 1.05rem;
-    list-style: none;
+    gap: 0.35rem;
 
-    & li + li::before {
-      content: '/' / '';
-    }
-  }
-
-  .language {
-    position: relative;
-    display: inline-grid;
-    place-items: center;
-    min-width: 2.5rem;
-    min-height: 2.5rem;
-    text-decoration: none;
-
-    &:hover,
-    &[aria-current='page'] {
-      color: var(--color-crimson);
-    }
-
-    &[aria-current='page']::after {
-      content: '';
-      position: absolute;
-      inset: 0.25rem 0;
-      border: 1.5px solid currentColor;
-      border-radius: 50%;
-      filter: var(--filter-rough);
+    @media (width < 640px) {
+      display: none;
     }
   }
 </style>

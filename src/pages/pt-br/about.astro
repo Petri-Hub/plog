@@ -1,0 +1,8 @@
+---
+import AboutLayout from '@/layouts/AboutLayout.astro'
+import { getRecentPosts } from '@/contents/services/post.service'
+
+const searchPosts = await getRecentPosts('pt-br')
+---
+
+<AboutLayout searchPosts={searchPosts} />

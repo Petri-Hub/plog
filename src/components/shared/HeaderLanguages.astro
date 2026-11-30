@@ -1,0 +1,76 @@
+---
+import type { Strings } from '@/types/i18n.types'
+import type { AlternateLanguageLinks, Language } from '@/types/language.types'
+import { getLanguageDetails, languages } from '@/utils/locale.utils'
+
+type Props = {
+  language: Language
+  alternates: AlternateLanguageLinks
+  strings: Strings['header']
+}
+
+const { language, alternates, strings } = Astro.props
+---
+
+<nav aria-label={strings.language}>
+  <ul class="languages">
+    {languages.map((alternate) => {
+      const { tag, name, label } = getLanguageDetails(alternate)
+
+      return (
+        <li>
+          <a
+            class="language"
+            href={alternates[alternate]}
+            hreflang={tag}
+            lang={tag}
+            title={name}
+            aria-current={alternate === language ? 'page' : undefined}
+          >
+            {label}
+          </a>
+        </li>
+      )
+    })}
+  </ul>
+</nav>
+
+<style>
+  .languages {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    color: var(--color-muted);
+    font-family: var(--font-hand);
+    font-size: 1.05rem;
+    list-style: none;
+
+    & li + li::before {
+      content: '/' / '';
+    }
+  }
+
+  .language {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    min-width: 2.5rem;
+    min-height: 2.5rem;
+    text-decoration: none;
+
+    &:hover,
+    &[aria-current='page'] {
+      color: var(--color-crimson);
+    }
+
+    &[aria-current='page']::after {
+      content: '';
+      position: absolute;
+      inset: 0.25rem 0;
+      border: 1.5px solid currentColor;
+      border-radius: 50%;
+      filter: var(--filter-rough);
+    }
+  }
+</style>

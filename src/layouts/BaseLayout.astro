@@ -29,6 +29,8 @@ const language = toLanguage(Astro.currentLocale)
 const strings = getStrings(language)
 
 const homeUrl = getRelativeLocaleUrl(language)
+const aboutUrl = getRelativeLocaleUrl(language, 'about')
+const rssUrl = getRelativeLocaleUrl(language, 'rss.xml')
 ---
 
 <!doctype html>
@@ -88,6 +90,8 @@ const homeUrl = getRelativeLocaleUrl(language)
       <Header
         language={language}
         homeUrl={homeUrl}
+        aboutUrl={aboutUrl}
+        rssUrl={rssUrl}
         alternates={alternates}
         strings={strings.header}
         searchPosts={searchPosts}
@@ -96,11 +100,7 @@ const homeUrl = getRelativeLocaleUrl(language)
       <main>
         <slot />
       </main>
-      <Footer
-        homeUrl={homeUrl}
-        rssUrl={getRelativeLocaleUrl(language, 'rss.xml')}
-        strings={strings.footer}
-      />
+      <Footer homeUrl={homeUrl} aboutUrl={aboutUrl} rssUrl={rssUrl} strings={strings.footer} />
     </Sheet>
   </body>
 </html>

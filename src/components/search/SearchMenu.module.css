@@ -39,9 +39,18 @@
 }
 
 .shortcut {
+  padding-inline: 0.45rem;
+  border-bottom: 3px solid var(--color-muted);
+  color: inherit;
+
   @media (width < 560px) {
     display: none;
   }
+}
+
+.trigger:active .shortcut {
+  border-bottom-width: 1px;
+  translate: 0 2px;
 }
 
 .dialog {

@@ -134,9 +134,7 @@ const { language, isCleared, strings } = Astro.props
     }
 
     const paper =
-      event.target instanceof Element
-        ? event.target.closest<HTMLElement>('[data-desk-paper]')
-        : null
+      event.target instanceof Element ? event.target.closest<HTMLElement>('[data-nudge]') : null
     const isInside = event.relatedTarget instanceof Node && paper?.contains(event.relatedTarget)
     const now = performance.now()
 

@@ -26,7 +26,7 @@ const { sections, tldrUrl, strings } = Astro.props
           </li>
         ))}
         <li>
-          <a class="top" href="#">
+          <a class="top" href="#top">
             <span aria-hidden="true">↑</span> {strings.backToTop}
           </a>
         </li>
@@ -51,14 +51,12 @@ const { sections, tldrUrl, strings } = Astro.props
     flex-direction: column;
     align-items: flex-start;
     width: 19.375rem;
-    animation: reading-aids-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.45s both;
-
-    &[data-settled] {
-      animation: none;
-    }
-
     @media (width < 1360px) {
       display: none;
+    }
+
+    &:not([data-settled]) > * {
+      animation: reading-aids-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay) backwards;
     }
   }
 
@@ -89,6 +87,7 @@ const { sections, tldrUrl, strings } = Astro.props
       0 1px 2px var(--color-shadow-paper),
       0 16px 28px -16px var(--color-shadow-paper);
     rotate: 1.5deg;
+    --delay: 0.45s;
   }
 
   .title {
@@ -127,10 +126,6 @@ const { sections, tldrUrl, strings } = Astro.props
     &[aria-current='location'] {
       color: var(--color-crimson);
     }
-
-    &[aria-current='location']::before {
-      content: '→ ';
-    }
   }
 
   .tldr {
@@ -148,6 +143,7 @@ const { sections, tldrUrl, strings } = Astro.props
     text-decoration: none;
     rotate: 3deg;
     transition: translate 0.25s ease;
+    --delay: 0.6s;
 
     &:hover,
     &:focus-visible {

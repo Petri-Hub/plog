@@ -1,0 +1,44 @@
+---
+import type { Language } from '@/types/language.types'
+import { createTagUrl } from '@/utils/post.utils'
+
+type Props = {
+  tags: string[]
+  language: Language
+}
+
+const { tags, language } = Astro.props
+---
+
+<span class="tags">
+  {tags.map((tag) => (
+    <a class="tag" href={createTagUrl(tag, language)}>
+      #{tag}
+    </a>
+  ))}
+</span>
+
+<style>
+  .tags {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0 0.5rem;
+  }
+
+  .tag {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    min-width: 1.5rem;
+    min-height: 1.5rem;
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+      color: var(--color-crimson);
+      text-decoration: underline var(--color-crimson) 1.5px;
+      text-underline-offset: 0.25em;
+    }
+  }
+</style>

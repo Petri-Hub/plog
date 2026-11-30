@@ -1,4 +1,4 @@
-import type { Post } from '@/types/content.types'
+import type { Post, TagCount } from '@/types/content.types'
 import type { AlternateLanguageLinks, Language } from '@/types/language.types'
 import { getLanguageDetails, languages, toLanguage } from './locale.utils'
 
@@ -16,6 +16,10 @@ export const createUrlFromPostId = (id: string): string => {
 
 export const createMarkdownUrlFromPostId = (id: string): string => {
   return `${createUrlFromPostId(id)}.md`
+}
+
+export const createTagUrl = (tag: string, language: Language): string => {
+  return `/${language}/tags/${tag}`
 }
 
 export const toAlternateMap = ({ id, data }: Post): AlternateLanguageLinks => {
@@ -39,6 +43,20 @@ export const toAlternateMap = ({ id, data }: Post): AlternateLanguageLinks => {
 
 export const toHashtags = (tags: string[]): string => {
   return tags.map((tag) => `#${tag}`).join(' ')
+}
+
+export const toTagCounts = (posts: Post[]): TagCount[] => {
+  const counts = new Map<string, number>()
+
+  for (const { data } of posts) {
+    for (const tag of new Set(data.tags)) {
+      counts.set(tag, (counts.get(tag) ?? 0) + 1)
+    }
+  }
+
+  return [...counts]
+    .map(([tag, count]) => ({ tag, count }))
+    .toSorted((tagA, tagB) => tagB.count - tagA.count || tagA.tag.localeCompare(tagB.tag))
 }
 
 export const toReadingMinutes = ({ id, body }: Post): number => {

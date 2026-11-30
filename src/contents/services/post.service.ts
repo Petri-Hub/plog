@@ -1,7 +1,8 @@
 import { getCollection, render, type RenderResult } from 'astro:content'
-import type { AdjacentPosts, Post } from '@/types/content.types'
+import type { AdjacentPosts, Post, TagCount } from '@/types/content.types'
 import type { Language } from '@/types/language.types'
-import { toPostLanguage } from '@/utils/post.utils'
+import { languages } from '@/utils/locale.utils'
+import { toPostLanguage, toTagCounts } from '@/utils/post.utils'
 
 export const getAllPosts = async (): Promise<Post[]> => {
   return await getCollection('posts')
@@ -27,6 +28,31 @@ export const getRecentPosts = async (language: Language): Promise<Post[]> => {
   })
 
   return recents
+}
+
+export const getTaggedPosts = async (language: Language, tag: string): Promise<Post[]> => {
+  const posts = await getRecentPosts(language)
+
+  return posts.filter(({ data }) => data.tags.includes(tag))
+}
+
+export const getTags = async (language: Language): Promise<TagCount[]> => {
+  const tags = toTagCounts(await getPosts(language))
+
+  for (const other of languages.filter((alternate) => alternate !== language)) {
+    const otherTags = new Set(toTagCounts(await getPosts(other)).map(({ tag }) => tag))
+    const missing = tags.filter(({ tag }) => !otherTags.has(tag))
+
+    if (missing.length > 0) {
+      const names = missing.map(({ tag }) => tag).join(', ')
+
+      throw new Error(
+        `Tags used in "${language}" posts but missing from "${other}" posts: ${names}`,
+      )
+    }
+  }
+
+  return tags
 }
 
 export const getAdjacentPosts = async (post: Post): Promise<AdjacentPosts> => {

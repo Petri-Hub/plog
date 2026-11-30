@@ -3,16 +3,18 @@ import { getRelativeLocaleUrl } from 'astro:i18n'
 import BaseLayout from './BaseLayout.astro'
 import AboutHeader from '@/components/about/AboutHeader.astro'
 import Column from '@/components/shared/Column.astro'
+import TagChips from '@/components/shared/TagChips.astro'
 import { getStrings } from '@/i18n/strings'
-import type { Post } from '@/types/content.types'
+import type { Post, TagCount } from '@/types/content.types'
 import type { AlternateLanguageLinks } from '@/types/language.types'
 import { toLanguage } from '@/utils/locale.utils'
 
 type Props = {
   searchPosts: Post[]
+  tags: TagCount[]
 }
 
-const { searchPosts } = Astro.props
+const { searchPosts, tags } = Astro.props
 
 const language = toLanguage(Astro.currentLocale)
 const strings = getStrings(language)
@@ -36,6 +38,8 @@ const alternates: AlternateLanguageLinks = {
       <p>{strings.about.why}</p>
       <h2>{strings.about.nowTitle}</h2>
       <p>{strings.about.now}</p>
+      <h2>{strings.about.topicsTitle}</h2>
+      <TagChips tags={tags} language={language} label={strings.tags.label} strings={strings.tags} />
       <h2>{strings.about.elsewhereTitle}</h2>
       <ul>
         <li>

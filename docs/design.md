@@ -189,6 +189,10 @@ One row per post: the date (short, like "Nov 19") on the left, the title in crim
 
 Handwritten tags in dashed pill outlines, with a small count. They appear at the end of "All posts" ("or browse by tag"), on tag pages ("Other tags") and on the About page. Tags never go above a list, because they push the content down.
 
+### Tag page
+
+One page for every tag, at `/<locale>/tags/<tag>`. The header matches the About page: a back link ("all posts"), a handwritten "posts tagged" note, the tag as the title and a line with the count ("3 posts, newest first"). Under it comes a flat post list with full dates, and "Other tags" as chips. Every tag on a card, a list row or a post header is a link to its page. Tags are lowercase words joined by hyphens, and a tag used in one language has to exist in the other too, or the build fails.
+
 ### Sticky notes ("Coming up")
 
 Four notes in a row on the kraft band, each in a different color and tilt: a handwritten title, one line of text and a status at the bottom right. The current items are Analytics (next), Comments (planned), Newsletter (planned) and the joke Decent posts (someday, in red). They react to hover like desk papers.

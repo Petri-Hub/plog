@@ -1,0 +1,58 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n'
+import BaseLayout from './BaseLayout.astro'
+import Section from '@/components/shared/Section.astro'
+import TagChips from '@/components/shared/TagChips.astro'
+import TagHeader from '@/components/tag/TagHeader.astro'
+import TagPostList from '@/components/tag/TagPostList.astro'
+import { getStrings } from '@/i18n/strings'
+import type { Post, TagCount } from '@/types/content.types'
+import type { AlternateLanguageLinks } from '@/types/language.types'
+import { toLanguage } from '@/utils/locale.utils'
+
+type Props = {
+  tag: string
+  posts: Post[]
+  tags: TagCount[]
+  searchPosts: Post[]
+}
+
+const { tag, posts, tags, searchPosts } = Astro.props
+
+const language = toLanguage(Astro.currentLocale)
+const strings = getStrings(language)
+
+const alternates: AlternateLanguageLinks = {
+  'pt-br': getRelativeLocaleUrl('pt-br', `tags/${tag}`),
+  'en-us': getRelativeLocaleUrl('en-us', `tags/${tag}`),
+}
+
+const hashtag = `#${tag}`
+const title = strings.tag.title.replace('{tag}', hashtag)
+const otherTags = tags.filter((entry) => entry.tag !== tag)
+---
+
+<BaseLayout
+  title={title}
+  description={strings.tag.description.replace('{tag}', hashtag)}
+  alternates={alternates}
+  searchPosts={searchPosts}
+>
+  <TagHeader
+    tag={tag}
+    count={posts.length}
+    homeUrl={getRelativeLocaleUrl(language)}
+    strings={strings.tag}
+  />
+  <TagPostList title={title} posts={posts} language={language} />
+  {otherTags.length > 0 && (
+    <Section id="other-tags" title={strings.tag.others}>
+      <TagChips
+        tags={otherTags}
+        language={language}
+        label={strings.tag.others}
+        strings={strings.tags}
+      />
+    </Section>
+  )}
+</BaseLayout>

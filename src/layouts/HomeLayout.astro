@@ -6,17 +6,19 @@ import HomePostCards from '@/components/home/HomePostCards.astro'
 import HomePostList from '@/components/home/HomePostList.astro'
 import HomeUpcoming from '@/components/home/HomeUpcoming.astro'
 import Section from '@/components/shared/Section.astro'
+import TagChips from '@/components/shared/TagChips.astro'
 import { getStrings } from '@/i18n/strings'
-import type { Post } from '@/types/content.types'
+import type { Post, TagCount } from '@/types/content.types'
 import type { AlternateLanguageLinks } from '@/types/language.types'
 import { toLanguage } from '@/utils/locale.utils'
 
 type Props = {
   highlights: Post[]
   recents: Post[]
+  tags: TagCount[]
 }
 
-const { highlights, recents } = Astro.props
+const { highlights, recents, tags } = Astro.props
 
 const language = toLanguage(Astro.currentLocale)
 const strings = getStrings(language)
@@ -39,6 +41,13 @@ const alternates: AlternateLanguageLinks = {
   </Section>
   <Section id="posts" title={strings.home.recents} note={strings.home.recentsNote}>
     <HomePostList posts={recents} language={language} />
+    <TagChips
+      tags={tags}
+      language={language}
+      label={strings.tags.label}
+      note={strings.tags.note}
+      strings={strings.tags}
+    />
   </Section>
   <Section id="upcoming" title={strings.home.upcoming} note={strings.home.upcomingNote} isBoard>
     <HomeUpcoming strings={strings.upcoming} />

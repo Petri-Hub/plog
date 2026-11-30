@@ -1,0 +1,26 @@
+---
+import TagLayout from '@/layouts/TagLayout.astro'
+import { getRecentPosts, getTaggedPosts, getTags } from '@/contents/services/post.service'
+import type { TagCount } from '@/types/content.types'
+
+export async function getStaticPaths() {
+  const tags = await getTags('pt-br')
+
+  return tags.map(({ tag }) => ({
+    params: { tag },
+    props: { tag, tags },
+  }))
+}
+
+type Props = {
+  tag: string
+  tags: TagCount[]
+}
+
+const { tag, tags } = Astro.props
+
+const posts = await getTaggedPosts('pt-br', tag)
+const searchPosts = await getRecentPosts('pt-br')
+---
+
+<TagLayout tag={tag} posts={posts} tags={tags} searchPosts={searchPosts} />

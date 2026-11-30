@@ -4,7 +4,7 @@ import Column from './Column.astro'
 type Props = {
   id: string
   title: string
-  note: string
+  note?: string
   isBoard?: boolean
 }
 
@@ -17,7 +17,7 @@ const { id, title, note, isBoard = false } = Astro.props
       <h2 class="title" id={id}>
         {title}
       </h2>
-      <p class="note">{note}</p>
+      {note && <p class="note">{note}</p>}
     </div>
     <slot />
   </Column>

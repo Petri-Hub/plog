@@ -165,6 +165,21 @@ export const enUs: Strings = {
     newer: '← newer',
     older: 'older →',
   },
+  tags: {
+    label: 'Browse by tag',
+    note: 'or browse by tag',
+    postOne: 'post',
+    postMany: 'posts',
+  },
+  tag: {
+    title: 'Posts tagged {tag}',
+    description: 'Every post tagged {tag}, newest first.',
+    back: 'all posts',
+    kicker: 'posts tagged',
+    countOne: '1 post, newest first',
+    countMany: '{count} posts, newest first',
+    others: 'Other tags',
+  },
   about: {
     title: 'About',
     description: 'Who writes PLOG, and why it exists.',
@@ -176,6 +191,7 @@ export const enUs: Strings = {
     why: 'The best way I know to learn something is to explain it. Before I can write a concept down for someone else, I have to understand it, so every post is a record of something I studied well enough to teach.',
     nowTitle: 'Now',
     now: '[What you are studying or building right now.]',
+    topicsTitle: 'What I write about',
     elsewhereTitle: 'Elsewhere',
     colophonTitle: 'Colophon',
     colophon:

@@ -173,10 +173,10 @@ pnpm dev
 - ✅ An About page and a full-screen menu on small screens
 - ✅ Eight sample posts in both languages
 - ✅ A dark mode in Espresso brown
+- ✅ Tag pages in both languages, with the tag chips on the home and About pages
 
 ### Open
 
-- ⬜ Tag pages, and the tag chips that link to them from the home page
 - ⬜ A greeting message for visitors
 - ⬜ Comments that are easy for developers to read and write
 - ⬜ Analytics that show how the blog grows week over week

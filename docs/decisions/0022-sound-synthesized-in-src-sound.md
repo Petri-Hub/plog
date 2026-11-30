@@ -16,10 +16,10 @@ The design (`docs/design.md`, section 10) gives the site three sounds: a click o
 - Every sound is synthesized with the Web Audio API. There are no sound files. Oscillators make the tap and the click's body, and filtered noise makes the click's transient and every paper sound.
 - The click and the tap were tuned against Warp's files, which were analysed for length, envelope and spectrum only. Their files and code are not used. The click is a bright 12ms burst centred near 8kHz with a faint release click 0.11s later, peaking at about 0.09 before the master gain. The tap is a 260Hz tone of about 40ms with a 425Hz partial, peaking near 0.15.
 - The engine lives in `src/sound/sound.engine.ts`, a new folder and file kind (`<domain>.engine.ts`). It exports `handleUserGesture`, `playClick`, `playHover` and `playPaper`, and keeps the `AudioContext` private. `play` joins the function prefixes for functions that make a sound.
-- `Sounds.astro`, rendered once by `BaseLayout`, holds a script and no markup. It listens on `document`: `pointerdown` and a keyboard-generated `click` (`detail === 0`) play the click, and `pointerover` plays the tap on mouse pointers only. The tap's pitch follows the element's position among its siblings (the nearest `li`, when there is one), so a list plays a scale.
+- `Sounds.astro`, rendered once by `BaseLayout`, holds a script and no markup. It listens on `document`: every primary `pointerdown`, anywhere on the page, and every keyboard-generated `click` (`detail === 0`) play the click, and `pointerover` plays the tap on interactive elements, for mouse pointers only. The tap's pitch follows the element's position among its siblings (the nearest `li`, when there is one), so a list plays a scale.
 - `Desk.astro` calls `playPaper` after a nudge and five times, staggered, when the papers sweep. Both are skipped under reduced motion, and the sweep is skipped when the papers are hidden.
 - The engine creates its `AudioContext` on the first `pointerdown` or `keydown` and resumes it if needed. Until then every `play` function does nothing. The master volume is fixed and there is no sound toggle, because the browser's tab mute is enough.
-- Elements inside `[data-quiet]` stay silent on hover, which keeps post and About text from ticking. Clicks still sound.
+- Elements inside `[data-quiet]` stay silent on hover, which keeps post and About text from ticking. Clicks still sound everywhere.
 
 ## Consequences
 

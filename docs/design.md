@@ -266,7 +266,7 @@ All sounds are synthesized in the browser; there are no sound files. The volume 
 
 | Moment                       | Sound                                                                                                                                                               |
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Clicking a link or button    | "Mouse click": a dry, bright click like a mouse switch, about 12ms long, with a faint release click 0.11s later. Keyboard activation clicks too.                    |
+| Clicking anywhere            | "Mouse click": a dry, bright click like a mouse switch, about 12ms long, with a faint release click 0.11s later. Keyboard activation clicks too.                    |
 | Hovering a link, card or row | "Soft tap": a dull, low tap of about 260Hz and 25ms. Its pitch follows a pentatonic scale along a list, so moving down a list plays a gentle scale.                 |
 | Paper moving                 | A random pick from the paper mix (a notebook page, a quick page, a spiral-bound page, a sheet sliding over another), never the same twice in a row, at half volume. |
 

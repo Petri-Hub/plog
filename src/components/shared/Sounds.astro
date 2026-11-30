@@ -10,13 +10,13 @@
   const handlePointerDown = (event: PointerEvent): void => {
     handleUserGesture()
 
-    if (event.button === 0 && getInteractive(event)) {
+    if (event.button === 0) {
       playClick()
     }
   }
 
   const handleClick = (event: MouseEvent): void => {
-    if (event.detail === 0 && getInteractive(event)) {
+    if (event.detail === 0) {
       playClick()
     }
   }

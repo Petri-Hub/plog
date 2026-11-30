@@ -3,6 +3,7 @@ import type { MarkdownHeading } from 'astro'
 import { getRelativeLocaleUrl } from 'astro:i18n'
 import BaseLayout from './BaseLayout.astro'
 import PostCodeCopy from '@/components/post/PostCodeCopy.astro'
+import { PostComments } from '@/components/post/PostComments'
 import PostContents from '@/components/post/PostContents.astro'
 import PostHeader from '@/components/post/PostHeader.astro'
 import PostNeighbors from '@/components/post/PostNeighbors.astro'
@@ -13,7 +14,7 @@ import Section from '@/components/shared/Section.astro'
 import { getStrings } from '@/i18n/strings'
 import type { AdjacentPosts, Post } from '@/types/content.types'
 import { toLanguage } from '@/utils/locale.utils'
-import { createMarkdownUrlFromPostId, toAlternateMap } from '@/utils/post.utils'
+import { createMarkdownUrlFromPostId, toAlternateMap, toPostSlug } from '@/utils/post.utils'
 
 type Props = {
   post: Post
@@ -35,6 +36,11 @@ const sections = headings.filter(({ depth, slug }) => {
 
 const markdownUrl = new URL(createMarkdownUrlFromPostId(post.id), Astro.site).href
 const tldrPrompt = strings.post.tldrPrompt.replace('{url}', markdownUrl)
+const themeOrigin = import.meta.env.PUBLIC_GISCUS_THEME_ORIGIN ?? Astro.url.origin
+const commentThemes = {
+  light: new URL('/giscus/light.css', themeOrigin).href,
+  dark: new URL('/giscus/dark.css', themeOrigin).href,
+}
 const tldrUrl = `https://claude.ai/new?q=${encodeURIComponent(tldrPrompt)}`
 ---
 
@@ -67,4 +73,18 @@ const tldrUrl = `https://claude.ai/new?q=${encodeURIComponent(tldrPrompt)}`
       <PostNeighbors adjacent={adjacent} language={language} strings={strings.post} />
     </Section>
   )}
+  <Section
+    id="comments"
+    title={strings.post.comments}
+    note={strings.post.commentsNote}
+    isBoard
+    isStacked
+  >
+    <PostComments
+      client:idle
+      term={`posts/${toPostSlug(post.id)}`}
+      language={language}
+      themes={commentThemes}
+    />
+  </Section>
 </BaseLayout>

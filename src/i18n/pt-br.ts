@@ -162,6 +162,8 @@ export const ptBr: Strings = {
     newTab: '(abre em nova aba)',
     keepReading: 'Continue lendo',
     keepReadingNote: 'os posts ao lado deste',
+    comments: 'Comentários',
+    commentsNote: 'o que você curtiu, onde eu errei',
     newer: '← mais novo',
     older: 'mais antigo →',
   },

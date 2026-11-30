@@ -145,6 +145,8 @@ export type Strings = {
     newTab: string
     keepReading: string
     keepReadingNote: string
+    comments: string
+    commentsNote: string
     newer: string
     older: string
   }

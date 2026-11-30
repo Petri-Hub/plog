@@ -162,6 +162,8 @@ export const enUs: Strings = {
     newTab: '(opens in a new tab)',
     keepReading: 'Keep reading',
     keepReadingNote: 'the posts next to this one',
+    comments: 'Comments',
+    commentsNote: 'what you liked, what I got wrong',
     newer: '← newer',
     older: 'older →',
   },

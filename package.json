@@ -24,6 +24,7 @@
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.6",
     "@astrojs/vercel": "^11.0.22",
+    "@giscus/react": "^3.1.0",
     "astro": "^7.4.13",
     "preact": "^11.2.0",
     "react-hotkeys-hook": "^5.4.0"

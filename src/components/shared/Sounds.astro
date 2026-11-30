@@ -1,0 +1,21 @@
+<script>
+  import { handleUserGesture, playClick } from '@/sound/sound.engine'
+
+  const handlePointerDown = (event: PointerEvent): void => {
+    handleUserGesture()
+
+    if (event.button === 0) {
+      playClick()
+    }
+  }
+
+  const handleClick = (event: MouseEvent): void => {
+    if (event.detail === 0) {
+      playClick()
+    }
+  }
+
+  document.addEventListener('pointerdown', handlePointerDown, { capture: true, passive: true })
+  document.addEventListener('keydown', handleUserGesture, { capture: true, passive: true })
+  document.addEventListener('click', handleClick, { capture: true, passive: true })
+</script>

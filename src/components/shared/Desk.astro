@@ -74,8 +74,10 @@ const { language, isCleared, strings } = Astro.props
 
 <script>
   import type { TransitionBeforeSwapEvent } from 'astro:transitions/client'
+  import { playPaper } from '@/sound/sound.engine'
 
   const sweepDuration = 1200
+  const sweepSounds = 5
   const nudgeInterval = 400
   const nudgeLimit = 12
   const turnLimit = 3
@@ -126,6 +128,12 @@ const { language, isCleared, strings } = Astro.props
     }
 
     sweepTimer = window.setTimeout(() => papers.removeAttribute('data-moving'), sweepDuration)
+
+    if (papers.checkVisibility() && !reducedMotion.matches) {
+      for (let index = 0; index < sweepSounds; index++) {
+        window.setTimeout(playPaper, index * 90 + Math.random() * 40)
+      }
+    }
   }
 
   const handlePointerOver = (event: PointerEvent): void => {
@@ -155,6 +163,7 @@ const { language, isCleared, strings } = Astro.props
     paper.style.setProperty('--dx', `${dx}px`)
     paper.style.setProperty('--dy', `${dy}px`)
     paper.style.setProperty('--dr', `${dr}deg`)
+    playPaper()
   }
 
   document.addEventListener('astro:before-swap', handleBeforeSwap)

@@ -93,6 +93,9 @@ Dark mode is **Graphite**: it changes the surfaces and keeps the roles. Every co
 | Hatched shadow | Crimson at 40%                        | Crimson at 40%               | Diagonal lines under cards                    |
 | Shadow         | `#3b2a12` at 10%                      | Black at 35%                 | The sheet's shadow on the desk                |
 | Paper shadow   | `#3b2a12` at 24%                      | Black at 60%                 | Sticky notes and loose papers                 |
+| Code keyword   | `#6a3d8f`, plum                       | `#c9a8ec`                    | Keywords, tags and constants in code blocks   |
+| Code function  | `#1d6a72`, teal                       | `#7fd0d6`                    | Functions, types and attribute names in code  |
+| Code string    | `#9a4b2a`, terracotta                 | `#e8a07e`                    | Strings in code blocks                        |
 
 Sticky notes come in four colors, and dark mode uses dim versions with light text. Their text uses the sticky ink, and the joke status uses the sticky red, which is lighter than the dark crimson so it keeps a 4.5:1 contrast on the dim notes:
 
@@ -212,7 +215,7 @@ Four notes in a row on the kraft band, each in a different color and tilt: a han
 
 ### Contents paper and TL;DR note (post only)
 
-On wide screens, an index card titled "in this post" sits on the desk to the right of the sheet, tucked under its edge and tilted slightly. It lists the post's headings (sub-headings indented, long ones wrapping onto the next ruled line), marks the section being read in crimson with an arrow, and ends with "↑ back to top". Under it, a yellow sticky note reads "TL;DR · can't read all that? ask Claude ↗" and opens Claude with a summary request (see section 10). Both slide in together after the desk clears. On narrower screens they become an expandable "in this post" box and a yellow chip under the post title.
+On wide screens, an index card titled "in this post" sits on the desk to the right of the sheet, tucked under its edge and tilted slightly. It lists the post's headings (sub-headings indented, long ones wrapping onto the next ruled line), marks the section being read in crimson, and ends with "↑ back to top". Under it, a yellow sticky note reads "TL;DR · can't read all that? ask Claude ↗" and opens Claude with a summary request (see section 10). Both slide in together after the desk clears. On narrower screens they become an expandable "in this post" box and a yellow chip under the post title.
 
 ### Comments
 

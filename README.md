@@ -132,6 +132,10 @@ pnpm install
 pnpm dev
 ```
 
+### Comments
+
+The comment widget needs its theme files from a public address, so a local page shows it unstyled. To preview the real look, serve `public/` over HTTPS (for example with a Cloudflare quick tunnel) and start the dev server with `PUBLIC_GISCUS_THEME_ORIGIN` set to that address.
+
 ### Commands
 
 | Command        | Description                                |
@@ -173,12 +177,12 @@ pnpm dev
 - ✅ An About page and a full-screen menu on small screens
 - ✅ Eight sample posts in both languages
 - ✅ A dark mode in Espresso brown
+- ✅ Comments with Giscus, one thread per post for both languages
 - ✅ Tag pages in both languages, with the tag chips on the home and About pages
 
 ### Open
 
 - ⬜ A greeting message for visitors
-- ⬜ Comments that are easy for developers to read and write
 - ⬜ Analytics that show how the blog grows week over week
 - ⬜ A first post about who I am and what I do
 - ⬜ A rewrite of the site's copy, in both languages

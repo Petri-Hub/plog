@@ -223,7 +223,9 @@ On wide screens, an index card titled "in this post" sits on the desk to the rig
 
 ### Comments
 
-A section on the kraft band titled "Comments", with the count handwritten under the title ("2 comments · 1 reply"). Below it, one row with the reaction pills on the left and an Oldest/Newest switch on the right. Comments are paper cards with an avatar, name, time and an "Author" badge for Petri's replies; replies hang off a dashed line. The comment box has Write and Preview tabs and "Sign in with GitHub".
+A section on the kraft band titled "Comments", with a handwritten note under the title ("what you liked, what I got wrong"). Below it, one row with the thread's reactions on the left and a Newest/Oldest switch on the right, then the comment box, then the comments, newest first.
+
+Each comment is one square paper card with nothing boxed inside it: the avatar on the left, the name with an "Author" badge and a small time under it, the text, and handwritten reaction counts. Replies hang off a dashed line, and "Write a reply" is an underline. The comment box is one dashed card with a flat text area, a dashed blue line above its footer, and "Sign out" and "Comment" as handwritten words, the second in blue. Markdown inside comments follows the site's reading style: serif headings with dashed underlines, dashed rules, crimson quote bars, bordered code blocks and colored alert bars. The comment text is a little smaller than the post text. The count and Giscus's credit are not shown.
 
 ### Search
 
@@ -305,11 +307,9 @@ For the pages not designed yet: a **404 or 500 page** fits the desk metaphor wel
 
 ### Comments with Giscus
 
-Comments use [Giscus](https://giscus.app), backed by GitHub Discussions. The look in section 7 is reachable with a custom theme: Giscus accepts the URL of a CSS file instead of a built-in theme, and the page can switch Giscus's theme without reloading it, which covers light and dark mode. Its interface language is set per page.
+Comments use [Giscus](https://giscus.app), backed by GitHub Discussions, as ADR 0023 records. The look above is made with two custom theme files, `public/giscus/light.css` and `dark.css`: Giscus loads the one the page asks for into its frame, and the page switches between them when the reader flips light and dark mode. A post's two languages share one thread, named `posts/<slug>`, and the widget's own text follows the page language.
 
-What a theme cannot do: Giscus runs in an embedded frame, so the order of its parts is fixed, the hand-drawn wobble and the site's sounds do not reach inside it, and the theme file likely needs to be served with a CORS header. The comment count in the section head needs Giscus to send its metadata to the page.
-
-Before building it: decide whether a post's two languages share one thread or have one each, enable Discussions on the repository and install the Giscus app, load it only when the reader gets near it, check that Lighthouse stays at 100, and record the decision as an ADR.
+What a theme cannot do: Giscus runs in an embedded frame, so the order of its parts is fixed, the hand-drawn wobble and the site's sounds do not reach inside it, and its text comes from Giscus (only the "Owner" badge is redrawn, as "Author"). The theme files hold their own copy of the colors, so they change with `tokens.css`. The comments load when the browser is idle, which costs a few points of performance on posts and nothing in the other Lighthouse categories.
 
 ### TL;DR with Claude
 
@@ -350,7 +350,6 @@ Recorded so nobody spends time on them again without a new reason.
 ## 14. Open questions
 
 - The About page's personal text (the one-line introduction and the "Now" section) and the LinkedIn URL.
-- Whether a post's Portuguese and English versions share one comment thread.
 - Which providers to use for the newsletter and analytics.
 - The design of the 404 and 500 pages.
 - Whether the click sound plays reliably on the real site (it could not be confirmed inside the prototype's viewer).

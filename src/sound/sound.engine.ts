@@ -294,15 +294,15 @@ export const playClick = (): void => {
     noise: 'white',
     filters: [{ type: 'bandpass', frequency: 8000, q: 0.8 }],
     attack: 0.0005,
-    peak: 0.6,
+    peak: 0.42,
     duration: 0.012,
   })
-  playTone(running, { from: 1020, to: 900, peak: 0.04, attack: 0.0005, duration: 0.012 })
+  playTone(running, { from: 1020, to: 900, peak: 0.028, attack: 0.0005, duration: 0.012 })
   playNoise(running, {
     noise: 'white',
     filters: [{ type: 'bandpass', frequency: 8000, q: 0.8 }],
     attack: 0.0005,
-    peak: 0.04,
+    peak: 0.028,
     duration: 0.008,
     delay: 0.11,
   })

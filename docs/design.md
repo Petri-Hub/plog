@@ -191,7 +191,7 @@ Handwritten tags in dashed pill outlines, with a small count. They appear at the
 
 ### Sticky notes ("Coming up")
 
-Four notes in a row on the kraft band, each in a different color and tilt: a handwritten title, one line of text and a status at the bottom right. The current items are Analytics (next), Newsletter (planned), Comments (planned) and the joke Decent posts (someday, in red). They react to hover like desk papers.
+Four notes in a row on the kraft band, each in a different color and tilt: a handwritten title, one line of text and a status at the bottom right. The current items are Analytics (next), Comments (planned), Newsletter (planned) and the joke Decent posts (someday, in red). They react to hover like desk papers.
 
 ### Post header
 

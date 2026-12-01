@@ -31,6 +31,8 @@ const { title, description, alternates, searchPosts, isDeskCleared = false } = A
 const language = toLanguage(Astro.currentLocale)
 const strings = getStrings(language)
 
+const isVercelBuild = process.env.VERCEL === '1'
+
 const homeUrl = getRelativeLocaleUrl(language)
 const aboutUrl = getRelativeLocaleUrl(language, 'about')
 const rssUrl = getRelativeLocaleUrl(language, 'rss.xml')
@@ -85,7 +87,7 @@ const rssUrl = getRelativeLocaleUrl(language, 'rss.xml')
 
     <ClientRouter />
     <PostHog />
-    <SpeedInsights />
+    {isVercelBuild && <SpeedInsights />}
   </head>
   <body>
     <RoughFilter />

@@ -48,7 +48,7 @@ const notes = [
     <li class="note" data-nudge data-color={color} style={`--tilt: ${tilt}deg`}>
       <h3 class="title">{title}</h3>
       <p class="text">{text}</p>
-      <p class="status" data-joke={isJoke ? '' : undefined}>
+      <p class="status" data-done={isDone ? '' : undefined} data-joke={isJoke ? '' : undefined}>
         {isDone && (
           <svg class="check" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M3.5 13.2 9.2 19 20.5 5.5" />
@@ -148,6 +148,10 @@ const notes = [
     gap: 0.3rem;
     color: var(--color-sticky-ink);
     font-size: 0.95rem;
+
+    &[data-done] {
+      color: var(--color-sticky-green);
+    }
 
     &[data-joke] {
       color: var(--color-sticky-red);

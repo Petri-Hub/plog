@@ -1,4 +1,6 @@
 <script>
+  import { captureEvent } from '@/analytics/analytics.client'
+
   const handleCopy = async ({ target }: MouseEvent): Promise<void> => {
     const button = target instanceof Element ? target.closest('[data-copy-code]') : null
     const code = button?.closest('figure')?.querySelector('code')
@@ -11,6 +13,7 @@
 
     try {
       await navigator.clipboard.writeText(code.textContent ?? '')
+      captureEvent('code_copied', { content_length: code.textContent?.length ?? 0 })
       button.textContent = copied ?? null
     } catch {
       button.textContent = failed ?? null

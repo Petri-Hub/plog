@@ -49,12 +49,12 @@ const year = new Date().getFullYear()
         </p>
         <ul class="links">
           <li>
-            <a href="https://github.com/Petri-Hub">
+            <a href="https://github.com/Petri-Hub" data-posthog-external-link="github">
               GitHub <span aria-hidden="true">↗</span>
             </a>
           </li>
           <li>
-            <a href="https://petri.zip">
+            <a href="https://petri.zip" data-posthog-external-link="portfolio">
               {strings.portfolio} <span aria-hidden="true">↗</span>
             </a>
           </li>
@@ -64,11 +64,28 @@ const year = new Date().getFullYear()
     <div class="bottom">
       <p>© {year} Petri</p>
       <p>
-        {strings.built} <a href="https://github.com/Petri-Hub/plog">{strings.source}</a>
+        {strings.built}{' '}
+        <a href="https://github.com/Petri-Hub/plog" data-posthog-external-link="source">
+          {strings.source}
+        </a>
       </p>
     </div>
   </Column>
 </footer>
+
+<script>
+  import { captureEvent, getClickedValue } from '@/analytics/analytics.client'
+
+  const handleExternalLinkClick = (event: MouseEvent): void => {
+    const destination = getClickedValue(event, 'data-posthog-external-link')
+
+    if (destination) {
+      captureEvent('external_link_followed', { destination })
+    }
+  }
+
+  document.addEventListener('click', handleExternalLinkClick)
+</script>
 
 <style>
   .footer {

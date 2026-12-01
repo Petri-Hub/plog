@@ -9,7 +9,7 @@ type Props = {
 const { url, strings } = Astro.props
 ---
 
-<a class="tldr" href={url} target="_blank" rel="noopener">
+<a class="tldr" href={url} target="_blank" rel="noopener" data-posthog-tldr="inline">
   {strings.tldrTitle} · {strings.tldrText} <span aria-hidden="true">↗</span>
   <span class="sr-only">{strings.newTab}</span>
 </a>

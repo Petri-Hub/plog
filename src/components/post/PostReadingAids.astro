@@ -33,7 +33,7 @@ const { sections, tldrUrl, strings } = Astro.props
       </ol>
     </nav>
   )}
-  <a class="tldr" href={tldrUrl} target="_blank" rel="noopener">
+  <a class="tldr" href={tldrUrl} target="_blank" rel="noopener" data-posthog-tldr="sidebar">
     <span class="tldr-title">{strings.tldrTitle}</span>
     <span class="tldr-text">
       {strings.tldrText} <span aria-hidden="true">↗</span>
@@ -169,6 +169,7 @@ const { sections, tldrUrl, strings } = Astro.props
 
 <script>
   import type { TransitionBeforeSwapEvent } from 'astro:transitions/client'
+  import { captureEvent, getClickedValue } from '@/analytics/analytics.client'
 
   const currentLine = 0.35
 
@@ -196,6 +197,14 @@ const { sections, tldrUrl, strings } = Astro.props
     frame = requestAnimationFrame(handleContentsSync)
   }
 
+  const handleTldrClick = (event: MouseEvent): void => {
+    const placement = getClickedValue(event, 'data-posthog-tldr')
+
+    if (placement) {
+      captureEvent('post_tldr_opened', { placement })
+    }
+  }
+
   const handleBeforeSwap = ({ newDocument }: TransitionBeforeSwapEvent): void => {
     if (document.querySelector('[data-reading-aids]')) {
       newDocument.querySelector('[data-reading-aids]')?.setAttribute('data-settled', '')
@@ -203,6 +212,7 @@ const { sections, tldrUrl, strings } = Astro.props
   }
 
   window.addEventListener('scroll', handleScroll, { passive: true })
+  document.addEventListener('click', handleTldrClick)
   document.addEventListener('astro:page-load', handleContentsSync)
   document.addEventListener('astro:before-swap', handleBeforeSwap)
 </script>

@@ -81,12 +81,15 @@ export default defineConfig({
       },
     }),
   ],
+  redirects: {
+    '/': { status: 302, destination: '/pt-br/' },
+  },
   i18n: {
     locales: ['pt-br', 'en-us'],
     defaultLocale: 'pt-br',
     routing: {
       prefixDefaultLocale: true,
-      redirectToDefaultLocale: true,
+      redirectToDefaultLocale: false,
     },
   },
 

@@ -81,6 +81,7 @@ Almost everything here already has a pattern. A new folder, a new kind of file o
 |   <img src="https://cdn.simpleicons.org/typescript" width="20" height="20" alt="" />    | [TypeScript](https://www.typescriptlang.org/docs/) | All of the code, in strict mode                                                                   |
 | <img src="https://cdn.simpleicons.org/markdown/9198A1" width="20" height="20" alt="" /> | [Markdown](https://commonmark.org)                 | The posts                                                                                         |
 |  <img src="https://cdn.simpleicons.org/vercel/9198A1" width="20" height="20" alt="" />  | [Vercel](https://vercel.com/docs)                  | Hosting and Web Analytics, through the `@astrojs/vercel` adapter                                  |
+|     <img src="https://cdn.simpleicons.org/posthog" width="20" height="20" alt="" />     | [PostHog](https://posthog.com/docs)                | Cookieless analytics, from its own snippet                                                        |
 |      <img src="https://cdn.simpleicons.org/pnpm" width="20" height="20" alt="" />       | [pnpm](https://pnpm.io)                            | Dependencies and scripts                                                                          |
 |    <img src="https://cdn.simpleicons.org/prettier" width="20" height="20" alt="" />     | [Prettier](https://prettier.io/docs/)              | Formatting                                                                                        |
 |                                           🐶                                            | [Husky](https://typicode.github.io/husky/)         | The Git hook that runs Prettier before every commit                                               |
@@ -135,6 +136,10 @@ pnpm dev
 ### Comments
 
 The comment widget needs its theme files from a public address, so a local page shows it unstyled. To preview the real look, serve `public/` over HTTPS and start the dev server with `PUBLIC_GISCUS_THEME_ORIGIN` set to that address. The server must also send an `Access-Control-Allow-Origin: *` header, which `vercel.json` does in production but a tunnel does not add by itself. For example, run a small static server that adds the header and put a Cloudflare quick tunnel in front of it.
+
+### Analytics
+
+PostHog loads only when `PUBLIC_POSTHOG_TOKEN` is set, so local development, CI and Lighthouse send no events. Production gets it from the Vercel project's environment variables. To try it locally, start the dev server with the variable set to a project token.
 
 ### Commands
 

@@ -5,6 +5,7 @@ import { ClientRouter } from 'astro:transitions'
 import Desk from '@/components/shared/Desk.astro'
 import Footer from '@/components/shared/Footer.astro'
 import Header from '@/components/shared/Header.astro'
+import PostHog from '@/components/shared/PostHog.astro'
 import RoughFilter from '@/components/shared/RoughFilter.astro'
 import Sheet from '@/components/shared/Sheet.astro'
 import Sounds from '@/components/shared/Sounds.astro'
@@ -32,6 +33,8 @@ const strings = getStrings(language)
 const homeUrl = getRelativeLocaleUrl(language)
 const aboutUrl = getRelativeLocaleUrl(language, 'about')
 const rssUrl = getRelativeLocaleUrl(language, 'rss.xml')
+
+const postHogToken = import.meta.env.PUBLIC_POSTHOG_TOKEN
 ---
 
 <!doctype html>
@@ -80,6 +83,8 @@ const rssUrl = getRelativeLocaleUrl(language, 'rss.xml')
       handleSavedTheme()
       document.addEventListener('astro:after-swap', handleSavedTheme)
     </script>
+
+    {postHogToken && <PostHog token={postHogToken} />}
 
     <ClientRouter />
   </head>

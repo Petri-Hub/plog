@@ -17,7 +17,7 @@ Language models and the agents that browse for them read plain Markdown far more
 ## Consequences
 
 - An agent fetches the small index, then only the posts it needs, in either language. The index is written in English only, because a model can read both languages, so a summary in each would only repeat itself. The links stay separated by language, and each post's own Markdown file stays in the language it was written in.
-- `llms.txt` sits at the root of `src/pages/`, which `page.md` and `architecture.md` reserve for the redirecting `index.astro`, `404.astro` and `500.astro`. A crawler looks for the file at the root, so it is an exception. It also reads the dictionaries, like the RSS endpoints (ADR 0013), and the folder map lists neither.
+- `llms.txt` sits at the root of `src/pages/`, which `page.md` and `architecture.md` reserve for `404.astro` and `500.astro`. A crawler looks for the file at the root, so it is an exception. It also reads the dictionaries, like the RSS endpoints (ADR 0013), and the folder map lists neither.
 - The Markdown is the post source, so relative image paths point nowhere outside the site. There are no images in the posts yet. The first post with one needs a decision about how to rewrite its path.
 - Lighthouse doesn't audit the files, because they aren't HTML. The sitemap doesn't list them either, which is deliberate.
 - The `Content-Type` set in the endpoints only applies when a server renders them. The deployed files get the type Vercel assigns to the `.md` and `.txt` extensions, which is worth checking once after the first deploy.

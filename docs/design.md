@@ -26,7 +26,7 @@ These rules apply to every page and every new piece of interface.
 1. **Content is on the sheet, play is on the desk.** Anything a reader needs (text, navigation, controls) sits on the sheet or in a clearly attached paper. Desk papers are decoration and carry nothing essential.
 2. **Both languages, always.** Every visible string, label, joke, placeholder, accessible name and prompt exists in Portuguese and English, and switching language switches all of it.
 3. **Handwriting annotates; it never carries reading text.** The handwritten font is for notes beside headings, dates and tags, labels, small links and the desk. Paragraphs, titles and anything long use the print fonts.
-4. **Color means something.** Crimson marks titles and things you can open. Blue marks notes, links, guides and secondary actions. Kraft marks an inset area that holds other papers. Color is never the only signal; shape, text or position carries the same meaning.
+4. **Color means something.** Crimson marks titles you can open. Blue marks what you can click: links and controls, each with an underline, an outline or an arrow besides the color. Brown marks information that does nothing when clicked: dates, labels, statuses and handwritten notes. Kraft marks an inset area that holds other papers. Color is never the only signal; shape, text or position carries the same meaning.
 5. **Dashed lines are blueprint guides.** They frame the sheet, separate sections, outline cards and divide list rows. Use as few as the structure needs. Several horizontal lines stacked close together read as clutter (the tag page taught this), so prefer spacing when a line adds nothing.
 6. **Structure is information.** Numbers, circles and labels appear only when they mean something, such as the steps of an ordered list. Nothing is numbered for decoration.
 7. **One of everything.** One content column, one card style, one section pattern, one list-row pattern and one chip style, reused everywhere. A new pattern is discussed before it is built, as the repository's rules require.
@@ -78,24 +78,25 @@ Typical spacing is about 2.75rem above the content and 3.25rem below. The end of
 
 Dark mode is **Espresso**: a dark coffee brown with clay red and a dusty blue. It changes the surfaces and keeps the roles. Every color is used through its role, never directly.
 
-| Role           | Light                                 | Dark (Espresso)           | Used for                                      |
-| -------------- | ------------------------------------- | ------------------------- | --------------------------------------------- |
-| Paper          | `#f5efe3`                             | `#231e1b`                 | The sheet                                     |
-| Raised paper   | `#fbf8f1`                             | `#2b2522`                 | Cards, inputs, chips, code blocks             |
-| Desk           | `#ece4d4`                             | `#191513`                 | Everything around the sheet                   |
-| Ink            | `#211e1a`                             | `#ece2d4`                 | Section titles, strong text                   |
-| Body           | `#46413a`                             | `#cbc0b1`                 | Reading text                                  |
-| Muted          | `#6b645a`                             | `#9f9384`                 | Descriptions, secondary text, separators      |
-| Crimson        | `#a3172f`                             | `#c98272`                 | Logo, post and card titles, emphasis, hover   |
-| Blue           | `#24539e`                             | `#8fa5be`                 | Handwritten notes, links, meta, guides, focus |
-| Guide line     | Blue at 45%                           | Blue at 45%               | Dashed lines and borders                      |
-| Inset band     | Kraft: `#b08a5a` mixed 13% into paper | `#1c1816`, a deeper brown | "Coming up" and the comments section          |
-| Hatched shadow | Crimson at 40%                        | Crimson at 40%            | Diagonal lines under cards                    |
-| Shadow         | `#3b2a12` at 10%                      | Black at 35%              | The sheet's shadow on the desk                |
-| Paper shadow   | `#3b2a12` at 24%                      | Black at 60%              | Sticky notes and loose papers                 |
-| Code keyword   | `#6a3d8f`, plum                       | `#bda5b8`                 | Keywords, tags and constants in code blocks   |
-| Code function  | `#1d6a72`, teal                       | `#8bb0a6`                 | Functions, types and attribute names in code  |
-| Code string    | `#9a4b2a`, terracotta                 | `#d4a373`                 | Strings in code blocks                        |
+| Role           | Light                                 | Dark (Espresso)           | Used for                                               |
+| -------------- | ------------------------------------- | ------------------------- | ------------------------------------------------------ |
+| Paper          | `#f5efe3`                             | `#231e1b`                 | The sheet                                              |
+| Raised paper   | `#fbf8f1`                             | `#2b2522`                 | Cards, inputs, chips, code blocks                      |
+| Desk           | `#ece4d4`                             | `#191513`                 | Everything around the sheet                            |
+| Ink            | `#211e1a`                             | `#ece2d4`                 | Section titles, strong text                            |
+| Body           | `#46413a`                             | `#cbc0b1`                 | Reading text                                           |
+| Muted          | `#6b645a`                             | `#9f9384`                 | Descriptions, secondary text, separators               |
+| Note           | `#7d5127`, brown                      | `#c9a877`, tan            | Dates, meta lines, labels, statuses, handwritten notes |
+| Crimson        | `#a3172f`                             | `#c98272`                 | Logo, post and card titles, emphasis, hover            |
+| Blue           | `#24539e`                             | `#8fa5be`                 | Links, controls, guides, focus                         |
+| Guide line     | Blue at 45%                           | Blue at 45%               | Dashed lines and borders                               |
+| Inset band     | Kraft: `#b08a5a` mixed 13% into paper | `#1c1816`, a deeper brown | "Coming up" and the comments section                   |
+| Hatched shadow | Crimson at 40%                        | Crimson at 40%            | Diagonal lines under cards                             |
+| Shadow         | `#3b2a12` at 10%                      | Black at 35%              | The sheet's shadow on the desk                         |
+| Paper shadow   | `#3b2a12` at 24%                      | Black at 60%              | Sticky notes and loose papers                          |
+| Code keyword   | `#6a3d8f`, plum                       | `#bda5b8`                 | Keywords, tags and constants in code blocks            |
+| Code function  | `#1d6a72`, teal                       | `#8bb0a6`                 | Functions, types and attribute names in code           |
+| Code string    | `#9a4b2a`, terracotta                 | `#d4a373`                 | Strings in code blocks                                 |
 
 Sticky notes come in four colors, and dark mode uses dim versions with light text. Their text uses the sticky ink, and the joke status uses the sticky red, which is lighter than the dark crimson so it keeps a 4.5:1 contrast on the dim notes:
 
@@ -151,7 +152,7 @@ Conventions:
 - **Crimson titles are things you can open or read.** Section titles stay in ink.
 - **Meta lines use a middle dot.** Date, reading time and tags are separated by a muted "·": "Aug 14, 2026 · 4 min read · #networks #homelab".
 - **Handwritten notes are lowercase, short and slightly tilted** (1–3°).
-- **The logo** is "PLOG" in letter-spaced crimson serif with "petri's log" handwritten in blue underneath, tilted −2°, followed by a muted "·" and the About link.
+- **The logo** is "PLOG" in letter-spaced crimson serif with "petri's log" handwritten in brown underneath, tilted −2°, followed by a muted "·" and the About link.
 
 ## 6. Materials and textures
 
@@ -171,7 +172,7 @@ Conventions:
 
 ### Header
 
-The logo, a dot and the **About** link on the left. On the right, **Search** with its key hint (Ctrl K, or ⌘ K on a Mac), the **PT / EN** switch with the active language circled by hand, and the light/dark switch. Header items are handwritten. A dashed line closes the header across the sheet. There is no sound toggle: visitors mute the tab in the browser.
+The logo, a dot and the **About** link on the left. On the right, **Search** with its key hint (Ctrl K, or ⌘ K on a Mac), the **PT / EN** switch with the active language circled by hand, and the light/dark switch. Header items are handwritten, in ink, and the About link is underlined. A dashed line closes the header across the sheet. There is no sound toggle: visitors mute the tab in the browser.
 
 ### Hero (home only)
 
@@ -179,7 +180,7 @@ A handwritten note ("written down as I learn it"), the headline "A log of what I
 
 ### Cards
 
-Raised paper, a dashed border, the hatched shadow and a small lift on hover. Inside: a meta line, the title in crimson serif and a short description. The whole card is clickable through its title, and tags in the meta line are separate links. Cards are used for "Start here" on the home page (exactly three highlighted posts, three per row) and "Keep reading" on posts (two per row).
+Raised paper, a dashed border, the hatched shadow and a small lift on hover. Inside: a meta line, the title in crimson serif and a short description. The whole card is clickable through its title, and tags in the meta line are separate links, written in blue with a dashed underline so they read as links beside the brown date. Cards are used for "Start here" on the home page (exactly three highlighted posts, three per row) and "Keep reading" on posts (two per row).
 
 ### Post list
 

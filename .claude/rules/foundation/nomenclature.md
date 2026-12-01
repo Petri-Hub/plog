@@ -45,6 +45,7 @@
 | Layout            | `PascalCase` ending in `Layout.astro`                                                         | `BaseLayout.astro`, `PostLayout.astro`               |
 | Dictionary        | `<locale>.ts` in `src/i18n/`                                                                  | `pt-br.ts`, `en-us.ts`                               |
 | Global stylesheet | `<name>.css` in `src/styles/`                                                                 | `tokens.css`, `base.css`, `prose.css`                |
+| Browser client    | `<domain>.client.ts` in `src/analytics/`                                                      | `analytics.client.ts`                                |
 | Sound engine      | `<domain>.engine.ts` in `src/sound/`                                                          | `sound.engine.ts`                                    |
 | Markdown code     | `<domain>.<kind>.ts` in `src/markdown/`, where the kind is `theme`, `transformer` or `plugin` | `code.theme.ts`, `code.plugin.ts`                    |
 | Font file         | The name its publisher gives it, in `src/assets/fonts/`                                       | `Excalifont-Regular.woff2`                           |

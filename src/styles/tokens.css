@@ -9,6 +9,7 @@
   --color-ink: light-dark(#211e1a, #ece2d4);
   --color-body: light-dark(#46413a, #cbc0b1);
   --color-muted: light-dark(#6b645a, #9f9384);
+  --color-note: light-dark(#7d5127, #c9a877);
   --color-crimson: light-dark(#a3172f, #c98272);
   --color-blue: light-dark(#24539e, #8fa5be);
   --color-guide: color-mix(in srgb, var(--color-blue) 45%, transparent);

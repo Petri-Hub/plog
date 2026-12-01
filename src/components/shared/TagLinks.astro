@@ -32,13 +32,13 @@ const { tags, language } = Astro.props
     align-items: center;
     min-width: 1.5rem;
     min-height: 1.5rem;
-    color: inherit;
-    text-decoration: none;
+    color: var(--color-blue);
+    text-decoration: underline dashed var(--color-blue) 1px;
+    text-underline-offset: 0.25em;
 
     &:hover {
       color: var(--color-crimson);
-      text-decoration: underline var(--color-crimson) 1.5px;
-      text-underline-offset: 0.25em;
+      text-decoration: underline solid var(--color-crimson) 1.5px;
     }
   }
 </style>

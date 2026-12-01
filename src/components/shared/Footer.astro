@@ -74,16 +74,13 @@ const year = new Date().getFullYear()
 </footer>
 
 <script>
-  const handleExternalLinkClick = ({ target }: MouseEvent): void => {
-    const link =
-      target instanceof Element
-        ? target.closest<HTMLAnchorElement>('[data-posthog-external-link]')
-        : null
+  import { captureEvent, getClickedValue } from '@/analytics/analytics.client'
 
-    if (link) {
-      window.posthog?.capture('external_link_followed', {
-        destination: link.dataset.posthogExternalLink,
-      })
+  const handleExternalLinkClick = (event: MouseEvent): void => {
+    const destination = getClickedValue(event, 'data-posthog-external-link')
+
+    if (destination) {
+      captureEvent('external_link_followed', { destination })
     }
   }
 

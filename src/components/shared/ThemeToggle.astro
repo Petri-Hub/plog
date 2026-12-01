@@ -69,6 +69,8 @@ const { strings, isLarge = false } = Astro.props
 </style>
 
 <script>
+  import { captureEvent } from '@/analytics/analytics.client'
+
   const isDarkTheme = (): boolean => {
     const { theme } = document.documentElement.dataset
 
@@ -90,8 +92,7 @@ const { strings, isLarge = false } = Astro.props
 
     document.documentElement.dataset.theme = theme
     localStorage.setItem('theme', theme)
-    window.posthog?.capture('theme_changed', { theme })
-    window.posthog?.logger?.info('theme preference changed', { theme })
+    captureEvent('theme_changed', { theme })
     handleThemeSync()
   }
 

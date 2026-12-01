@@ -169,6 +169,7 @@ const { sections, tldrUrl, strings } = Astro.props
 
 <script>
   import type { TransitionBeforeSwapEvent } from 'astro:transitions/client'
+  import { captureEvent, getClickedValue } from '@/analytics/analytics.client'
 
   const currentLine = 0.35
 
@@ -196,14 +197,11 @@ const { sections, tldrUrl, strings } = Astro.props
     frame = requestAnimationFrame(handleContentsSync)
   }
 
-  const handleTldrClick = ({ target }: MouseEvent): void => {
-    const link =
-      target instanceof Element ? target.closest<HTMLAnchorElement>('[data-posthog-tldr]') : null
+  const handleTldrClick = (event: MouseEvent): void => {
+    const placement = getClickedValue(event, 'data-posthog-tldr')
 
-    if (link) {
-      window.posthog?.capture('post_tldr_opened', {
-        placement: link.dataset.posthogTldr,
-      })
+    if (placement) {
+      captureEvent('post_tldr_opened', { placement })
     }
   }
 

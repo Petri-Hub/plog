@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'preact/hooks'
 import { useHotkeys } from 'react-hotkeys-hook'
 import { SearchResults } from './SearchResults'
 import styles from './SearchMenu.module.css'
+import { captureEvent } from '@/analytics/analytics.client'
 import type { Strings } from '@/types/i18n.types'
 import type { Language } from '@/types/language.types'
 import type { SearchEntry } from '@/types/search.types'
@@ -65,18 +66,10 @@ export const SearchMenu = ({ entries, language, strings }: Props) => {
   )
 
   const handleSelect = (entry: SearchEntry): void => {
-    const searchMode = terms.length > 0 ? 'query' : 'recent'
-    const resultPosition = results.indexOf(entry) + 1
-
-    window.posthog?.capture('search_result_selected', {
-      result_position: resultPosition,
+    captureEvent('search_result_selected', {
+      result_position: results.indexOf(entry) + 1,
       result_count: matches.length,
-      search_mode: searchMode,
-    })
-    window.posthog?.logger?.info('search result selected', {
-      result_position: resultPosition,
-      result_count: matches.length,
-      search_mode: searchMode,
+      search_mode: terms.length > 0 ? 'query' : 'recent',
     })
     handleClose()
     void navigate(entry.url)

@@ -53,7 +53,7 @@ export const enUs: Strings = {
       title: 'Decent posts',
       text: 'Working on it. Everything above was practice.',
     },
-    next: 'next',
+    done: 'done',
     planned: 'planned',
     someday: 'someday',
   },

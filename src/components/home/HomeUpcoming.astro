@@ -8,19 +8,52 @@ type Props = {
 const { strings } = Astro.props
 
 const notes = [
-  { ...strings.analytics, status: strings.next, color: 'pink', tilt: -2, isJoke: false },
-  { ...strings.comments, status: strings.planned, color: 'blue', tilt: 1.5, isJoke: false },
-  { ...strings.newsletter, status: strings.planned, color: 'yellow', tilt: -1, isJoke: false },
-  { ...strings.decentPosts, status: strings.someday, color: 'mint', tilt: 2, isJoke: true },
+  {
+    ...strings.analytics,
+    status: strings.done,
+    color: 'pink',
+    tilt: -2,
+    isDone: true,
+    isJoke: false,
+  },
+  {
+    ...strings.comments,
+    status: strings.done,
+    color: 'blue',
+    tilt: 1.5,
+    isDone: true,
+    isJoke: false,
+  },
+  {
+    ...strings.newsletter,
+    status: strings.planned,
+    color: 'yellow',
+    tilt: -1,
+    isDone: false,
+    isJoke: false,
+  },
+  {
+    ...strings.decentPosts,
+    status: strings.someday,
+    color: 'mint',
+    tilt: 2,
+    isDone: false,
+    isJoke: true,
+  },
 ]
 ---
 
 <ul class="notes">
-  {notes.map(({ title, text, status, color, tilt, isJoke }) => (
+  {notes.map(({ title, text, status, color, tilt, isDone, isJoke }) => (
     <li class="note" data-nudge data-color={color} style={`--tilt: ${tilt}deg`}>
       <h3 class="title">{title}</h3>
       <p class="text">{text}</p>
-      <p class="status" data-joke={isJoke ? '' : undefined}>
+      <p class="status" data-done={isDone ? '' : undefined} data-joke={isJoke ? '' : undefined}>
+        {isDone && (
+          <svg class="check" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3.5 13.2 9.2 19 20.5 5.5" />
+          </svg>
+        )}
         {status}
       </p>
     </li>
@@ -110,14 +143,30 @@ const notes = [
   .status {
     align-self: flex-end;
     margin: auto 0 0;
-    color: var(--color-blue);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    color: var(--color-sticky-ink);
     font-size: 0.95rem;
-    text-decoration: underline wavy currentColor 1.5px;
-    text-underline-offset: 0.25em;
+
+    &[data-done] {
+      color: var(--color-sticky-green);
+    }
 
     &[data-joke] {
       color: var(--color-sticky-red);
       rotate: -6deg;
     }
+  }
+
+  .check {
+    width: 1.15rem;
+    height: 1.15rem;
+    fill: none;
+    stroke: var(--color-sticky-green);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: var(--filter-rough);
   }
 </style>

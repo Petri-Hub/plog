@@ -36,16 +36,20 @@ const { homeUrl, strings } = Astro.props
     color: var(--color-blue);
     font-family: var(--font-hand);
     font-size: 1.05rem;
-    text-decoration: none;
+    text-decoration: underline dashed var(--color-blue) 1px;
+    text-underline-offset: 0.3em;
 
-    &:hover {
-      color: var(--color-crimson);
+    @media (hover: hover) {
+      &:hover {
+        color: var(--color-crimson);
+        text-decoration: underline solid var(--color-crimson) 1.5px;
+      }
     }
   }
 
   .kicker {
     margin: 0;
-    color: var(--color-blue);
+    color: var(--color-note);
     font-family: var(--font-hand);
     font-size: 1.05rem;
     rotate: -2deg;

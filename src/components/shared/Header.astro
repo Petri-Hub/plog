@@ -99,17 +99,20 @@ const { language, homeUrl, aboutUrl, rssUrl, alternates, strings, searchPosts, s
     display: inline-grid;
     place-items: center;
     min-height: 2.5rem;
-    color: var(--color-muted);
+    color: var(--color-ink);
     font-family: var(--font-hand);
     font-size: 1.05rem;
-    text-decoration: none;
+    text-decoration: underline dashed var(--color-blue) 1px;
+    text-underline-offset: 0.3em;
 
     @media (width < 640px) {
       display: none;
     }
 
-    &:hover {
-      color: var(--color-crimson);
+    @media (hover: hover) {
+      &:hover {
+        color: var(--color-crimson);
+      }
     }
   }
 
@@ -123,7 +126,7 @@ const { language, homeUrl, aboutUrl, rssUrl, alternates, strings, searchPosts, s
   }
 
   .subtitle {
-    color: var(--color-blue);
+    color: var(--color-note);
     font-family: var(--font-hand);
     font-size: 0.95rem;
     rotate: -2deg;

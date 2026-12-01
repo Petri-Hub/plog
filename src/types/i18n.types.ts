@@ -50,7 +50,7 @@ export type Strings = {
     newsletter: UpcomingNoteStrings
     comments: UpcomingNoteStrings
     decentPosts: UpcomingNoteStrings
-    next: string
+    done: string
     planned: string
     someday: string
   }

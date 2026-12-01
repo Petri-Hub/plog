@@ -37,8 +37,10 @@ const { strings, isLarge = false } = Astro.props
     color: var(--color-ink);
     cursor: pointer;
 
-    &:hover {
-      color: var(--color-crimson);
+    @media (hover: hover) {
+      &:hover {
+        color: var(--color-crimson);
+      }
     }
   }
 

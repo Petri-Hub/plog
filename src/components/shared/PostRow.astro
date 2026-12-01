@@ -46,9 +46,11 @@ const { title, description, date, tags } = post.data
       border-top: var(--line-guide);
     }
 
-    &:hover .title a {
-      text-decoration: underline wavy var(--color-blue) 1.5px;
-      text-underline-offset: 0.3em;
+    @media (hover: hover) {
+      &:hover .title a {
+        text-decoration: underline wavy var(--color-blue) 1.5px;
+        text-underline-offset: 0.3em;
+      }
     }
 
     @media (width < 560px) {
@@ -62,7 +64,7 @@ const { title, description, date, tags } = post.data
 
   .date {
     grid-area: date;
-    color: var(--color-muted);
+    color: var(--color-note);
     font-family: var(--font-hand);
     font-size: 0.95rem;
     font-variant-numeric: tabular-nums;
@@ -104,7 +106,7 @@ const { title, description, date, tags } = post.data
     justify-self: end;
     min-width: 0;
     margin: 0;
-    color: var(--color-blue);
+    color: var(--color-note);
     font-family: var(--font-hand);
     font-size: 0.9rem;
     overflow-wrap: anywhere;

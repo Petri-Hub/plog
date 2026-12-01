@@ -30,8 +30,10 @@ const { url, strings } = Astro.props
       display: none;
     }
 
-    &:hover {
-      color: var(--color-sticky-red);
+    @media (hover: hover) {
+      &:hover {
+        color: var(--color-sticky-red);
+      }
     }
   }
 </style>

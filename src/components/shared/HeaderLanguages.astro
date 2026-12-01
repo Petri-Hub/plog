@@ -41,7 +41,7 @@ const { language, alternates, strings } = Astro.props
     align-items: center;
     margin: 0;
     padding: 0;
-    color: var(--color-muted);
+    color: var(--color-ink);
     font-family: var(--font-hand);
     font-size: 1.05rem;
     list-style: none;
@@ -59,9 +59,14 @@ const { language, alternates, strings } = Astro.props
     min-height: 2.5rem;
     text-decoration: none;
 
-    &:hover,
     &[aria-current='page'] {
       color: var(--color-crimson);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--color-crimson);
+      }
     }
 
     &[aria-current='page']::after {

@@ -53,7 +53,7 @@ export const ptBr: Strings = {
       title: 'Posts decentes',
       text: 'Tô trabalhando nisso. Tudo aí em cima foi treino.',
     },
-    next: 'próximo',
+    done: 'feito',
     planned: 'planejado',
     someday: 'algum dia',
   },

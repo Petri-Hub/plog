@@ -71,8 +71,10 @@ const links = [
     color: var(--color-ink);
     cursor: pointer;
 
-    &:hover {
-      color: var(--color-crimson);
+    @media (hover: hover) {
+      &:hover {
+        color: var(--color-crimson);
+      }
     }
   }
 
@@ -168,8 +170,10 @@ const links = [
     text-align: right;
     text-decoration: none;
 
-    &:hover {
-      color: var(--color-crimson);
+    @media (hover: hover) {
+      &:hover {
+        color: var(--color-crimson);
+      }
     }
   }
 

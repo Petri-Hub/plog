@@ -9,7 +9,3 @@ overrides:
   # React libraries run on Preact through preact/compat (ADR 0016)
   react: npm:@preact/compat@18.3.2
   react-dom: npm:@preact/compat@18.3.2
-
-allowBuilds:
-  # posthog-js depends on core-js, whose install script only prints a donation banner
-  core-js: false

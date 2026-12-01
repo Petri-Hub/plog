@@ -62,9 +62,11 @@ const { tags, language, label, note, strings } = Astro.props
     font-size: 1rem;
     text-decoration: none;
 
-    &:hover {
-      border-color: var(--color-crimson);
-      color: var(--color-crimson);
+    @media (hover: hover) {
+      &:hover {
+        border-color: var(--color-crimson);
+        color: var(--color-crimson);
+      }
     }
   }
 

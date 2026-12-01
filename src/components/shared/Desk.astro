@@ -43,8 +43,10 @@ const { language, isCleared, strings } = Astro.props
     isolation: isolate;
     transition: filter 0.4s ease;
 
-    &:hover {
-      filter: none;
+    @media (hover: hover) {
+      &:hover {
+        filter: none;
+      }
     }
   }
 

@@ -59,25 +59,34 @@ const { title, description, date, tags } = post.data
     text-decoration: underline dashed var(--color-blue) 1px;
     text-underline-offset: 0.3em;
 
-    &:hover {
-      color: var(--color-crimson);
+    @media (hover: hover) {
+      &:hover {
+        color: var(--color-crimson);
+      }
     }
   }
 
   .meta {
     display: flex;
     flex-wrap: wrap;
-    gap: 0 0.5rem;
+    gap: 0 1.3rem;
     margin: 0;
     color: var(--color-note);
     font-family: var(--font-hand);
     font-size: 0.92rem;
     line-height: 1.4;
+    clip-path: inset(-0.5rem -0.5rem -0.5rem -0.3rem);
+
+    & > * {
+      position: relative;
+    }
 
     & > * + *::before {
       content: '·' / '';
-      margin-right: 0.5rem;
+      position: absolute;
+      left: -0.65rem;
       color: var(--color-muted);
+      translate: -50% 0;
     }
   }
 

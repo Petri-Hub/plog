@@ -36,9 +36,11 @@ const { tags, language } = Astro.props
     text-decoration: underline dashed var(--color-blue) 1px;
     text-underline-offset: 0.25em;
 
-    &:hover {
-      color: var(--color-crimson);
-      text-decoration: underline solid var(--color-crimson) 1.5px;
+    @media (hover: hover) {
+      &:hover {
+        color: var(--color-crimson);
+        text-decoration: underline solid var(--color-crimson) 1.5px;
+      }
     }
   }
 </style>

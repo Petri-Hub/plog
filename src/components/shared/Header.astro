@@ -109,8 +109,10 @@ const { language, homeUrl, aboutUrl, rssUrl, alternates, strings, searchPosts, s
       display: none;
     }
 
-    &:hover {
-      color: var(--color-crimson);
+    @media (hover: hover) {
+      &:hover {
+        color: var(--color-crimson);
+      }
     }
   }
 

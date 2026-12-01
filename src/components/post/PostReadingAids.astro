@@ -122,9 +122,14 @@ const { sections, tldrUrl, strings } = Astro.props
       color: var(--color-blue);
     }
 
-    &:hover,
     &[aria-current='location'] {
       color: var(--color-crimson);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--color-crimson);
+      }
     }
   }
 
@@ -145,11 +150,18 @@ const { sections, tldrUrl, strings } = Astro.props
     transition: translate 0.25s ease;
     --delay: 0.6s;
 
-    &:hover,
     &:focus-visible {
       z-index: 2;
       color: var(--color-sticky-red);
       translate: 0 4px;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        z-index: 2;
+        color: var(--color-sticky-red);
+        translate: 0 4px;
+      }
     }
   }
 

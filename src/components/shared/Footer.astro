@@ -141,10 +141,12 @@ const year = new Date().getFullYear()
       font-size: 0.98rem;
       text-decoration: none;
 
-      &:hover {
-        color: var(--color-crimson);
-        text-decoration: underline wavy var(--color-blue) 1.5px;
-        text-underline-offset: 0.3em;
+      @media (hover: hover) {
+        &:hover {
+          color: var(--color-crimson);
+          text-decoration: underline wavy var(--color-blue) 1.5px;
+          text-underline-offset: 0.3em;
+        }
       }
     }
   }

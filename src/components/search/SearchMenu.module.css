@@ -13,8 +13,10 @@
   font-size: 1.05rem;
   cursor: pointer;
 
-  &:hover {
-    color: var(--color-crimson);
+  @media (hover: hover) {
+    &:hover {
+      color: var(--color-crimson);
+    }
   }
 
   & svg {

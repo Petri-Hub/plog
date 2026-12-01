@@ -43,8 +43,10 @@ const summary = count === 1 ? strings.countOne : strings.countMany.replace('{cou
     text-decoration: underline dashed var(--color-blue) 1px;
     text-underline-offset: 0.3em;
 
-    &:hover {
-      color: var(--color-crimson);
+    @media (hover: hover) {
+      &:hover {
+        color: var(--color-crimson);
+      }
     }
   }
 

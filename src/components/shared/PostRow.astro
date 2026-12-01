@@ -46,9 +46,11 @@ const { title, description, date, tags } = post.data
       border-top: var(--line-guide);
     }
 
-    &:hover .title a {
-      text-decoration: underline wavy var(--color-blue) 1.5px;
-      text-underline-offset: 0.3em;
+    @media (hover: hover) {
+      &:hover .title a {
+        text-decoration: underline wavy var(--color-blue) 1.5px;
+        text-underline-offset: 0.3em;
+      }
     }
 
     @media (width < 560px) {

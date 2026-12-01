@@ -35,9 +35,11 @@
       text-decoration: underline 1.5px var(--color-blue);
       text-underline-offset: 0.2em;
 
-      &:hover {
-        color: var(--color-crimson);
-        text-decoration-style: wavy;
+      @media (hover: hover) {
+        &:hover {
+          color: var(--color-crimson);
+          text-decoration-style: wavy;
+        }
       }
     }
 
@@ -127,8 +129,10 @@
         background: none;
         cursor: pointer;
 
-        &:hover {
-          color: var(--color-crimson);
+        @media (hover: hover) {
+          &:hover {
+            color: var(--color-crimson);
+          }
         }
       }
 

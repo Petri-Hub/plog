@@ -90,6 +90,8 @@ const { strings, isLarge = false } = Astro.props
 
     document.documentElement.dataset.theme = theme
     localStorage.setItem('theme', theme)
+    window.posthog?.capture('theme_changed', { theme })
+    window.posthog?.logger?.info('theme preference changed', { theme })
     handleThemeSync()
   }
 

@@ -11,6 +11,10 @@
 
     try {
       await navigator.clipboard.writeText(code.textContent ?? '')
+      const contentLength = code.textContent?.length ?? 0
+
+      window.posthog?.capture('code_copied', { content_length: contentLength })
+      window.posthog?.logger?.info('code copied', { content_length: contentLength })
       button.textContent = copied ?? null
     } catch {
       button.textContent = failed ?? null

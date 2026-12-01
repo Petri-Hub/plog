@@ -65,6 +65,19 @@ export const SearchMenu = ({ entries, language, strings }: Props) => {
   )
 
   const handleSelect = (entry: SearchEntry): void => {
+    const searchMode = terms.length > 0 ? 'query' : 'recent'
+    const resultPosition = results.indexOf(entry) + 1
+
+    window.posthog?.capture('search_result_selected', {
+      result_position: resultPosition,
+      result_count: matches.length,
+      search_mode: searchMode,
+    })
+    window.posthog?.logger?.info('search result selected', {
+      result_position: resultPosition,
+      result_count: matches.length,
+      search_mode: searchMode,
+    })
     handleClose()
     void navigate(entry.url)
   }

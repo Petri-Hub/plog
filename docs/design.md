@@ -98,7 +98,7 @@ Dark mode is **Espresso**: a dark coffee brown with clay red and a dusty blue. I
 | Code function  | `#1d6a72`, teal                       | `#8bb0a6`                 | Functions, types and attribute names in code           |
 | Code string    | `#9a4b2a`, terracotta                 | `#d4a373`                 | Strings in code blocks                                 |
 
-Sticky notes come in four colors, and dark mode uses dim versions with light text. Their text uses the sticky ink, and the joke status uses the sticky red, which is lighter than the dark crimson so it keeps a 4.5:1 contrast on the dim notes:
+Sticky notes come in four colors, and dark mode uses dim versions with light text. Their text uses the sticky ink, the joke status uses the sticky red, which is lighter than the dark crimson so it keeps a 4.5:1 contrast on the dim notes, and the check on a done status uses the sticky green, which keeps at least 4:1 on every sticky in light mode and above 5:1 in dark mode:
 
 | Sticky | Light     | Dark      |
 | ------ | --------- | --------- |
@@ -108,6 +108,7 @@ Sticky notes come in four colors, and dark mode uses dim versions with light tex
 | Blue   | `#cfdff2` | `#333a46` |
 | Ink    | `#3d3520` | `#eadfc6` |
 | Red    | `#a3172f` | `#e69b8a` |
+| Green  | `#1f6b34` | `#8fd19e` |
 
 Desk papers have their own palette, named `scrap` in the tokens, so it never mixes with the colors that build the page. Sticky notes on the desk use the sticky colors above, and loose papers cast the paper shadow:
 
@@ -196,7 +197,7 @@ One page for every tag, at `/<locale>/tags/<tag>`. The header matches the About 
 
 ### Sticky notes ("Coming up")
 
-Four notes in a row on the kraft band, each in a different color and tilt: a handwritten title, one line of text and a status at the bottom right. The current items are Analytics (next), Comments (planned), Newsletter (planned) and the joke Decent posts (someday, in red). They react to hover like desk papers.
+Four notes in a row on the kraft band, each in a different color and tilt: a handwritten title, one line of text and a status at the bottom right. The current items are Analytics (done), Comments (done), Newsletter (planned) and the joke Decent posts (someday, in red). A done status carries a small hand-drawn green check before the word. They react to hover like desk papers.
 
 ### Post header
 

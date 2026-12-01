@@ -139,7 +139,7 @@ The comment widget needs its theme files from a public address, so a local page 
 
 ### Analytics
 
-PostHog loads only when `PUBLIC_POSTHOG_TOKEN` is set, so local development, CI and Lighthouse send no events. Production gets it from the Vercel project's environment variables. To try it locally, start the dev server with the variable set to a project token.
+PostHog loads only when `PUBLIC_POSTHOG_TOKEN` is set, so local development, CI and Lighthouse send no events. Production gets it from the Vercel project's environment variables. To try it locally, start the dev server with the variable set to a project token. `docs/analytics.md` lists what PostHog collects and every setting that can change it.
 
 ### Commands
 

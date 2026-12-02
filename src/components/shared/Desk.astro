@@ -133,7 +133,8 @@ const { language, isCleared, strings } = Astro.props
 
     if (papers.checkVisibility() && !reducedMotion.matches) {
       for (let index = 0; index < sweepSounds; index++) {
-        window.setTimeout(playPaper, index * 90 + Math.random() * 40)
+        // Scheduled on the audio clock, so a page busy loading can't bunch the rustles up
+        playPaper((index * 90 + Math.random() * 40) / 1000)
       }
     }
   }

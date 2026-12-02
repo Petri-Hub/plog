@@ -41,7 +41,7 @@ const {
 } = Astro.props
 
 const isCut = surface === 'torn' || surface === 'receipt'
-const delay = ((top / 100) * 0.25).toFixed(3)
+const delay = ((top / 100) * 0.25 + Math.random() * 0.12).toFixed(3)
 ---
 
 <div

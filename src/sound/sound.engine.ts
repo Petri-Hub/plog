@@ -41,6 +41,7 @@ type NotebookPage = {
   bedTo: number
   attack?: number
   duration: number
+  delay: number
 }
 
 const masterVolume = 0.22
@@ -182,7 +183,7 @@ const playTone = (
 
 const playNotebook = (
   running: Engine,
-  { turnFrom, turnTo, bedFrom, bedTo, attack = 0.1, duration }: NotebookPage,
+  { turnFrom, turnTo, bedFrom, bedTo, attack = 0.1, duration, delay }: NotebookPage,
 ): void => {
   playNoise(running, {
     noise: 'crinkle',
@@ -191,6 +192,7 @@ const playNotebook = (
     attack,
     peak: 0.6,
     duration,
+    delay,
     output: running.paperBus,
   })
   playNoise(running, {
@@ -199,12 +201,14 @@ const playNotebook = (
     attack,
     peak: 0.35,
     duration,
+    delay,
     output: running.paperBus,
   })
 }
 
-const playNotebookPage = (running: Engine): void => {
+const playNotebookPage = (running: Engine, delay: number): void => {
   playNotebook(running, {
+    delay,
     turnFrom: between(1300, 1500),
     turnTo: between(2600, 2900),
     bedFrom: between(900, 1100),
@@ -213,8 +217,9 @@ const playNotebookPage = (running: Engine): void => {
   })
 }
 
-const playQuickPage = (running: Engine): void => {
+const playQuickPage = (running: Engine, delay: number): void => {
   playNotebook(running, {
+    delay,
     turnFrom: between(1400, 1600),
     turnTo: between(2700, 3000),
     bedFrom: between(1000, 1200),
@@ -224,10 +229,10 @@ const playQuickPage = (running: Engine): void => {
   })
 }
 
-const playSpiralPage = (running: Engine): void => {
+const playSpiralPage = (running: Engine, delay: number): void => {
   const gap = between(0.025, 0.04)
 
-  playNotebookPage(running)
+  playNotebookPage(running, delay)
 
   for (let ring = 0; ring < 4; ring++) {
     playNoise(running, {
@@ -236,13 +241,13 @@ const playSpiralPage = (running: Engine): void => {
       attack: 0.001,
       peak: 0.5,
       duration: 0.012,
-      delay: 0.02 + ring * gap,
+      delay: delay + 0.02 + ring * gap,
       output: running.paperBus,
     })
   }
 }
 
-const playSlidingSheet = (running: Engine): void => {
+const playSlidingSheet = (running: Engine, delay: number): void => {
   playNoise(running, {
     noise: 'white',
     filters: [
@@ -252,6 +257,7 @@ const playSlidingSheet = (running: Engine): void => {
     attack: 0.08,
     peak: 0.5,
     duration: between(0.32, 0.38),
+    delay,
     output: running.paperBus,
   })
   playNoise(running, {
@@ -263,7 +269,7 @@ const playSlidingSheet = (running: Engine): void => {
     attack: 0.05,
     peak: 0.45,
     duration: between(0.22, 0.28),
-    delay: 0.04,
+    delay: delay + 0.04,
     output: running.paperBus,
   })
 }
@@ -303,7 +309,7 @@ export const playClick = (): void => {
   })
 }
 
-export const playPaper = (): void => {
+export const playPaper = (delay = 0): void => {
   const running = getRunningEngine()
 
   if (!running) {
@@ -313,5 +319,5 @@ export const playPaper = (): void => {
   const choices = paperSounds.map((_, index) => index).filter((index) => index !== lastPaperSound)
 
   lastPaperSound = choices[Math.floor(Math.random() * choices.length)]
-  paperSounds[lastPaperSound](running)
+  paperSounds[lastPaperSound](running, delay)
 }

@@ -10,6 +10,9 @@ type Props = {
 }
 
 const { id, title, note, isBoard = false, isStacked = false } = Astro.props
+
+// A long line rises further than a short one at the same angle, so it tilts less
+const toTilt = (text: string): string => `${-Math.min(Math.max(48 / text.length, 1), 2)}deg`
 ---
 
 <section
@@ -23,7 +26,11 @@ const { id, title, note, isBoard = false, isStacked = false } = Astro.props
       <h2 class="title" id={id}>
         {title}
       </h2>
-      {note && <p class="note">{note}</p>}
+      {note && (
+        <p class="note" style={`--tilt: ${toTilt(note)}`}>
+          {note}
+        </p>
+      )}
     </div>
     <slot />
   </Column>
@@ -64,6 +71,6 @@ const { id, title, note, isBoard = false, isStacked = false } = Astro.props
     color: var(--color-note);
     font-family: var(--font-hand);
     font-size: 1.02rem;
-    rotate: -2deg;
+    rotate: var(--tilt);
   }
 </style>

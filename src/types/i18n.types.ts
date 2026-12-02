@@ -1,4 +1,4 @@
-type UpcomingNoteStrings = {
+type TitledTextStrings = {
   title: string
   text: string
 }
@@ -46,10 +46,10 @@ export type Strings = {
     upcomingNote: string
   }
   upcoming: {
-    analytics: UpcomingNoteStrings
-    newsletter: UpcomingNoteStrings
-    comments: UpcomingNoteStrings
-    decentPosts: UpcomingNoteStrings
+    analytics: TitledTextStrings
+    newsletter: TitledTextStrings
+    comments: TitledTextStrings
+    decentPosts: TitledTextStrings
     done: string
     planned: string
     someday: string
@@ -171,15 +171,44 @@ export type Strings = {
     back: string
     kicker: string
     heading: string
-    lede: string
-    whyTitle: string
-    why: string
-    nowTitle: string
-    now: string
-    topicsTitle: string
-    elsewhereTitle: string
-    colophonTitle: string
-    colophon: string
+    who: {
+      title: string
+      experience: string
+      work: string
+      linkedin: string
+      company: string
+      portfolio: string
+    }
+    likes: {
+      title: string
+      beforeEmphasis: string
+      emphasis: string
+      childhood: string
+      software: string
+      project: string
+      tech: string
+      repositories: string
+    }
+    topics: {
+      title: string
+      text: string
+      link: string
+    }
+    things: {
+      title: string
+      coding: TitledTextStrings
+      fomo: TitledTextStrings
+    }
+    ai: {
+      title: string
+      harness: string
+      skills: string
+      intro: string
+      visuals: TitledTextStrings
+      proofreading: TitledTextStrings
+      polish: TitledTextStrings
+    }
+    thanks: TitledTextStrings
   }
   rss: {
     title: string

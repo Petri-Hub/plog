@@ -1,0 +1,95 @@
+---
+import AboutLinks from './AboutLinks.astro'
+import Column from '@/components/shared/Column.astro'
+import type { Strings } from '@/types/i18n.types'
+
+type Props = {
+  highlightsUrl?: string
+  strings: Strings['about']
+}
+
+const { highlightsUrl, strings } = Astro.props
+const { who, likes, topics, things, ai, thanks } = strings
+
+const whoLinks = [
+  {
+    label: who.linkedin,
+    url: 'https://www.linkedin.com/in/fernando-petri',
+    destination: 'linkedin',
+  },
+  { label: who.company, url: 'https://weareglobals.com', destination: 'globals' },
+  { label: who.portfolio, url: 'https://petri.zip', destination: 'portfolio' },
+]
+
+const likesLinks = [
+  {
+    label: likes.project,
+    url: 'https://github.com/Petri-Hub/roblox-with-swe',
+    destination: 'roblox-with-swe',
+  },
+  {
+    label: likes.tech,
+    url: 'https://github.com/Petri-Hub/Petri-Hub#favorite-tech',
+    destination: 'favorite-tech',
+  },
+  {
+    label: likes.repositories,
+    url: 'https://github.com/Petri-Hub?tab=repositories',
+    destination: 'repositories',
+  },
+]
+
+const aiLinks = [
+  { label: ai.skills, url: 'https://github.com/Petri-Hub/my-skills', destination: 'my-skills' },
+  { label: ai.harness, url: 'https://github.com/Petri-Hub/demiurge', destination: 'demiurge' },
+]
+---
+
+<Column>
+  <div class="prose story">
+    <h2>{who.title}</h2>
+    <p>{who.experience}</p>
+    <p>{who.work}</p>
+    <AboutLinks links={whoLinks} />
+
+    <h2>{likes.title}</h2>
+    <p>
+      {likes.beforeEmphasis} <em>{likes.emphasis}</em>. {likes.childhood}
+    </p>
+    <p>{likes.software}</p>
+    <AboutLinks links={likesLinks} />
+
+    <h2>{topics.title}</h2>
+    <p>{topics.text}</p>
+    {highlightsUrl && <AboutLinks links={[{ label: topics.link, url: highlightsUrl }]} />}
+
+    <h2>{things.title}</h2>
+    <ul>
+      {[things.coding, things.fomo].map(({ title, text }) => (
+        <li>
+          <strong>{title}</strong> {text}
+        </li>
+      ))}
+    </ul>
+
+    <h2>{ai.title}</h2>
+    <p>{ai.intro}</p>
+    <ul>
+      {[ai.visuals, ai.proofreading, ai.polish].map(({ title, text }) => (
+        <li>
+          <strong>{title}.</strong> {text}
+        </li>
+      ))}
+    </ul>
+    <AboutLinks links={aiLinks} />
+
+    <h2>{thanks.title}</h2>
+    <p>{thanks.text}</p>
+  </div>
+</Column>
+
+<style>
+  .story {
+    padding-top: 0;
+  }
+</style>

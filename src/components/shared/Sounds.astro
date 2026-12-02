@@ -1,5 +1,5 @@
 <script>
-  import { handleUserGesture, playClick } from '@/sound/sound.engine'
+  import { handleUserGesture, playClick, playKey } from '@/sound/sound.engine'
 
   const handlePointerDown = (event: PointerEvent): void => {
     handleUserGesture()
@@ -15,7 +15,26 @@
     }
   }
 
+  const isTypingKey = ({ key, ctrlKey, metaKey }: KeyboardEvent): boolean => {
+    // Virtual keyboards report most keys as Unidentified
+    const isEdit = key.length === 1 || ['Backspace', 'Delete', 'Unidentified'].includes(key)
+
+    return isEdit && !ctrlKey && !metaKey
+  }
+
+  // On keydown, ahead of the input event, so the sound starts as early as the browser allows
+  const handleKeyDown = (event: KeyboardEvent): void => {
+    handleUserGesture()
+
+    const isTypingField =
+      event.target instanceof Element && event.target.closest('[data-typing-sound]')
+
+    if (isTypingField && isTypingKey(event)) {
+      playKey(event.key === ' ')
+    }
+  }
+
   document.addEventListener('pointerdown', handlePointerDown, { capture: true, passive: true })
-  document.addEventListener('keydown', handleUserGesture, { capture: true, passive: true })
+  document.addEventListener('keydown', handleKeyDown, { capture: true, passive: true })
   document.addEventListener('click', handleClick, { capture: true, passive: true })
 </script>

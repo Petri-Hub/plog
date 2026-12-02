@@ -2,7 +2,7 @@
 
 <br>
 
-<h3 align="center">My technical blog, in Portuguese and English.<br>A log of what I'm studying, written down as I learn it</h3>
+<h3 align="center">My technical blog, in Portuguese and English.<br>What I've been studying, jotted down as I learn it</h3>
 
 <p align="center">
   <img alt="Astro" src="https://img.shields.io/badge/Astro-BC52EE?logo=astro&logoColor=white" /> <a href="https://github.com/Petri-Hub/plog/commits/production"><img alt="Last commit" src="https://img.shields.io/github/last-commit/Petri-Hub/plog/production" /></a> <img alt="Time spent" src="https://img.shields.io/endpoint?url=https%3A%2F%2Flab-wakapi.petri.zip%2Fapi%2Fcompat%2Fshields%2Fv1%2FPetri%2Fproject%3Aplog%2Finterval%3Aall_time&label=time%20spent&logo=wakatime&logoColor=white&color=blue&cacheSeconds=3600" />
@@ -169,7 +169,7 @@ The comment widget needs its theme files from a public address, so a local page 
 - ✅ Rules for coding agents on components and styles, ahead of the visual design
 - ✅ Light and dark modes for reading at night, following the system until the reader picks one
 - ✅ The search as an accessible dialog in the header of every page, with ranked and highlighted matches
-- ✅ Sounds synthesized in the browser: paper and click
+- ✅ Sounds synthesized in the browser: paper, click and typing
 - ✅ The visual design: a notebook sheet on a drafting desk, with loose papers and sticky notes
 - ✅ View transitions between pages, with the desk sweeping away for reading
 - ✅ Code blocks in the site's colors, with a file label and a copy button
@@ -178,13 +178,13 @@ The comment widget needs its theme files from a public address, so a local page 
 - ✅ Sample posts in both languages to build the blog against, cleared before launch
 - ✅ A dark mode in Espresso brown
 - ✅ Comments with Giscus, one thread per post for both languages
-- ✅ Tag pages in both languages, with the tag chips on the home and About pages
+- ✅ Tag pages in both languages, with the tag chips on the home page
 - ✅ Analytics that show how the blog grows week over week
+- ✅ A casual rewrite of the site's copy and the About page, in both languages
 
 ### Open
 
 - ⬜ A greeting message for visitors
-- ⬜ A rewrite of the site's copy, in both languages
 
 ## References
 

@@ -276,6 +276,33 @@ const playSlidingSheet = (running: Engine, delay: number): void => {
 
 const paperSounds = [playNotebookPage, playQuickPage, playSpiralPage, playSlidingSheet]
 
+export const playKey = (isSpace: boolean): void => {
+  const running = getRunningEngine()
+
+  if (!running) {
+    return
+  }
+
+  const pitch = between(0.92, 1.08) * (isSpace ? 0.72 : 1)
+
+  playNoise(running, {
+    noise: 'white',
+    filters: [{ type: 'bandpass', frequency: 4800 * pitch, q: 1.4 }],
+    attack: 0.0005,
+    peak: 0.55,
+    duration: 0.016,
+  })
+  playTone(running, { from: 190 * pitch, to: 120, peak: 0.12, attack: 0.001, duration: 0.035 })
+  playNoise(running, {
+    noise: 'white',
+    filters: [{ type: 'bandpass', frequency: 6500 * pitch, q: 1.6 }],
+    attack: 0.0005,
+    peak: 0.18,
+    duration: 0.01,
+    delay: 0.065,
+  })
+}
+
 export const handleUserGesture = (): void => {
   engine ??= createEngine()
 

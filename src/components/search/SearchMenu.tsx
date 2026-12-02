@@ -138,6 +138,7 @@ export const SearchMenu = ({ entries, language, strings }: Props) => {
             autoComplete="off"
             spellcheck={false}
             placeholder={strings.placeholder}
+            data-typing-sound
             value={query}
             onInput={handleInput}
             onKeyDown={handleKeyDown}

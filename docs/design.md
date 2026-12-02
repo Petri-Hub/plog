@@ -275,6 +275,7 @@ All sounds are synthesized in the browser; there are no sound files. The volume 
 | Moment            | Sound                                                                                                                                                               |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Clicking anywhere | "Mouse click": a dry, bright click like a mouse switch, about 12ms long, with a faint release click 0.11s later. Keyboard activation clicks too.                    |
+| Typing in search  | "Mechanical key": a dry click with a low body and a faint release click, on every character or deletion, slightly varied in pitch and lower for the space bar.      |
 | Paper moving      | A random pick from the paper mix (a notebook page, a quick page, a spiral-bound page, a sheet sliding over another), never the same twice in a row, at half volume. |
 
 There is no sound on scrolling, on page load or in the draft's own controls, and no sound toggle on the page. The paper sounds follow reduced motion because they go with paper that moves.

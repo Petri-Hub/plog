@@ -184,20 +184,70 @@ export const enUs: Strings = {
   },
   about: {
     title: 'About',
-    description: 'Who writes PLOG, and why it exists.',
+    description: 'Who Petri is, and what this PLOG thing is.',
     back: 'home',
     kicker: 'about',
     heading: "Hi, I'm Petri",
-    lede: '[One line about who you are. Your words go here.]',
-    whyTitle: 'Why this blog exists',
-    why: 'The best way I know to learn something is to explain it. Before I can write a concept down for someone else, I have to understand it, so every post is a record of something I studied well enough to teach.',
-    nowTitle: 'Now',
-    now: '[What you are studying or building right now.]',
-    topicsTitle: 'What I write about',
-    elsewhereTitle: 'Elsewhere',
-    colophonTitle: 'Colophon',
-    colophon:
-      'Built with Astro and TypeScript, with posts written in Markdown. Titles are set in Cormorant Garamond, notes in Excalifont and text in Google Sans.',
+    who: {
+      title: 'Who I am',
+      experience:
+        "I've been a software engineer for over 4 years, mostly backend and full-stack, usually with Java and TypeScript. Right now I'm focusing on studying fundamentals, mostly software architecture and distributed systems.",
+      work: 'I work at a payments company, with mission-critical systems and a heavy focus on artificial intelligence, both using it and engineering with it.',
+      linkedin: 'have a look at my LinkedIn',
+      company: 'meet Globals, mission-critical',
+      portfolio: 'or drop by my portfolio',
+    },
+    likes: {
+      title: 'What I like',
+      beforeEmphasis: 'My biggest passion has always been to',
+      emphasis: 'create',
+      childhood:
+        'Around 12 to 14 I was already editing videos in all sorts of editors, had a YouTube channel and made games inside other games. I grew up wanting to create experiences.',
+      software:
+        'Programming fit like a glove, and today it is one of my biggest passions, precisely because the possibilities are huge. The same word, "software", covers the medical equipment operating on a patient and the game you open to unwind with those idiot friends of yours. It is amazing.',
+      project: 'one of my curious projects',
+      tech: 'my favorite tools and tech',
+      repositories: 'more projects on GitHub',
+    },
+    topics: {
+      title: 'What I write about here',
+      text: "Everything. Fundamentals I've studied, pre-chewed for you, some silly experiments, some interesting projects, recommendations of what I've been trying and whatever else comes up.",
+      link: 'have a look at the highlighted posts',
+    },
+    things: {
+      title: 'Two things about me',
+      coding: {
+        title: "I'll probably code until I die.",
+        text: "Seriously. Even rich, I'd still be programming: making games, testing something dumb, helping my family, whatever. My dream is to make a game, so even rich I'll be around, probably starting a company.",
+      },
+      fomo: {
+        title: 'I avoid FOMO and lean on fundamentals.',
+        text: 'Every day there is a new AI, a new approach. Most only fit one specific case, and people want to push them on you for all of them. Wait a bit to learn where your time should go. With FOMO you just waste it.',
+      },
+    },
+    ai: {
+      title: 'Are these posts written by AI?',
+      harness: 'my AI meta-harness, for quality',
+      skills: 'the skills I use with my AI agents',
+      intro:
+        'No. I write them myself, by hand: about 90% is my own text, typed in a Notepad, and then I wrap it up with AI. It comes in to help with three things:',
+      visuals: {
+        title: 'Visuals',
+        text: 'Diagrams, images and whatever else makes it a better read and helps you learn.',
+      },
+      proofreading: {
+        title: 'Proofreading and translation',
+        text: 'Those silly grammar slips, in Portuguese and English, so it is easier for you to read.',
+      },
+      polish: {
+        title: 'Polish',
+        text: 'Finding the weak spots: where an example is missing, where it got ambiguous and where I should probably be more specific.',
+      },
+    },
+    thanks: {
+      title: 'Thank you',
+      text: 'Thanks for spending a bit of your time here. I hope this content genuinely adds something for you, or maybe entertains you.',
+    },
   },
   rss: {
     title: 'PLOG',

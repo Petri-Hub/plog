@@ -8,7 +8,7 @@ The wireframes in `docs/wireframes/` are the first sketches from before the prot
 
 ## 1. The concept
 
-**PLOG is a notebook page on a drafting desk.** Every page is a sheet of paper lying on a blueprint table. The sheet holds the content: posts, lists, comments. Around it, the desk is covered in loose notes, printouts and sticky notes that make jokes about the life of a developer. The name is Petri's log, and the tagline says what it is: a log of what I'm studying, written down as I learn it.
+**PLOG is a notebook page on a drafting desk.** Every page is a sheet of paper lying on a blueprint table. The sheet holds the content: posts, lists, comments. Around it, the desk is covered in loose notes, printouts and sticky notes that make jokes about the life of a developer. The name is Petri's log, and the tagline says what it is: what I've been studying, jotted down as I learn it.
 
 That metaphor answers most design questions:
 
@@ -57,7 +57,7 @@ Inside the sheet, everything aligns to one centered column, at most **47rem** wi
 A page is a stack of sections. Every section follows the same pattern:
 
 1. A dashed line across the full width of the sheet, edge to edge.
-2. A section head: the title in serif and a short handwritten note beside it, tilted about 2°. The comments section is the one exception: its note sits under the title.
+2. A section head: the title in serif and a short handwritten note beside it, tilted about 2°. On "Start here", "All posts" and the comments section the note sits under the title.
 3. The content.
 
 Typical spacing is about 2.75rem above the content and 3.25rem below. The end of a post's text has 3.5rem below it so the next section has room.
@@ -152,7 +152,7 @@ Conventions:
 
 - **Crimson titles are things you can open or read.** Section titles stay in ink.
 - **Meta lines use a middle dot.** Date, reading time and tags are separated by a muted "·": "Aug 14, 2026 · 4 min read · #networks #homelab".
-- **Handwritten notes are lowercase, short and slightly tilted** (1–3°).
+- **Handwritten notes are lowercase, short and slightly tilted** (1–3°). Section head notes tilt less the longer they are, from 2° down to 1°.
 - **The logo** is "PLOG" in letter-spaced crimson serif with "petri's log" handwritten in brown underneath, tilted −2°, followed by a muted "·" and the About link.
 
 ## 6. Materials and textures
@@ -177,7 +177,7 @@ The logo, a dot and the **About** link on the left. On the right, **Search** wit
 
 ### Hero (home only)
 
-A handwritten note ("written down as I learn it"), the headline "A log of what I'm …" whose last word is handwritten in blue with a wavy underline and rotates every few seconds (studying, building, breaking, reading), and a one-paragraph introduction. **The hero has no buttons.** Search lives in the header, RSS in the footer, and the posts are right below.
+A handwritten note ("have a look around"), the headline "What I've been …" whose last word is handwritten in blue with a wavy underline and rotates every few seconds (studying, building, breaking, reading), and a one-paragraph introduction. **The hero has no buttons.** Search lives in the header, RSS in the footer, and the posts are right below.
 
 ### Cards
 
@@ -189,11 +189,11 @@ One row per post: the date (short, like "Nov 19") on the left, the title in crim
 
 ### Tag chips
 
-Handwritten tags in dashed pill outlines, with a small count. They appear at the end of "All posts" ("or browse by tag"), on tag pages ("Other tags") and on the About page. Tags never go above a list, because they push the content down.
+Handwritten tags in dashed pill outlines, with a small count. They appear at the end of "All posts" ("or browse by tag"), and on tag pages ("Other tags"). Tags never go above a list, because they push the content down.
 
 ### Tag page
 
-One page for every tag, at `/<locale>/tags/<tag>`. The header matches the About page: a back link ("all posts"), a handwritten "posts tagged" note, the tag as the title and a line with the count ("3 posts, newest first"). Under it comes a flat post list with full dates, and "Other tags" as chips. Every tag on a card, a list row or a post header is a link to its page. Tags are lowercase words joined by hyphens, and a tag used in one language has to exist in the other too, or the build fails.
+One page for every tag, at `/<locale>/tags/<tag>`. The header has a back link ("all posts"), a handwritten "posts tagged" note, the tag as the title and a line with the count ("3 posts, newest first"). Under it comes a flat post list with full dates, and "Other tags" as chips. Every tag on a card, a list row or a post header is a link to its page. Tags are lowercase words joined by hyphens, and a tag used in one language has to exist in the other too, or the build fails.
 
 ### Sticky notes ("Coming up")
 
@@ -231,21 +231,21 @@ Each comment is one square paper card with nothing boxed inside it: the avatar o
 
 ### Search
 
-Opened from the header or with Ctrl K / ⌘ K. A paper panel over the dimmed desk with a large search field, handwritten placeholder and a dashed line under the field that turns blue (and stays dashed) on focus. It lists the posts in the page's language and matches only that language, ignoring accents, so every match is text the reader can see. With an empty query it shows "Recent posts"; otherwise "Best matches" with a count, ranked title first, then tags, then description, with every word required. Matches are marked like a highlighter. Arrow keys, Enter and Esc work, and key hints sit at the bottom. The empty state is a joke: "Nothing here. Not even DNS." There is no language filter.
+Opened from the header or with Ctrl K / ⌘ K. A paper panel over the dimmed desk with a large search field, handwritten placeholder and a dashed line under the field that turns blue (and stays dashed) on focus. It lists the posts in the page's language and matches only that language, ignoring accents, so every match is text the reader can see. With an empty query it shows "Recent posts"; otherwise "What matched" with a count, ranked title first, then tags, then description, with every word required. Matches are marked like a highlighter. Arrow keys, Enter and Esc work, and key hints sit at the bottom. The empty state is short and plain: "Nothing here". There is no language filter.
 
 ### Footer
 
-"PLOG" with a one-line tagline; a "This blog" column (Home · About · RSS · Sitemap); an "Elsewhere" column (GitHub · LinkedIn · Portfolio, which links to petri.zip); and a last line with the copyright, "Built with Astro" and the source code link.
+"PLOG" with a one-line tagline; an "On this blog" column (Home · About · RSS · Sitemap); an "Elsewhere" column (GitHub · LinkedIn · Portfolio, which links to petri.zip); and a last line with the copyright, "Built with Astro" and the source code link.
 
 ## 8. Pages
 
-| Page   | Structure                                                                                                                                                             |
-| ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Home   | Header, hero, "Start here" (three cards), "All posts" (by year, with "or browse by tag" chips at the end), "Coming up" (sticky notes on kraft), footer. Desk visible. |
-| Post   | Header, post header, content, "Keep reading" (newer and older cards), comments (on kraft), footer. The desk clears; the contents paper and TL;DR note appear.         |
-| Tag    | "← all posts", "posts tagged", the tag as the title, a count ("2 posts, newest first"), a flat list with full dates, "Other tags". Desk visible.                      |
-| About  | "← home", "about", "Hi, I'm Petri", one line about the author, then: why this blog exists, now, what I write about (tag chips), elsewhere, colophon. Desk visible.    |
-| Search | A dialog over any page.                                                                                                                                               |
+| Page   | Structure                                                                                                                                                                                                                                                                                                                                              |
+| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Home   | Header, hero, "Start here" (three cards), "All posts" (by year, with "or browse by tag" chips at the end), "Coming up" (sticky notes on kraft), footer. Desk visible.                                                                                                                                                                                  |
+| Post   | Header, post header, content, "Keep reading" (newer and older cards), comments (on kraft), footer. The desk clears; the contents paper and TL;DR note appear.                                                                                                                                                                                          |
+| Tag    | "← all posts", "posts tagged", the tag as the title, a count ("2 posts, newest first"), a flat list with full dates, "Other tags". Desk visible.                                                                                                                                                                                                       |
+| About  | "← home", "about", "Hi, I'm Petri", then in one block with no dividing line "Who I am", "What I like", "What I write about here", "Two things about me" and "Are these posts written by AI?", then "Thank you". Each is a heading with text, some with a short list, and a section can end with small handwritten links that support it. Desk visible. |
+| Search | A dialog over any page.                                                                                                                                                                                                                                                                                                                                |
 
 Not designed yet: the 404 and 500 pages, the newsletter signup and anything for analytics. Section 11 says how to approach them.
 
@@ -292,7 +292,7 @@ There is no sound on scrolling, on page load or in the draft's own controls, and
 
 - **Bilingual by default.** Portuguese (pt-BR) and English (en-US), with the same slug for both versions of a post.
 - **Dates** follow the page language, written the way `Intl` writes them: "Nov 19" / "19 de nov." in lists, and "Aug 14, 2026" / "14 de ago. de 2026" on cards, tag pages and posts.
-- **Voice:** first person, plain and curious. The author is learning in public, so the tone is honest about not knowing everything. Short handwritten notes can be playful ("the posts I'd show a friend first", "the to-do list for this blog").
+- **Voice:** first person, casual and curious, never formal. The author is learning in public, so the tone is honest about not knowing everything. Short handwritten notes can be playful ("what I'd show a friend, or something recent", "what's (probably) coming next").
 - **Jokes** stay on the desk, sticky notes, empty states and notes. They never replace a clear label.
 
 ### Designing something new
@@ -352,7 +352,6 @@ Recorded so nobody spends time on them again without a new reason.
 
 ## 14. Open questions
 
-- The About page's personal text (the one-line introduction and the "Now" section) and the LinkedIn URL.
 - Which providers to use for the newsletter and analytics.
 - The design of the 404 and 500 pages.
 - Whether the click sound plays reliably on the real site (it could not be confirmed inside the prototype's viewer).

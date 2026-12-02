@@ -184,20 +184,70 @@ export const ptBr: Strings = {
   },
   about: {
     title: 'Sobre',
-    description: 'Quem escreve o PLOG e por que ele existe.',
+    description: 'Quem é o Petri e o que é esse tal de PLOG.',
     back: 'início',
     kicker: 'sobre',
     heading: 'Oi, eu sou o Petri',
-    lede: '[Uma linha sobre quem você é. Suas palavras aqui.]',
-    whyTitle: 'Por que este blog existe',
-    why: 'O melhor jeito que conheço de aprender algo é explicando. Antes de escrever um conceito para outra pessoa, preciso entendê-lo, então cada post é o registro de algo que estudei bem o bastante para ensinar.',
-    nowTitle: 'Agora',
-    now: '[O que você está estudando ou construindo agora.]',
-    topicsTitle: 'Sobre o que eu escrevo',
-    elsewhereTitle: 'Em outros lugares',
-    colophonTitle: 'Colofão',
-    colophon:
-      'Feito com Astro e TypeScript, com os posts escritos em Markdown. Os títulos usam Cormorant Garamond, as anotações Excalifont e o texto Google Sans.',
+    who: {
+      title: 'Quem eu sou',
+      experience:
+        'Sou engenheiro de software há mais de 4 anos, mais no backend e no fullstack, quase sempre com Java e TypeScript. Hoje estou focando em estudos de fundamentos, principalmente em arquitetura de software e sistemas distribuídos.',
+      work: 'Trabalho numa empresa de pagamentos, com sistema de missão crítica e que pega pesado em inteligência artificial, tanto no uso quanto na engenharia.',
+      linkedin: 'dê uma olhada no meu LinkedIn',
+      company: 'conheça a Globals, missão crítica',
+      portfolio: 'ou dê uma passada no meu portfólio',
+    },
+    likes: {
+      title: 'Do que eu gosto',
+      beforeEmphasis: 'Minha maior paixão sempre foi',
+      emphasis: 'criar',
+      childhood:
+        'Lá pelos 12, 14 anos eu já editava vídeo em vários editores, tinha canal no YouTube e fazia uns jogos dentro de outros jogos. Cresci querendo criar experiências.',
+      software:
+        'Programação caiu como uma luva, e hoje é uma das minhas maiores paixões, justamente porque as possibilidades são gigantescas. A mesma palavra, "software", vale pro equipamento médico que está operando um paciente e pro jogo que você abre pra relaxar com aqueles seus amigos idiotas. É sensacional.',
+      project: 'um dos meus projetos curiosos',
+      tech: 'minhas ferramentas e tech favoritas',
+      repositories: 'outros projetos no GitHub',
+    },
+    topics: {
+      title: 'Do que eu falo aqui',
+      text: 'De tudo. Fundamentos que eu estudei, já mastigados pra você, uns experimentos bestas, uns projetos interessantes, recomendações do que ando testando e o que mais pintar.',
+      link: 'dá uma olhada nos posts em destaque',
+    },
+    things: {
+      title: 'Duas coisas sobre mim',
+      coding: {
+        title: 'Provavelmente vou programar até morrer.',
+        text: 'Sério. Mesmo rico eu ainda programaria: fazendo jogo, testando alguma coisa imbecil, ajudando a família, o que for. Meu sonho é criar um jogo, então mesmo rico vou estar por aí, provavelmente abrindo uma empresa.',
+      },
+      fomo: {
+        title: 'Evito FOMO e me apoio em fundamentos.',
+        text: 'Todo dia sai uma IA nova, uma abordagem nova. A maioria só serve pra um caso específico, e querem te empurrar em todos. Vale esperar um pouco pra saber onde gastar seu tempo. Com FOMO você só perde ele.',
+      },
+    },
+    ai: {
+      title: 'Estes artigos são de IA?',
+      harness: 'meu meta-harness de IA, pra qualidade',
+      skills: 'as skills que eu uso com meus agentes de IA',
+      intro:
+        'Não. Quem escreve sou eu, na mão: uns 90% é texto meu, digitado num Notepad, e depois eu fecho com a IA. Ela entra pra ajudar em três coisas:',
+      visuals: {
+        title: 'Material visual',
+        text: 'Diagramas, imagens e o que mais deixar a leitura melhor e te ajudar a aprender.',
+      },
+      proofreading: {
+        title: 'Correção e tradução',
+        text: 'Aqueles errinhos bestas de gramática, em português e em inglês, pra você ler mais fácil.',
+      },
+      polish: {
+        title: 'Polimento',
+        text: 'Achar os pontos fracos do texto: onde faltou um exemplo, onde ficou ambíguo e onde talvez eu deva ser mais específico.',
+      },
+    },
+    thanks: {
+      title: 'Agradecimento',
+      text: 'Obrigado por dedicar um pouco do seu tempo aqui. Espero que este conteúdo genuinamente te agregue, ou talvez te divirta.',
+    },
   },
   rss: {
     title: 'PLOG',

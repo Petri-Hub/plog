@@ -179,12 +179,11 @@ The comment widget needs its theme files from a public address, so a local page 
 - ✅ A dark mode in Espresso brown
 - ✅ Comments with Giscus, one thread per post for both languages
 - ✅ Tag pages in both languages, with the tag chips on the home and About pages
+- ✅ Analytics that show how the blog grows week over week
 
 ### Open
 
 - ⬜ A greeting message for visitors
-- ⬜ Analytics that show how the blog grows week over week
-- ⬜ A first post about who I am and what I do
 - ⬜ A rewrite of the site's copy, in both languages
 
 ## References

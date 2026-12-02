@@ -38,10 +38,15 @@ const alternates: AlternateLanguageLinks = {
   <HomeHero strings={strings.home} />
   {recents.length > 0 && (
     <>
-      <Section id="highlights" title={strings.home.highlights} note={strings.home.highlightsNote}>
+      <Section
+        id="highlights"
+        title={strings.home.highlights}
+        note={strings.home.highlightsNote}
+        isStacked
+      >
         <HomePostCards posts={highlights} language={language} />
       </Section>
-      <Section id="posts" title={strings.home.recents} note={strings.home.recentsNote}>
+      <Section id="posts" title={strings.home.recents} note={strings.home.recentsNote} isStacked>
         <HomePostList posts={recents} language={language} />
         <TagChips
           tags={tags}

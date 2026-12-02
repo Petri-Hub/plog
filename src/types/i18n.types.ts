@@ -1,4 +1,4 @@
-type UpcomingNoteStrings = {
+type TitledTextStrings = {
   title: string
   text: string
 }
@@ -46,10 +46,10 @@ export type Strings = {
     upcomingNote: string
   }
   upcoming: {
-    analytics: UpcomingNoteStrings
-    newsletter: UpcomingNoteStrings
-    comments: UpcomingNoteStrings
-    decentPosts: UpcomingNoteStrings
+    analytics: TitledTextStrings
+    newsletter: TitledTextStrings
+    comments: TitledTextStrings
+    decentPosts: TitledTextStrings
     done: string
     planned: string
     someday: string

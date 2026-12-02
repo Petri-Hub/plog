@@ -182,10 +182,6 @@ The comment widget needs its theme files from a public address, so a local page 
 - ✅ Analytics that show how the blog grows week over week
 - ✅ A casual rewrite of the site's copy and the About page, in both languages
 
-### Open
-
-- ⬜ A greeting message for visitors
-
 ## References
 
 - [Astro documentation](https://docs.astro.build): the framework, and the first place to check, since Astro 7 is recent

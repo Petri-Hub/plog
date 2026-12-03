@@ -36,7 +36,11 @@ const alternates: AlternateLanguageLinks = {
   searchPosts={recents}
 >
   <HomeHero strings={strings.home} />
-  {recents.length > 0 && (
+  {recents.length === 0 ? (
+    <Section id="no-posts" title={strings.home.empty} note={strings.home.emptyNote} isStacked>
+      <p>{strings.home.emptyText}</p>
+    </Section>
+  ) : (
     <>
       <Section
         id="highlights"

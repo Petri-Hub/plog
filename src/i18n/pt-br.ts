@@ -29,6 +29,10 @@ export const ptBr: Strings = {
     words: ['estudando', 'construindo', 'quebrando', 'lendo'],
     subheading:
       'Engenharia de software, fundamentos e uns projetos/experimentos meio doidos. Espero que você saia daqui querendo programar algo.',
+    empty: 'Cadê os posts?',
+    emptyNote: 'calma, não quebrou nada',
+    emptyText:
+      'O blog tá todo pronto, só falta o principal: post. O primeiro ainda não saiu, então se tá meio vazio por aqui, é por isso. Volta logo!',
     highlights: 'Comece por aqui',
     highlightsNote: 'o que eu mostraria pra um amigo, ou algum assunto recente',
     recents: 'Todos os posts',

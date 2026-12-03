@@ -38,6 +38,9 @@ export type Strings = {
     heading: string
     words: [string, ...string[]]
     subheading: string
+    empty: string
+    emptyNote: string
+    emptyText: string
     highlights: string
     highlightsNote: string
     recents: string

@@ -29,6 +29,10 @@ export const enUs: Strings = {
     words: ['studying', 'building', 'breaking', 'reading'],
     subheading:
       'Software engineering, fundamentals and some slightly wild projects/experiments. I hope you leave wanting to code something.',
+    empty: 'Where are the posts?',
+    emptyNote: "relax, nothing's broken",
+    emptyText:
+      "The blog is all done, it's only missing the main thing: posts. The first one isn't out yet, so if it looks a bit empty around here, that's why. Come back soon!",
     highlights: 'Start here',
     highlightsNote: "what I'd show a friend, or something recent",
     recents: 'All posts',

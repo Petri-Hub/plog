@@ -22,8 +22,8 @@ export const ptBr: Strings = {
     source: 'Ver o código',
   },
   home: {
-    title: 'Início',
-    description: 'O que eu ando estudando e construindo, anotado em português e inglês.',
+    title: "Petri's blog",
+    description: 'Código, experimentos e bugs de um engenheiro de software que vive criando.',
     note: 'pode fuçar à vontade',
     heading: 'O que eu ando',
     words: ['estudando', 'construindo', 'quebrando', 'lendo'],
@@ -188,7 +188,7 @@ export const ptBr: Strings = {
   },
   about: {
     title: 'Sobre',
-    description: 'Quem é o Petri e o que é esse tal de PLOG.',
+    description: 'Quem é o Petri, o engenheiro de software por trás do PLOG.',
     back: 'início',
     kicker: 'sobre',
     heading: 'Oi, eu sou o Petri',
@@ -255,9 +255,9 @@ export const ptBr: Strings = {
   },
   share: {
     byline: 'por Petri',
+    homeHeadline: 'Conheça meu blog',
   },
   rss: {
-    title: 'PLOG',
-    description: 'O que eu ando estudando e construindo, em português.',
+    title: "PLOG | Petri's blog",
   },
 }

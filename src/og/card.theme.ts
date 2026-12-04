@@ -2,7 +2,6 @@
 export const cardColors = {
   paper: '#f5efe3',
   raised: '#fbf8f1',
-  body: '#46413a',
   note: '#7d5127',
   crimson: '#a3172f',
   guide: 'rgb(36 83 158 / 45%)',
@@ -12,6 +11,5 @@ export const cardColors = {
 
 export const cardFonts = {
   title: '--font-title',
-  text: '--font-text',
   hand: '--font-hand',
 } as const

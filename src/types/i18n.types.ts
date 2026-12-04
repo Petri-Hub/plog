@@ -215,9 +215,9 @@ export type Strings = {
   }
   share: {
     byline: string
+    homeHeadline: string
   }
   rss: {
     title: string
-    description: string
   }
 }

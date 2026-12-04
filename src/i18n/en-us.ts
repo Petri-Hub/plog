@@ -22,8 +22,8 @@ export const enUs: Strings = {
     source: 'See the code',
   },
   home: {
-    title: 'Home',
-    description: "What I've been studying and building, written up in Portuguese and English.",
+    title: "Petri's blog",
+    description: 'Code, experiments and bugs from a software engineer who keeps building.',
     note: 'have a look around',
     heading: "What I've been",
     words: ['studying', 'building', 'breaking', 'reading'],
@@ -188,7 +188,7 @@ export const enUs: Strings = {
   },
   about: {
     title: 'About',
-    description: 'Who Petri is, and what this PLOG thing is.',
+    description: 'Meet Petri, the software engineer behind PLOG.',
     back: 'home',
     kicker: 'about',
     heading: "Hi, I'm Petri",
@@ -255,9 +255,9 @@ export const enUs: Strings = {
   },
   share: {
     byline: 'by Petri',
+    homeHeadline: 'Meet my blog',
   },
   rss: {
-    title: 'PLOG',
-    description: "What I've been studying and building, in English.",
+    title: "PLOG | Petri's blog",
   },
 }

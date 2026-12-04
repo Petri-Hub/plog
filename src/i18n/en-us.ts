@@ -31,6 +31,8 @@ export const enUs: Strings = {
       'Software engineering, fundamentals and some slightly wild projects/experiments. I hope you leave wanting to code something.',
     empty: 'Where are the posts?',
     emptyNote: "relax, nothing's broken",
+    comingLead: 'Nothing is out yet. These are the next ones:',
+    comingStatus: 'in the queue',
     comingPosts: [
       {
         title: 'Cracked games: how OnlineFix tricks Steam and still runs on Linux',

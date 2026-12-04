@@ -31,6 +31,8 @@ export const ptBr: Strings = {
       'Engenharia de software, fundamentos e uns projetos/experimentos meio doidos. Espero que você saia daqui querendo programar algo.',
     empty: 'Cadê os posts?',
     emptyNote: 'calma, não quebrou nada',
+    comingLead: 'Ainda não saiu nenhum. Esses são os próximos:',
+    comingStatus: 'na fila',
     comingPosts: [
       {
         title: 'Jogos crackeados: como o OnlineFix engana a Steam e ainda roda no Linux',

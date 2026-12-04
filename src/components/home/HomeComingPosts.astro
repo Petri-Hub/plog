@@ -8,9 +8,12 @@ type Props = {
 const { strings } = Astro.props
 ---
 
+<p class="lead">{strings.comingLead}</p>
+
 <ul class="posts">
   {strings.comingPosts.map(({ title, text }) => (
     <li class="post">
+      <p class="status">{strings.comingStatus}</p>
       <h3 class="title">{title}</h3>
       <p class="text">{text}</p>
     </li>
@@ -18,6 +21,12 @@ const { strings } = Astro.props
 </ul>
 
 <style>
+  .lead {
+    max-width: 60ch;
+    margin: 0 0 1.25rem;
+    color: var(--color-body);
+  }
+
   .posts {
     margin: 0;
     padding: 0;
@@ -25,26 +34,51 @@ const { strings } = Astro.props
   }
 
   .post {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    grid-template-areas:
+      'status title'
+      '. text';
+    gap: 0.2rem 1rem;
     padding-block: 1rem;
 
     & + & {
       border-top: var(--line-guide);
     }
+
+    @media (width < 560px) {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        'status'
+        'title'
+        'text';
+    }
+  }
+
+  .status {
+    grid-area: status;
+    margin: 0;
+    color: var(--color-note);
+    font-family: var(--font-hand);
+    font-size: 0.95rem;
+    white-space: nowrap;
   }
 
   .title {
+    grid-area: title;
     margin: 0;
-    color: var(--color-ink);
+    color: var(--color-muted);
     font-family: var(--font-title);
-    font-size: 1.4rem;
+    font-size: 1.3rem;
     font-weight: 600;
     line-height: 1.2;
     text-wrap: balance;
   }
 
   .text {
+    grid-area: text;
     max-width: 60ch;
-    margin: 0.3rem 0 0;
+    margin: 0;
     color: var(--color-muted);
     font-size: 0.95rem;
     line-height: 1.5;

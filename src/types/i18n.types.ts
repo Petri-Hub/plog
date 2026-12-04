@@ -40,6 +40,8 @@ export type Strings = {
     subheading: string
     empty: string
     emptyNote: string
+    comingLead: string
+    comingStatus: string
     comingPosts: TitledTextStrings[]
     highlights: string
     highlightsNote: string

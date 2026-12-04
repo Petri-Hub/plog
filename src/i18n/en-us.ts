@@ -31,8 +31,16 @@ export const enUs: Strings = {
       'Software engineering, fundamentals and some slightly wild projects/experiments. I hope you leave wanting to code something.',
     empty: 'Where are the posts?',
     emptyNote: "relax, nothing's broken",
-    emptyText:
-      "The blog is all done, it's only missing the main thing: posts. The first one isn't out yet, so if it looks a bit empty around here, that's why. Come back soon!",
+    comingPosts: [
+      {
+        title: 'How cracked games still find an online match',
+        text: 'What OnlineFix changes under the hood, why the lobby keeps working and how to run it on Linux.',
+      },
+      {
+        title: 'Building for Roblox without knowing how to code',
+        text: 'My favorite project: an AI agent that lets non-technical people build a Roblox game.',
+      },
+    ],
     highlights: 'Start here',
     highlightsNote: "what I'd show a friend, or something recent",
     recents: 'All posts',

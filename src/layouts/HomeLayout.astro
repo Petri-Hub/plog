@@ -1,6 +1,7 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n'
 import BaseLayout from './BaseLayout.astro'
+import HomeComingPosts from '@/components/home/HomeComingPosts.astro'
 import HomeHero from '@/components/home/HomeHero.astro'
 import HomePostCards from '@/components/home/HomePostCards.astro'
 import HomePostList from '@/components/home/HomePostList.astro'
@@ -40,7 +41,7 @@ const alternates: AlternateLanguageLinks = {
   <HomeHero strings={strings.home} />
   {recents.length === 0 ? (
     <Section id="no-posts" title={strings.home.empty} note={strings.home.emptyNote} isStacked>
-      <p>{strings.home.emptyText}</p>
+      <HomeComingPosts strings={strings.home} />
     </Section>
   ) : (
     <>

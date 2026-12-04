@@ -31,8 +31,16 @@ export const ptBr: Strings = {
       'Engenharia de software, fundamentos e uns projetos/experimentos meio doidos. Espero que você saia daqui querendo programar algo.',
     empty: 'Cadê os posts?',
     emptyNote: 'calma, não quebrou nada',
-    emptyText:
-      'O blog tá todo pronto, só falta o principal: post. O primeiro ainda não saiu, então se tá meio vazio por aqui, é por isso. Volta logo!',
+    comingPosts: [
+      {
+        title: 'Como jogos crackeados ainda acham partida online',
+        text: 'O que o OnlineFix muda por baixo do capô, por que o lobby continua de pé e como isso roda no Linux.',
+      },
+      {
+        title: 'Programar no Roblox sem saber programar',
+        text: 'Meu projeto favorito: um agente de IA que deixa quem não é técnico montar um jogo no Roblox.',
+      },
+    ],
     highlights: 'Comece por aqui',
     highlightsNote: 'o que eu mostraria pra um amigo, ou algum assunto recente',
     recents: 'Todos os posts',

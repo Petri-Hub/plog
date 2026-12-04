@@ -1,0 +1,52 @@
+---
+import type { Strings } from '@/types/i18n.types'
+
+type Props = {
+  strings: Strings['home']
+}
+
+const { strings } = Astro.props
+---
+
+<ul class="posts">
+  {strings.comingPosts.map(({ title, text }) => (
+    <li class="post">
+      <h3 class="title">{title}</h3>
+      <p class="text">{text}</p>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .posts {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .post {
+    padding-block: 1rem;
+
+    & + & {
+      border-top: var(--line-guide);
+    }
+  }
+
+  .title {
+    margin: 0;
+    color: var(--color-ink);
+    font-family: var(--font-title);
+    font-size: 1.4rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  .text {
+    max-width: 60ch;
+    margin: 0.3rem 0 0;
+    color: var(--color-muted);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+</style>

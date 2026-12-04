@@ -49,6 +49,7 @@ paths:
 | `src/styles/base.css`          | Reset, element defaults, focus outline, `.sr-only`, reduced motion and page transitions                             | `base`           |
 | `src/styles/prose.css`         | Rendered Markdown under `.prose`                                                                                    | `prose`          |
 | `public/giscus/*.css`          | The Giscus theme files, loaded into its iframe; the only raw colors outside `tokens.css`, copied from it (ADR 0023) | None             |
+| `src/og/card.theme.ts`         | The colors of the share images, copied from the light values in `tokens.css` (ADR 0029)                             | None             |
 | `<Component>.astro`, `<style>` | That Astro component, scoped by Astro                                                                               | None, so it wins |
 | `<Component>.module.css`       | That Preact component, scoped by CSS Modules                                                                        | None, so it wins |
 

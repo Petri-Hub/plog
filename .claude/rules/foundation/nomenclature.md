@@ -48,6 +48,7 @@
 | Browser client    | `<domain>.client.ts` in `src/analytics/`                                                      | `analytics.client.ts`                                |
 | Sound engine      | `<domain>.engine.ts` in `src/sound/`                                                          | `sound.engine.ts`                                    |
 | Markdown code     | `<domain>.<kind>.ts` in `src/markdown/`, where the kind is `theme`, `transformer` or `plugin` | `code.theme.ts`, `code.plugin.ts`                    |
+| Share image code  | `card.<kind>.ts` in `src/og/`, where the kind is `theme`, `template` or `renderer`            | `card.template.ts`                                   |
 | Font file         | The name its publisher gives it, in `src/assets/fonts/`                                       | `Excalifont-Regular.woff2`                           |
 | Page              | lowercase route segment; dynamic parameters in brackets                                       | `index.astro`, `404.astro`, `[slug].astro`           |
 | Component folder  | lowercase name of the feature that renders it                                                 | `search/`, `home/`, `shared/`                        |

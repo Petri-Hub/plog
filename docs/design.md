@@ -316,9 +316,9 @@ What a theme cannot do: Giscus runs in an embedded frame, so the order of its pa
 
 ### Share cards
 
-A shared link shows a card drawn at 1200 by 630, one for each home page and one for each post, as ADR 0029 records. It is a light notebook page whatever the reader's mode: the logo and a handwritten label on top, the title in crimson serif, then "by Petri" and the domain at the bottom, with a dashed guide above and below the middle, both kept inside the margins. The label is the date on a post and "petri's log" on the home page. Under a post's title come its tags as chips; under the home headline comes the site's description. Other pages reuse the home card of their language.
+A shared link shows a card drawn at 1200 by 630, one for each home page and one for each post, as ADR 0029 records. It is a light notebook page whatever the reader's mode: the logo and a handwritten label on top, the title in crimson serif, then "by Petri" and the domain at the bottom, with a dashed guide above and below the middle, both kept inside the margins. The label is the date on a post and "petri's log" on the home page. The title is the post's, or "Meet my blog" on the home page, and under it come tags as chips: the post's own, or #code, #experiments and #bugs on the home page. No card carries a description, since the apps print it beside the image. Other pages reuse the home card of their language.
 
-Tried and dropped: tags without a box above the title, guides running edge to edge, kraft bands at the top and bottom, and a crimson header with white text, which looked like a news site.
+Tried and dropped: the description under the home headline, "Petri's blog" as that headline, tags without a box above the title, guides running edge to edge, kraft bands at the top and bottom, and a crimson header with white text, which looked like a news site.
 
 ### TL;DR with Claude
 

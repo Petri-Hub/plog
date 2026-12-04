@@ -10,16 +10,20 @@ export const toPostSlug = (id: string): string => {
   return id.split('/').slice(1).join('/')
 }
 
-export const createUrlFromPostId = (id: string): string => {
+const toPostPath = (id: string): string => {
   return `/${toPostLanguage(id)}/posts/${toPostSlug(id)}`
 }
 
+export const createUrlFromPostId = (id: string): string => {
+  return `${toPostPath(id)}/`
+}
+
 export const createMarkdownUrlFromPostId = (id: string): string => {
-  return `${createUrlFromPostId(id)}.md`
+  return `${toPostPath(id)}.md`
 }
 
 export const createTagUrl = (tag: string, language: Language): string => {
-  return `/${language}/tags/${tag}`
+  return `/${language}/tags/${tag}/`
 }
 
 export const toAlternateMap = ({ id, data }: Post): AlternateLanguageLinks => {

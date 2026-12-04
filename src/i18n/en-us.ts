@@ -39,8 +39,8 @@ export const enUs: Strings = {
         text: 'What OnlineFix swaps under the hood, why the lobby keeps finding a match, and how the whole thing runs on Linux.',
       },
       {
-        title: 'Lemon: my AI builds Roblox games through Discord',
-        text: 'My favorite project: an agent that lets non-technical people build a game just by talking to it.',
+        title: 'Lemon: my AI builds Roblox games for non-technical people through Discord',
+        text: 'My favorite project: an agent that turns a plain conversation into a playable Roblox game.',
       },
     ],
     highlights: 'Start here',

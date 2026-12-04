@@ -39,8 +39,8 @@ export const ptBr: Strings = {
         text: 'O que o OnlineFix troca por baixo do capô, por que o lobby continua achando partida e como tudo isso roda no Linux.',
       },
       {
-        title: 'Lemon: minha IA faz jogos no Roblox pelo Discord',
-        text: 'Meu projeto favorito: um agente que deixa pessoas não técnicas criar um jogo só conversando.',
+        title: 'Lemon: minha IA faz jogos no Roblox para pessoas não técnicas pelo Discord',
+        text: 'Meu projeto favorito: um agente que transforma uma conversa num jogo de Roblox pra jogar.',
       },
     ],
     highlights: 'Comece por aqui',

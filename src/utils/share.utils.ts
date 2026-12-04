@@ -1,10 +1,5 @@
-import type { Strings } from '@/types/i18n.types'
 import type { Language } from '@/types/language.types'
 import type { ShareImage } from '@/types/share.types'
-
-export const toHeadline = ({ heading, words: [firstWord] }: Strings['home']): string => {
-  return `${heading} ${firstWord}`
-}
 
 export const createShareImage = (url: string, title: string, byline: string): ShareImage => {
   return { url, alt: `PLOG: ${title}, ${byline}` }

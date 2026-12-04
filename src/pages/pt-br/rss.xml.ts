@@ -17,7 +17,7 @@ export const GET: APIRoute = async (context) => {
 
   return rss({
     title: strings.rss.title,
-    description: strings.rss.description,
+    description: strings.home.description,
     site: new URL(getRelativeLocaleUrl(language), context.site),
     customData: `<language>${getLanguageDetails(language).tag}</language>`,
     items: posts.map(({ id, data: { title, description, date, tags } }) => ({

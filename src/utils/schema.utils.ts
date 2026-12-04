@@ -7,6 +7,8 @@ import { toAbsoluteUrl } from './share.utils'
 
 const context = 'https://schema.org'
 
+export const authorName = 'Fernando Petri'
+
 export const createAuthorUrl = (language: Language, site: URL | undefined): string => {
   return toAbsoluteUrl(`/${language}/about/`, site)
 }
@@ -14,7 +16,7 @@ export const createAuthorUrl = (language: Language, site: URL | undefined): stri
 const createAuthorSchema = (language: Language, site: URL | undefined): StructuredData => {
   return {
     '@type': 'Person',
-    name: 'Fernando Petri',
+    name: authorName,
     alternateName: 'Petri',
     url: createAuthorUrl(language, site),
     sameAs: [
@@ -34,6 +36,7 @@ export const createWebSiteSchema = (
     '@context': context,
     '@type': 'WebSite',
     name: 'PLOG',
+    alternateName: ["Petri's blog", "petri's log"],
     url: toAbsoluteUrl(`/${language}/`, site),
     description,
     inLanguage: getLanguageDetails(language).tag,

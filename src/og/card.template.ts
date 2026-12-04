@@ -5,7 +5,6 @@ import type { Post } from '@/types/content.types'
 import type { Language } from '@/types/language.types'
 import { toLocalizedDate } from '@/utils/date.utils'
 import { toPostLanguage } from '@/utils/post.utils'
-import { toHeadline } from '@/utils/share.utils'
 
 type CardParts = {
   label: string
@@ -17,6 +16,7 @@ type CardParts = {
 
 const longTitle = 64
 const chipHeight = 64
+const homeTags = ['code', 'experiments', 'bugs']
 const guide = `3px dashed ${cardColors.guide}`
 
 const createRow = (children: Node[], style: Record<string, string | number>): Node => {
@@ -91,19 +91,21 @@ const createTagChip = (tag: string): Node => {
   })
 }
 
+const createTagRow = (tags: string[]): Node => {
+  return container({
+    // Tags that don't fit on the first line wrap out of sight instead of being cut in half
+    style: { display: 'flex', flexWrap: 'wrap', gap: 19, height: chipHeight, overflow: 'hidden' },
+    children: tags.map(createTagChip),
+  })
+}
+
 export const createHomeCard = (language: Language, site: URL): Node => {
   const strings = getStrings(language)
 
   return createCard({
     label: strings.header.subtitle,
-    title: toHeadline(strings.home),
-    detail: text(strings.home.description, {
-      fontFamily: cardFonts.text,
-      fontSize: 40,
-      lineHeight: 1.4,
-      lineClamp: 3,
-      color: cardColors.body,
-    }),
+    title: strings.share.homeHeadline,
+    detail: createTagRow(homeTags),
     byline: strings.share.byline,
     site,
   })
@@ -115,11 +117,7 @@ export const createPostCard = ({ id, data }: Post, site: URL): Node => {
   return createCard({
     label: toLocalizedDate(data.date, language),
     title: data.title,
-    detail: container({
-      // Tags that don't fit on the first line wrap out of sight instead of being cut in half
-      style: { display: 'flex', flexWrap: 'wrap', gap: 19, height: chipHeight, overflow: 'hidden' },
-      children: data.tags.map(createTagChip),
-    }),
+    detail: createTagRow(data.tags),
     byline: getStrings(language).share.byline,
     site,
   })

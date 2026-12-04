@@ -81,6 +81,7 @@ Almost everything here already has a pattern. A new folder, a new kind of file o
 |   <img src="https://cdn.simpleicons.org/typescript" width="20" height="20" alt="" />    | [TypeScript](https://www.typescriptlang.org/docs/) | All of the code, in strict mode                                                                   |
 | <img src="https://cdn.simpleicons.org/markdown/9198A1" width="20" height="20" alt="" /> | [Markdown](https://commonmark.org)                 | The posts                                                                                         |
 |  <img src="https://cdn.simpleicons.org/vercel/9198A1" width="20" height="20" alt="" />  | [Vercel](https://vercel.com/docs)                  | Hosting and Web Analytics, through the `@astrojs/vercel` adapter                                  |
+|       <img src="https://takumi.kane.tw/logo.svg" width="20" height="20" alt="" />       | [Takumi](https://takumi.kane.tw/docs/)             | The share images, drawn at build time                                                             |
 |      <img src="https://cdn.simpleicons.org/pnpm" width="20" height="20" alt="" />       | [pnpm](https://pnpm.io)                            | Dependencies and scripts                                                                          |
 |    <img src="https://cdn.simpleicons.org/prettier" width="20" height="20" alt="" />     | [Prettier](https://prettier.io/docs/)              | Formatting                                                                                        |
 |                                           🐶                                            | [Husky](https://typicode.github.io/husky/)         | The Git hook that runs Prettier before every commit                                               |
@@ -105,6 +106,7 @@ Almost everything here already has a pattern. A new folder, a new kind of file o
 │   ├── i18n             # the interface text, one dictionary per language
 │   ├── layouts          # the page shells that pages render into
 │   ├── markdown         # build-time Markdown code: the code theme and plugins
+│   ├── og               # build-time code that draws the share images
 │   ├── pages            # the routes, under /pt-br and /en-us
 │   ├── styles           # the global CSS: tokens, base styles and post text
 │   ├── types            # types shared across the code
@@ -181,6 +183,7 @@ The comment widget needs its theme files from a public address, so a local page 
 - ✅ Tag pages in both languages, with the tag chips on the home page
 - ✅ Analytics that show how the blog grows week over week
 - ✅ A casual rewrite of the site's copy and the About page, in both languages
+- ✅ Share previews: an image for each home page and post, Open Graph and Twitter tags, JSON-LD and canonical URLs
 
 ## References
 

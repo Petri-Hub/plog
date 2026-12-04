@@ -314,6 +314,12 @@ Comments use [Giscus](https://giscus.app), backed by GitHub Discussions, as ADR 
 
 What a theme cannot do: Giscus runs in an embedded frame, so the order of its parts is fixed, the hand-drawn wobble and the site's sounds do not reach inside it, and its text comes from Giscus (only the "Owner" badge is redrawn, as "Author"). The theme files hold their own copy of the colors, so they change with `tokens.css`. The comments load when the browser is idle, which costs a few points of performance on posts and nothing in the other Lighthouse categories.
 
+### Share cards
+
+A shared link shows a card drawn at 1200 by 630, one for each home page and one for each post, as ADR 0029 records. It is a light notebook page whatever the reader's mode: the logo and a handwritten label on top, the title in crimson serif, then "by Petri" and the domain at the bottom, with a dashed guide above and below the middle, both kept inside the margins. The label is the date on a post and "petri's log" on the home page. Under a post's title come its tags as chips; under the home headline comes the site's description. Other pages reuse the home card of their language.
+
+Tried and dropped: tags without a box above the title, guides running edge to edge, kraft bands at the top and bottom, and a crimson header with white text, which looked like a news site.
+
 ### TL;DR with Claude
 
 The TL;DR note opens `https://claude.ai/new?q=` followed by a URL-encoded prompt. The prompt points to the post's plain Markdown version (`/<locale>/posts/<slug>.md`), which the site already publishes, and asks in the page's language for:

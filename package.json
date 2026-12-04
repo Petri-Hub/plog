@@ -28,7 +28,8 @@
     "@vercel/speed-insights": "^2.1.1",
     "astro": "^7.4.13",
     "preact": "^11.2.0",
-    "react-hotkeys-hook": "^5.4.0"
+    "react-hotkeys-hook": "^5.4.0",
+    "takumi-js": "^2.22.1"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

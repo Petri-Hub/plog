@@ -14,7 +14,14 @@ import Section from '@/components/shared/Section.astro'
 import { getStrings } from '@/i18n/strings'
 import type { AdjacentPosts, Post } from '@/types/content.types'
 import { toLanguage } from '@/utils/locale.utils'
-import { createMarkdownUrlFromPostId, toAlternateMap, toPostSlug } from '@/utils/post.utils'
+import {
+  createImageUrlFromPostId,
+  createMarkdownUrlFromPostId,
+  toAlternateMap,
+  toPostSlug,
+} from '@/utils/post.utils'
+import { createAuthorUrl, createBlogPostingSchema } from '@/utils/schema.utils'
+import { createShareImage } from '@/utils/share.utils'
 
 type Props = {
   post: Post
@@ -42,6 +49,16 @@ const commentThemes = {
   dark: new URL('/giscus/dark.css', themeOrigin).href,
 }
 const tldrUrl = `https://claude.ai/new?q=${encodeURIComponent(tldrPrompt)}`
+const shareImage = createShareImage(
+  createImageUrlFromPostId(post.id),
+  post.data.title,
+  strings.share.byline,
+)
+const article = {
+  publishedAt: post.data.date,
+  tags: post.data.tags,
+  authorUrl: createAuthorUrl(language, Astro.site),
+}
 ---
 
 <BaseLayout
@@ -50,6 +67,9 @@ const tldrUrl = `https://claude.ai/new?q=${encodeURIComponent(tldrPrompt)}`
   alternates={toAlternateMap(post)}
   searchPosts={searchPosts}
   isDeskCleared
+  shareImage={shareImage}
+  article={article}
+  structuredData={createBlogPostingSchema(post, Astro.site)}
 >
   <PostReadingAids slot="desk" sections={sections} tldrUrl={tldrUrl} strings={strings.post} />
   <article>

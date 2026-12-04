@@ -35,11 +35,11 @@ export const ptBr: Strings = {
     comingStatus: 'na fila',
     comingPosts: [
       {
-        title: 'Jogos crackeados: como o OnlineFix engana a Steam e ainda roda no Linux',
+        title: 'Como o OnlineFix engana a Steam no multiplayer crackeado, mesmo no Linux',
         text: 'O que o OnlineFix troca por baixo do capô, por que o lobby continua achando partida e como tudo isso roda no Linux.',
       },
       {
-        title: 'Lemon: minha IA faz jogos no Roblox para pessoas não técnicas pelo Discord',
+        title: 'IA sob medida faz jogos no Roblox com pessoas não técnicas, no Discord',
         text: 'Meu projeto favorito: um agente que transforma uma conversa num jogo de Roblox pra jogar.',
       },
     ],

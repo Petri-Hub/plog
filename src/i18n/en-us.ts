@@ -35,11 +35,11 @@ export const enUs: Strings = {
     comingStatus: 'in the queue',
     comingPosts: [
       {
-        title: 'Cracked games: how OnlineFix tricks Steam and still runs on Linux',
+        title: 'How OnlineFix tricks Steam for multiplayer cracked games, even on Linux',
         text: 'What OnlineFix swaps under the hood, why the lobby keeps finding a match, and how the whole thing runs on Linux.',
       },
       {
-        title: 'Lemon: my AI builds Roblox games for non-technical people through Discord',
+        title: 'Tailoring AI to build Roblox games with non-technical people on Discord',
         text: 'My favorite project: an agent that turns a plain conversation into a playable Roblox game.',
       },
     ],

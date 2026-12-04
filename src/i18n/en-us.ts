@@ -40,7 +40,7 @@ export const enUs: Strings = {
       },
       {
         title: 'Lemon: my AI builds Roblox games through Discord',
-        text: 'My favorite project: an agent that lets people with no programming experience build a game just by talking to it.',
+        text: 'My favorite project: an agent that lets non-technical people build a game just by talking to it.',
       },
     ],
     highlights: 'Start here',

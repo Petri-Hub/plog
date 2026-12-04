@@ -40,7 +40,7 @@ export const ptBr: Strings = {
       },
       {
         title: 'Lemon: minha IA faz jogos no Roblox pelo Discord',
-        text: 'Meu projeto favorito: um agente que deixa gente sem experiência em programação criar um jogo só conversando.',
+        text: 'Meu projeto favorito: um agente que deixa pessoas não técnicas criar um jogo só conversando.',
       },
     ],
     highlights: 'Comece por aqui',

@@ -253,6 +253,9 @@ export const ptBr: Strings = {
       text: 'Obrigado por dedicar um pouco do seu tempo aqui. Espero que este conteúdo genuinamente te agregue, ou talvez te divirta.',
     },
   },
+  share: {
+    byline: 'por Petri',
+  },
   rss: {
     title: 'PLOG',
     description: 'O que eu ando estudando e construindo, em português.',

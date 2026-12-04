@@ -1,0 +1,14 @@
+---
+import type { StructuredData } from '@/types/share.types'
+
+type Props = {
+  data: StructuredData
+}
+
+const { data } = Astro.props
+
+// Escaped so that text inside the data can't close the script element
+const json = JSON.stringify(data).replaceAll('<', '\\u003c')
+---
+
+<script type="application/ld+json" is:inline set:html={json} />

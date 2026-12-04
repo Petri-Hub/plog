@@ -22,6 +22,10 @@ export const createMarkdownUrlFromPostId = (id: string): string => {
   return `${toPostPath(id)}.md`
 }
 
+export const createImageUrlFromPostId = (id: string): string => {
+  return `${toPostPath(id)}.png`
+}
+
 export const createTagUrl = (tag: string, language: Language): string => {
   return `/${language}/tags/${tag}/`
 }

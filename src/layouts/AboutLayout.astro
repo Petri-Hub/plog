@@ -7,6 +7,7 @@ import { getStrings } from '@/i18n/strings'
 import type { Post } from '@/types/content.types'
 import type { AlternateLanguageLinks } from '@/types/language.types'
 import { toLanguage } from '@/utils/locale.utils'
+import { createProfilePageSchema } from '@/utils/schema.utils'
 
 type Props = {
   searchPosts: Post[]
@@ -28,6 +29,7 @@ const alternates: AlternateLanguageLinks = {
   description={strings.about.description}
   alternates={alternates}
   searchPosts={searchPosts}
+  structuredData={createProfilePageSchema(language, Astro.site)}
 >
   <AboutHeader homeUrl={getRelativeLocaleUrl(language)} strings={strings.about} />
   <AboutStory

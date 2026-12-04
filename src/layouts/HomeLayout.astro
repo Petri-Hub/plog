@@ -11,6 +11,8 @@ import { getStrings } from '@/i18n/strings'
 import type { Post, TagCount } from '@/types/content.types'
 import type { AlternateLanguageLinks } from '@/types/language.types'
 import { toLanguage } from '@/utils/locale.utils'
+import { createWebSiteSchema } from '@/utils/schema.utils'
+import { toHeadline } from '@/utils/share.utils'
 
 type Props = {
   highlights: Post[]
@@ -34,6 +36,8 @@ const alternates: AlternateLanguageLinks = {
   description={strings.home.description}
   alternates={alternates}
   searchPosts={recents}
+  shareTitle={toHeadline(strings.home)}
+  structuredData={createWebSiteSchema(language, strings.home.description, Astro.site)}
 >
   <HomeHero strings={strings.home} />
   {recents.length === 0 ? (

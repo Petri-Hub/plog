@@ -7,8 +7,10 @@ import PostHog from '@/components/posthog.astro'
 import Desk from '@/components/shared/Desk.astro'
 import Footer from '@/components/shared/Footer.astro'
 import Header from '@/components/shared/Header.astro'
+import JsonLd from '@/components/shared/JsonLd.astro'
 import RoughFilter from '@/components/shared/RoughFilter.astro'
 import Sheet from '@/components/shared/Sheet.astro'
+import SocialTags from '@/components/shared/SocialTags.astro'
 import Sounds from '@/components/shared/Sounds.astro'
 import { getStrings } from '@/i18n/strings'
 import '@/styles/tokens.css'
@@ -16,7 +18,14 @@ import '@/styles/base.css'
 import '@/styles/prose.css'
 import type { Post } from '@/types/content.types'
 import type { AlternateLanguageLinks } from '@/types/language.types'
+import type { ShareArticle, ShareImage, StructuredData } from '@/types/share.types'
 import { getLanguageDetails, languages, toLanguage } from '@/utils/locale.utils'
+import {
+  createHomeImageUrl,
+  createShareImage,
+  toAbsoluteUrl,
+  toHeadline,
+} from '@/utils/share.utils'
 
 type Props = {
   title: string
@@ -24,9 +33,25 @@ type Props = {
   alternates: AlternateLanguageLinks
   searchPosts: Post[]
   isDeskCleared?: boolean
+  isErrorPage?: boolean
+  shareTitle?: string
+  shareImage?: ShareImage
+  article?: ShareArticle
+  structuredData?: StructuredData
 }
 
-const { title, description, alternates, searchPosts, isDeskCleared = false } = Astro.props
+const {
+  title,
+  description,
+  alternates,
+  searchPosts,
+  isDeskCleared = false,
+  isErrorPage = false,
+  shareTitle = title,
+  shareImage,
+  article,
+  structuredData,
+} = Astro.props
 
 const language = toLanguage(Astro.currentLocale)
 const strings = getStrings(language)
@@ -36,6 +61,10 @@ const isVercelBuild = process.env.VERCEL === '1'
 const homeUrl = getRelativeLocaleUrl(language)
 const aboutUrl = getRelativeLocaleUrl(language, 'about')
 const rssUrl = getRelativeLocaleUrl(language, 'rss.xml')
+const canonicalUrl = isErrorPage ? undefined : toAbsoluteUrl(alternates[language], Astro.site)
+const image =
+  shareImage ??
+  createShareImage(createHomeImageUrl(language), toHeadline(strings.home), strings.share.byline)
 ---
 
 <!doctype html>
@@ -46,6 +75,17 @@ const rssUrl = getRelativeLocaleUrl(language, 'rss.xml')
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+
+    <SocialTags
+      title={shareTitle}
+      description={description}
+      language={language}
+      url={canonicalUrl}
+      image={{ ...image, url: toAbsoluteUrl(image.url, Astro.site) }}
+      article={article}
+    />
+    {structuredData && <JsonLd data={structuredData} />}
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />

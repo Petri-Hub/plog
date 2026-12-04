@@ -213,6 +213,9 @@ export type Strings = {
     }
     thanks: TitledTextStrings
   }
+  share: {
+    byline: string
+  }
   rss: {
     title: string
     description: string

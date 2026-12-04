@@ -253,6 +253,9 @@ export const enUs: Strings = {
       text: 'Thanks for spending a bit of your time here. I hope this content genuinely adds something for you, or maybe entertains you.',
     },
   },
+  share: {
+    byline: 'by Petri',
+  },
   rss: {
     title: 'PLOG',
     description: "What I've been studying and building, in English.",

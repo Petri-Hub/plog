@@ -33,12 +33,12 @@ export const ptBr: Strings = {
     emptyNote: 'calma, não quebrou nada',
     comingPosts: [
       {
-        title: 'Como jogos crackeados ainda acham partida online',
-        text: 'O que o OnlineFix muda por baixo do capô, por que o lobby continua de pé e como isso roda no Linux.',
+        title: 'Jogos crackeados: como o OnlineFix engana a Steam e ainda roda no Linux',
+        text: 'O que o OnlineFix troca por baixo do capô, por que o lobby continua achando partida e como tudo isso roda no Linux.',
       },
       {
-        title: 'Programar no Roblox sem saber programar',
-        text: 'Meu projeto favorito: um agente de IA que deixa quem não é técnico montar um jogo no Roblox.',
+        title: 'Lemon: minha IA faz jogos no Roblox com quem não programa',
+        text: 'Meu projeto favorito: um agente que deixa gente sem experiência em programação criar um jogo — e a gente entrega pelo Discord.',
       },
     ],
     highlights: 'Comece por aqui',

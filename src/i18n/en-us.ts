@@ -33,12 +33,12 @@ export const enUs: Strings = {
     emptyNote: "relax, nothing's broken",
     comingPosts: [
       {
-        title: 'How cracked games still find an online match',
-        text: 'What OnlineFix changes under the hood, why the lobby keeps working and how to run it on Linux.',
+        title: 'Cracked games: how OnlineFix tricks Steam and still runs on Linux',
+        text: 'What OnlineFix swaps under the hood, why the lobby keeps finding a match, and how the whole thing runs on Linux.',
       },
       {
-        title: 'Building for Roblox without knowing how to code',
-        text: 'My favorite project: an AI agent that lets non-technical people build a Roblox game.',
+        title: "Lemon: my AI makes Roblox games with people who don't code",
+        text: 'My favorite project: an agent that lets people with no programming experience build a game — and we ship it through Discord.',
       },
     ],
     highlights: 'Start here',

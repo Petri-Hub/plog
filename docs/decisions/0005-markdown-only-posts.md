@@ -1,6 +1,6 @@
 # 0005. Markdown-only posts
 
-- **Status:** Accepted
+- **Status:** Superseded by [0030](0030-mdx-posts.md)
 - **Date:** 2026-11-20
 
 ## Context

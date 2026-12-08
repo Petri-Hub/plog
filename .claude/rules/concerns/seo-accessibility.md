@@ -3,7 +3,7 @@ paths:
   - 'src/pages/**'
   - 'src/layouts/**'
   - 'src/components/**'
-  - 'src/contents/**/*.md'
+  - 'src/contents/**/*.mdx'
 ---
 
 # SEO and Accessibility

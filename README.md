@@ -12,7 +12,7 @@
 
 ## About
 
-> **TL;DR:** my technical blog, where I explain what I'm studying in Portuguese and in English. Posts are Markdown files, Astro turns them into static pages, and Vercel hosts them for free. The name is Petri plus blog, and it also reads as Petri's Log.
+> **TL;DR:** my technical blog, where I explain what I'm studying in Portuguese and in English. Posts are MDX files, Astro turns them into static pages, and Vercel hosts them for free. The name is Petri plus blog, and it also reads as Petri's Log.
 
 ## Why it exists
 
@@ -39,7 +39,7 @@ Everything is TypeScript in strict mode, and the code explains itself through na
 A blog people can't read or find has failed at its one job. The target is 100 for SEO and accessibility in Lighthouse, and a quality gate in CI holds every change to it.
 
 **Writing a post is just writing.**  
-Posts are plain Markdown. Interactive demos with MDX will come when a post really needs one.
+Posts are Markdown. The files are MDX, so a post can use a component when words aren't enough.
 
 **Reviewed before it ships.**  
 Nothing goes straight to production. Every change, whether code, a post or a small tweak, arrives as a pull request that I approve.
@@ -51,8 +51,8 @@ Almost everything here already has a pattern. A new folder, a new kind of file o
 
 1. Pick a slug in English, in kebab-case. Both languages use the same one.
 2. Create both versions:
-   - `src/contents/posts/pt-br/<slug>/index.md`
-   - `src/contents/posts/en-us/<slug>/index.md`
+   - `src/contents/posts/pt-br/<slug>/index.mdx`
+   - `src/contents/posts/en-us/<slug>/index.mdx`
 3. Fill in the frontmatter. Every field is required:
 
    ```yaml
@@ -79,7 +79,7 @@ Almost everything here already has a pattern. A new folder, a new kind of file o
 |      <img src="https://cdn.simpleicons.org/astro" width="20" height="20" alt="" />      | [Astro](https://docs.astro.build)                  | The framework and most components: content collections, i18n routing, static pages and the layout |
 |     <img src="https://cdn.simpleicons.org/preact" width="20" height="20" alt="" />      | [Preact](https://preactjs.com)                     | The interactive pieces, such as search, with React libraries through `preact/compat`              |
 |   <img src="https://cdn.simpleicons.org/typescript" width="20" height="20" alt="" />    | [TypeScript](https://www.typescriptlang.org/docs/) | All of the code, in strict mode                                                                   |
-| <img src="https://cdn.simpleicons.org/markdown/9198A1" width="20" height="20" alt="" /> | [Markdown](https://commonmark.org)                 | The posts                                                                                         |
+| <img src="https://cdn.simpleicons.org/markdown/9198A1" width="20" height="20" alt="" /> | [MDX](https://mdxjs.com)                           | The posts                                                                                         |
 |  <img src="https://cdn.simpleicons.org/vercel/9198A1" width="20" height="20" alt="" />  | [Vercel](https://vercel.com/docs)                  | Hosting and Web Analytics, through the `@astrojs/vercel` adapter                                  |
 |       <img src="https://takumi.kane.tw/logo.svg" width="20" height="20" alt="" />       | [Takumi](https://takumi.kane.tw/docs/)             | The share images, drawn at build time                                                             |
 |      <img src="https://cdn.simpleicons.org/pnpm" width="20" height="20" alt="" />       | [pnpm](https://pnpm.io)                            | Dependencies and scripts                                                                          |
@@ -101,7 +101,7 @@ Almost everything here already has a pattern. A new folder, a new kind of file o
 │   │   └── fonts        # font files served from the site, such as Excalifont
 │   ├── components       # Astro and Preact components, grouped by feature
 │   ├── contents
-│   │   ├── posts        # one folder per post and language: <locale>/<slug>/index.md
+│   │   ├── posts        # one folder per post and language: <locale>/<slug>/index.mdx
 │   │   └── services     # the only code that queries the content collections
 │   ├── i18n             # the interface text, one dictionary per language
 │   ├── layouts          # the page shells that pages render into

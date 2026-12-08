@@ -2,7 +2,7 @@
 
 ## Intro
 
-PLOG is Petri's technical blog, published in Brazilian Portuguese and English. It is a static Astro 7 site with Astro components, Preact for the few interactive pieces, TypeScript in strict mode and Markdown posts in content collections, deployed on Vercel. Every route exists under `/pt-br` and `/en-us`, and the code is kept small enough for one person to read in full. The README explains what the blog is and why it exists, and `docs/decisions/` records why it is built this way.
+PLOG is Petri's technical blog, published in Brazilian Portuguese and English. It is a static Astro 7 site with Astro components, Preact for the few interactive pieces, TypeScript in strict mode and MDX posts in content collections, deployed on Vercel. Every route exists under `/pt-br` and `/en-us`, and the code is kept small enough for one person to read in full. The README explains what the blog is and why it exists, and `docs/decisions/` records why it is built this way.
 
 ## Core principles
 

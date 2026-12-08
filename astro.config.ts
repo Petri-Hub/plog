@@ -1,6 +1,7 @@
 import { defineConfig, fontProviders } from 'astro/config'
 import vercel from '@astrojs/vercel'
 import preact from '@astrojs/preact'
+import mdx from '@astrojs/mdx'
 import sitemap from '@astrojs/sitemap'
 import { satteri } from '@astrojs/markdown-satteri'
 import { codeFigurePlugin } from './src/markdown/code.plugin'
@@ -54,6 +55,7 @@ export default defineConfig({
   ],
   integrations: [
     preact({ compat: true }),
+    mdx(),
     sitemap({
       filter: (page) => {
         return page !== `${site}/`

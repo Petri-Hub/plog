@@ -5,7 +5,7 @@ import { z } from 'astro/zod'
 const posts = defineCollection({
   loader: glob({
     base: './src/contents/posts',
-    pattern: '**/index.md',
+    pattern: '**/index.mdx',
   }),
   schema: z.object({
     title: z.string(),

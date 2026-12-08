@@ -16,7 +16,7 @@ paths:
 
 | Rule                                  | Directive                                                                                                                                                                                                                                                                 |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Load one folder per entry**         | Load entries with `glob({ base: './src/contents/<collection>', pattern: '**/index.md' })` — each entry gets the id `<locale>/<slug>`, which routes, alternates and services all parse.                                                                                    |
+| **Load one folder per entry**         | Load entries with `glob({ base: './src/contents/<collection>', pattern: '**/index.mdx' })` — each entry gets the id `<locale>/<slug>`, which routes, alternates and services all parse.                                                                                   |
 | **Require every field**               | Declare every frontmatter field without `.optional()` or `.default()` — a missing field then fails the build instead of rendering an empty title or date.                                                                                                                 |
 | **Coerce and constrain values**       | Use `z.coerce.date()` for dates and a lowercase-and-hyphens `z.string().regex()` for tags — frontmatter dates arrive as strings that services sort with `getTime()`, and tags are the URL segments of the tag pages, so one that isn't a plain slug would break its page. |
 | **Link translations by reference**    | Type cross-locale links as `z.array(reference('posts')).min(2)` — each id becomes a typed reference to another entry, and the minimum makes every entry list both language versions.                                                                                      |
@@ -38,7 +38,7 @@ paths:
 const posts = defineCollection({
   loader: glob({
     base: './src/contents/posts',
-    pattern: '**/index.md',
+    pattern: '**/index.mdx',
   }),
   schema: z.object({
     title: z.string(),

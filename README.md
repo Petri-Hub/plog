@@ -39,7 +39,7 @@ Everything is TypeScript in strict mode, and the code explains itself through na
 A blog people can't read or find has failed at its one job. The target is 100 for SEO and accessibility in Lighthouse, and a quality gate in CI holds every change to it.
 
 **Writing a post is just writing.**  
-Posts are Markdown. The files are MDX, so a post can use a component when words aren't enough.
+Posts are Markdown in MDX files, so a post can use a component when words aren't enough. MDX is stricter than plain Markdown in a few places, and the [post rule](.claude/rules/components/content/post.md) lists them.
 
 **Reviewed before it ships.**  
 Nothing goes straight to production. Every change, whether code, a post or a small tweak, arrives as a pull request that I approve.

@@ -15,6 +15,7 @@ const posts = defineCollection({
       z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'Tags are lowercase words joined by hyphens'),
     ),
     highlighted: z.boolean(),
+    draft: z.boolean(),
     alternates: z.array(reference('posts')).min(2),
   }),
 })

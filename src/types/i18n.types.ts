@@ -41,6 +41,9 @@ export type Strings = {
     empty: string
     emptyNote: string
     emptyText: string
+    draftStatus: string
+    draftOne: string
+    draftMany: string
     highlights: string
     highlightsNote: string
     recents: string

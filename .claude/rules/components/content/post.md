@@ -13,15 +13,15 @@ paths:
 
 ### ✅ Do
 
-| Rule                                   | Directive                                                                                                                                                                                                            |
-| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Write both versions**                | Create `pt-br/<slug>/index.mdx` and `en-us/<slug>/index.mdx` in the same change — a post with one version leaves the language switch pointing at a page that doesn't exist.                                          |
-| **Fill every field**                   | Write all six frontmatter fields from the Reference table in both versions — the schema requires each one, so a missing field fails the build.                                                                       |
-| **Translate the words, not the facts** | Translate `title`, `description` and the body, and keep `date`, `tags`, `highlighted` and `alternates` identical in both versions — the search lists both versions together, and differing facts make them disagree. |
-| **List both versions as alternates**   | Write `alternates` with both ids, the post's own included — `toAlternateMap` builds the language links from this list and fails the build when a language is missing.                                                |
-| **Start the body at level two**        | Begin body headings at `##` — `PostLayout` already renders the title as the page's only `<h1>`.                                                                                                                      |
-| **Write Markdown**                     | Write posts as `index.mdx` with standard Markdown, and use JSX only to call a post component (ADR 0030) — posts stay readable as text, and every component is written the same way.                                  |
-| **Put code characters in backticks**   | Wrap text holding `<` or `{` in backticks, write links as `[text](url)` and comments as `{/* note */}` — MDX reads `<` and `{` as code, so `List<String>`, `<5ms`, `<https://…>` and `<!-- note -->` fail the build. |
+| Rule                                   | Directive                                                                                                                                                                                                                     |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Write both versions**                | Create `pt-br/<slug>/index.mdx` and `en-us/<slug>/index.mdx` in the same change — a post with one version leaves the language switch pointing at a page that doesn't exist.                                                   |
+| **Fill every field**                   | Write all seven frontmatter fields from the Reference table in both versions — the schema requires each one, so a missing field fails the build.                                                                              |
+| **Translate the words, not the facts** | Translate `title`, `description` and the body, and keep `date`, `tags`, `highlighted`, `draft` and `alternates` identical in both versions — the search lists both versions together, and differing facts make them disagree. |
+| **List both versions as alternates**   | Write `alternates` with both ids, the post's own included — `toAlternateMap` builds the language links from this list and fails the build when a language is missing.                                                         |
+| **Start the body at level two**        | Begin body headings at `##` — `PostLayout` already renders the title as the page's only `<h1>`.                                                                                                                               |
+| **Write Markdown**                     | Write posts as `index.mdx` with standard Markdown, and use JSX only to call a post component (ADR 0030) — posts stay readable as text, and every component is written the same way.                                           |
+| **Put code characters in backticks**   | Wrap text holding `<` or `{` in backticks, write links as `[text](url)` and comments as `{/* note */}` — MDX reads `<` and `{` as code, so `List<String>`, `<5ms`, `<https://…>` and `<!-- note -->` fail the build.          |
 
 ### 🚫 Don't
 
@@ -41,6 +41,7 @@ paths:
 | `date`        | `'YYYY-MM-DD'`                                          | Yes                   |
 | `tags`        | Lowercase words joined by hyphens, or `[]`              | Yes                   |
 | `highlighted` | `true` or `false`                                       | Yes                   |
+| `draft`       | `true` or `false`                                       | Yes                   |
 | `alternates`  | Both ids, such as `'en-us/<slug>'` and `'pt-br/<slug>'` | Yes                   |
 
 ## Patterns
@@ -54,6 +55,7 @@ description: 'How data moves between two machines, from cables to packets.'
 date: '2026-11-18'
 tags: ['networking']
 highlighted: false
+draft: false
 alternates:
   - 'en-us/computer-networks-part-i'
   - 'pt-br/computer-networks-part-i'

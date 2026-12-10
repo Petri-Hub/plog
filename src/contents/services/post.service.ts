@@ -5,12 +5,24 @@ import { languages } from '@/utils/locale.utils'
 import { toPostLanguage, toTagCounts } from '@/utils/post.utils'
 
 export const getAllPosts = async (): Promise<Post[]> => {
-  return await getCollection('posts')
+  const posts = await getCollection('posts')
+
+  return posts.filter((post) => !post.data.draft)
 }
 
 export const getPosts = async (language: Language): Promise<Post[]> => {
-  return await getCollection('posts', (post) => {
-    return toPostLanguage(post.id) === language
+  const posts = await getAllPosts()
+
+  return posts.filter((post) => toPostLanguage(post.id) === language)
+}
+
+export const getDraftPosts = async (language: Language): Promise<Post[]> => {
+  const posts = await getCollection('posts', (post) => {
+    return post.data.draft && toPostLanguage(post.id) === language
+  })
+
+  return posts.toSorted((postA, postB) => {
+    return postB.data.date.getTime() - postA.data.date.getTime()
   })
 }
 

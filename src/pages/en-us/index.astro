@@ -1,10 +1,16 @@
 ---
 import HomeLayout from '@/layouts/HomeLayout.astro'
-import { getHighlightedPosts, getRecentPosts, getTags } from '@/contents/services/post.service'
+import {
+  getDraftPosts,
+  getHighlightedPosts,
+  getRecentPosts,
+  getTags,
+} from '@/contents/services/post.service'
 
 const highlights = await getHighlightedPosts('en-us')
 const recents = await getRecentPosts('en-us')
 const tags = await getTags('en-us')
+const drafts = await getDraftPosts('en-us')
 ---
 
-<HomeLayout highlights={highlights} recents={recents} tags={tags} />
+<HomeLayout highlights={highlights} recents={recents} drafts={drafts} tags={tags} />

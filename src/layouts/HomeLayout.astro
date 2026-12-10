@@ -5,6 +5,7 @@ import HomeHero from '@/components/home/HomeHero.astro'
 import HomePostCards from '@/components/home/HomePostCards.astro'
 import HomePostList from '@/components/home/HomePostList.astro'
 import HomeUpcoming from '@/components/home/HomeUpcoming.astro'
+import HomeDraftPostList from '@/components/home/HomeDraftPostList.astro'
 import Section from '@/components/shared/Section.astro'
 import TagChips from '@/components/shared/TagChips.astro'
 import { getStrings } from '@/i18n/strings'
@@ -16,10 +17,11 @@ import { createWebSiteSchema } from '@/utils/schema.utils'
 type Props = {
   highlights: Post[]
   recents: Post[]
+  drafts: Post[]
   tags: TagCount[]
 }
 
-const { highlights, recents, tags } = Astro.props
+const { highlights, recents, drafts, tags } = Astro.props
 
 const language = toLanguage(Astro.currentLocale)
 const strings = getStrings(language)
@@ -28,6 +30,11 @@ const alternates: AlternateLanguageLinks = {
   'pt-br': getRelativeLocaleUrl('pt-br'),
   'en-us': getRelativeLocaleUrl('en-us'),
 }
+
+const draftNote =
+  drafts.length === 1
+    ? strings.home.draftOne
+    : strings.home.draftMany.replace('{count}', String(drafts.length))
 ---
 
 <BaseLayout
@@ -38,58 +45,12 @@ const alternates: AlternateLanguageLinks = {
   structuredData={createWebSiteSchema(language, strings.home.description, Astro.site)}
 >
   <HomeHero strings={strings.home} />
-  {recents.length === 0 ? (
-    <Section id="no-posts" title={strings.home.empty} note={strings.home.emptyNote} isStacked>
-      <ul class="upcoming-list">
-        {language === 'en-us' ? (
-          <>
-            <li class="upcoming-item">
-              <span class="upcoming-status">coming...</span>
-              <h3 class="upcoming-title">
-                Tailoring an AI to build Roblox games with non-technical people, on Discord
-              </h3>
-              <p class="upcoming-description">
-                How Lemon, an AI agent in my homelab, lets anyone create games through conversation.
-              </p>
-            </li>
-            <li class="upcoming-item">
-              <span class="upcoming-status">coming...</span>
-              <h3 class="upcoming-title">
-                How Online Fix tricks Steam for cracked multiplayer games, even on Linux
-              </h3>
-              <p class="upcoming-description">
-                Reverse engineering how piracy players enable multiplayer, and how they work through
-                Proton.
-              </p>
-            </li>
-          </>
-        ) : (
-          <>
-            <li class="upcoming-item">
-              <span class="upcoming-status">vindo...</span>
-              <h3 class="upcoming-title">
-                Customizando uma IA pra criar jogos de Roblox com pessoas não-técnicas, no Discord
-              </h3>
-              <p class="upcoming-description">
-                Como a Lemon, uma agente de IA no meu homelab, permite qualquer um criar jogos
-                através de conversa.
-              </p>
-            </li>
-            <li class="upcoming-item">
-              <span class="upcoming-status">vindo...</span>
-              <h3 class="upcoming-title">
-                Como o Online Fix engana a Steam em jogos piratas com multiplayer, até no Linux
-              </h3>
-              <p class="upcoming-description">
-                Engenharia reversa de como piracy players permitem multiplayer, e como funcionam
-                através do Proton.
-              </p>
-            </li>
-          </>
-        )}
-      </ul>
+  {drafts.length > 0 && (
+    <Section id="drafts" title={strings.home.empty} note={draftNote} isStacked>
+      <HomeDraftPostList posts={drafts} strings={strings.home} />
     </Section>
-  ) : (
+  )}
+  {recents.length > 0 && (
     <>
       <Section
         id="highlights"
@@ -115,47 +76,3 @@ const alternates: AlternateLanguageLinks = {
     <HomeUpcoming strings={strings.upcoming} />
   </Section>
 </BaseLayout>
-
-<style>
-  .upcoming-list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2rem;
-
-    @media (width < 768px) {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-
-  .upcoming-item {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  .upcoming-status {
-    color: var(--color-note);
-    font-family: var(--font-hand);
-    font-size: 0.95rem;
-    opacity: 0.6;
-  }
-
-  .upcoming-title {
-    color: var(--color-crimson);
-    margin: 0;
-    font-size: 1.38rem;
-    line-height: 1.12;
-    opacity: 0.5;
-  }
-
-  .upcoming-description {
-    color: var(--color-muted);
-    margin: 0;
-    font-size: 0.92rem;
-    line-height: 1.55;
-    opacity: 0.5;
-  }
-</style>

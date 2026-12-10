@@ -62,6 +62,7 @@ Almost everything here already has a pattern. A new folder, a new kind of file o
    date: '2026-11-18'
    tags: ['networking', 'homelab']
    highlighted: false
+   draft: false
    alternates:
      - 'en-us/computer-networks-part-i'
      - 'pt-br/computer-networks-part-i'

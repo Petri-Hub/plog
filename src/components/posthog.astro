@@ -11,11 +11,7 @@
   }}
 >
   if (!apiKey) {
-    if (isDev) {
-      throw new Error(
-        'PUBLIC_POSTHOG_PROJECT_TOKEN variable required by PostHog is missing or un-configured, this causes events to be silently missed. This error stops appearing once PUBLIC_POSTHOG_PROJECT_TOKEN is configured',
-      )
-    }
+    // Only production deployments set the token, so local runs and previews send nothing (ADR 0031).
   } else if (!apiHost) {
     if (isDev) {
       throw new Error(

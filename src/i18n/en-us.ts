@@ -32,9 +32,6 @@ export const enUs: Strings = {
     empty: 'Coming soon',
     emptyNote: 'two posts on the way',
     emptyText: '',
-    draftStatus: 'coming...',
-    draftOne: '1 post on the way',
-    draftMany: '{count} posts on the way',
     highlights: 'Start here',
     highlightsNote: "what I'd show a friend, or something recent",
     recents: 'All posts',
@@ -62,6 +59,8 @@ export const enUs: Strings = {
     done: 'done',
     planned: 'in the queue',
     someday: 'someday, maybe',
+    draftsTitle: 'Posts on the way',
+    draftStatus: 'coming...',
   },
   errors: {
     404: {

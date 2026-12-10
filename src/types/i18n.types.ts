@@ -41,9 +41,6 @@ export type Strings = {
     empty: string
     emptyNote: string
     emptyText: string
-    draftStatus: string
-    draftOne: string
-    draftMany: string
     highlights: string
     highlightsNote: string
     recents: string
@@ -59,6 +56,8 @@ export type Strings = {
     done: string
     planned: string
     someday: string
+    draftsTitle: string
+    draftStatus: string
   }
   errors: Record<404 | 500, ErrorStrings>
   search: {

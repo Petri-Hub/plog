@@ -32,9 +32,6 @@ export const ptBr: Strings = {
     empty: 'Em breve',
     emptyNote: 'dois posts a caminho',
     emptyText: '',
-    draftStatus: 'vindo...',
-    draftOne: '1 post a caminho',
-    draftMany: '{count} posts a caminho',
     highlights: 'Comece por aqui',
     highlightsNote: 'o que eu mostraria pra um amigo, ou algum assunto recente',
     recents: 'Todos os posts',
@@ -62,6 +59,8 @@ export const ptBr: Strings = {
     done: 'feito',
     planned: 'na fila',
     someday: 'um dia, quem sabe',
+    draftsTitle: 'Posts a caminho',
+    draftStatus: 'vindo...',
   },
   errors: {
     404: {

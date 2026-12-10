@@ -5,7 +5,6 @@ import HomeHero from '@/components/home/HomeHero.astro'
 import HomePostCards from '@/components/home/HomePostCards.astro'
 import HomePostList from '@/components/home/HomePostList.astro'
 import HomeUpcoming from '@/components/home/HomeUpcoming.astro'
-import HomeDraftPostList from '@/components/home/HomeDraftPostList.astro'
 import Section from '@/components/shared/Section.astro'
 import TagChips from '@/components/shared/TagChips.astro'
 import { getStrings } from '@/i18n/strings'
@@ -30,11 +29,6 @@ const alternates: AlternateLanguageLinks = {
   'pt-br': getRelativeLocaleUrl('pt-br'),
   'en-us': getRelativeLocaleUrl('en-us'),
 }
-
-const draftNote =
-  drafts.length === 1
-    ? strings.home.draftOne
-    : strings.home.draftMany.replace('{count}', String(drafts.length))
 ---
 
 <BaseLayout
@@ -45,11 +39,6 @@ const draftNote =
   structuredData={createWebSiteSchema(language, strings.home.description, Astro.site)}
 >
   <HomeHero strings={strings.home} />
-  {drafts.length > 0 && (
-    <Section id="drafts" title={strings.home.empty} note={draftNote} isStacked>
-      <HomeDraftPostList posts={drafts} strings={strings.home} />
-    </Section>
-  )}
   {recents.length > 0 && (
     <>
       <Section
@@ -73,6 +62,6 @@ const draftNote =
     </>
   )}
   <Section id="upcoming" title={strings.home.upcoming} note={strings.home.upcomingNote} isBoard>
-    <HomeUpcoming strings={strings.upcoming} />
+    <HomeUpcoming drafts={drafts} strings={strings.upcoming} />
   </Section>
 </BaseLayout>

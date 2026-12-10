@@ -59,6 +59,8 @@ export const ptBr: Strings = {
     done: 'feito',
     planned: 'na fila',
     someday: 'um dia, quem sabe',
+    draftsTitle: 'Posts a caminho',
+    draftStatus: 'vindo...',
   },
   errors: {
     404: {

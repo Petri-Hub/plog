@@ -59,6 +59,8 @@ export const enUs: Strings = {
     done: 'done',
     planned: 'in the queue',
     someday: 'someday, maybe',
+    draftsTitle: 'Posts on the way',
+    draftStatus: 'coming...',
   },
   errors: {
     404: {

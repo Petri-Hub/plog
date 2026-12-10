@@ -22,5 +22,6 @@ These were the options:
 ## Consequences
 
 - Every event in the plog project comes from `blog.petri.zip`. Events that ran locally before this change are still in the history.
+- A `.env` created before this change can still hold the production token. Remove it, or leave `PUBLIC_POSTHOG_PROJECT_TOKEN` empty, or local runs keep sending events to production.
 - `captureEvent` does nothing locally, because `window.posthog` is undefined. To test events, put the production token in your local `.env` for that session and remove it afterwards, or watch the network requests on a production deployment.
 - Adding the PostHog variables to Vercel's Preview environment would bring preview traffic back into production analytics.

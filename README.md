@@ -185,6 +185,8 @@ The comment widget needs its theme files from a public address, so a local page 
 - ✅ Analytics that show how the blog grows week over week
 - ✅ A casual rewrite of the site's copy and the About page, in both languages
 - ✅ Share previews: an image for each home page and post, Open Graph and Twitter tags, JSON-LD and canonical URLs
+- ✅ Post figures with zoom, muted video clips, link lists and repository cards
+- ✅ The first post, about Lemon, in both languages
 
 ## References
 

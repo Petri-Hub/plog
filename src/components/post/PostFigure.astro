@@ -1,0 +1,134 @@
+---
+type Props = {
+  pattern?: 'diagonal' | 'crosshatch' | 'dashed' | 'grid' | 'dots'
+}
+
+const { pattern = 'diagonal' } = Astro.props
+
+const image = await Astro.slots.render('default')
+---
+
+<figure class="figure" data-pattern={pattern} data-post-figure role="button" tabindex="0">
+  <Fragment set:html={image} />
+  <dialog class="zoom" data-post-figure-zoom>
+    <Fragment set:html={image} />
+  </dialog>
+</figure>
+
+<script>
+  const handleClick = ({ target }: MouseEvent): void => {
+    if (!(target instanceof Element) || target.closest('video[controls]')) {
+      return
+    }
+
+    const zoom = target.closest<HTMLDialogElement>('[data-post-figure-zoom]')
+
+    if (zoom) {
+      zoom.close()
+      return
+    }
+
+    target
+      .closest('[data-post-figure]')
+      ?.querySelector<HTMLDialogElement>('[data-post-figure-zoom]')
+      ?.showModal()
+  }
+
+  const handleKeydown = (event: KeyboardEvent): void => {
+    if (!(event.target instanceof HTMLElement) || !event.target.matches('[data-post-figure]')) {
+      return
+    }
+
+    if (event.key !== 'Enter' && event.key !== ' ') {
+      return
+    }
+
+    event.preventDefault()
+    event.target.querySelector<HTMLDialogElement>('[data-post-figure-zoom]')?.showModal()
+  }
+
+  document.addEventListener('click', handleClick)
+  document.addEventListener('keydown', handleKeydown)
+</script>
+
+<style>
+  .figure {
+    --pattern-ink: rgb(from var(--color-note) r g b / 35%);
+
+    position: relative;
+    isolation: isolate;
+    container-type: inline-size;
+    display: flex;
+    justify-content: center;
+    margin-inline: 0;
+    padding: 1rem;
+    border: var(--line-guide);
+    border-radius: 10px;
+    background-color: var(--color-raised);
+    cursor: zoom-in;
+
+    &[data-pattern='diagonal'] {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        transparent 0 6px,
+        var(--pattern-ink) 6px 7.5px
+      );
+    }
+
+    &[data-pattern='crosshatch'] {
+      background-image:
+        repeating-linear-gradient(-45deg, transparent 0 8px, var(--pattern-ink) 8px 9px),
+        repeating-linear-gradient(45deg, transparent 0 8px, var(--pattern-ink) 8px 9px);
+    }
+
+    &[data-pattern='dashed']::before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      border-radius: inherit;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        transparent 0 6px,
+        var(--pattern-ink) 6px 7.5px
+      );
+      mask-image: repeating-linear-gradient(45deg, currentColor 0 10px, transparent 10px 15px);
+    }
+
+    &[data-pattern='grid'] {
+      background-image:
+        linear-gradient(var(--pattern-ink) 1px, transparent 1px),
+        linear-gradient(90deg, var(--pattern-ink) 1px, transparent 1px);
+      background-size: 1.25rem 1.25rem;
+    }
+
+    &[data-pattern='dots'] {
+      background-image: radial-gradient(var(--pattern-ink) 1.5px, transparent 1.5px);
+      background-size: 0.75rem 0.75rem;
+    }
+  }
+
+  .zoom {
+    --image-max-height: calc(100dvh - 4rem);
+
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 2rem;
+    border: 0;
+    background: transparent;
+    cursor: zoom-out;
+
+    &[open] {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    &::backdrop {
+      background: rgb(from var(--color-desk) r g b / 94%);
+    }
+  }
+</style>

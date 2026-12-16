@@ -1,0 +1,15 @@
+---
+import type { PostBody } from '@/types/content.types'
+import PostFigure from './PostFigure.astro'
+import PostLinks from './PostLinks.astro'
+import PostRepo from './PostRepo.astro'
+import PostVideo from './PostVideo.astro'
+
+type Props = {
+  body: PostBody
+}
+
+const { body: Body } = Astro.props
+---
+
+<Body components={{ PostFigure, PostLinks, PostRepo, PostVideo }} />

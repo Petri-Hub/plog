@@ -1,13 +1,442 @@
 ---
 title: 'Tailoring an AI to build Roblox games with non-technical people, on Discord'
-description: 'How Lemon, an AI agent in my homelab, lets anyone create games through conversation.'
-date: '2026-12-11'
+description: 'A 24/7 agent on Hermes that builds Roblox games over Discord: the engineering, the infrastructure, the observability and how to do the same.'
+date: '2026-12-15'
 tags: ['ai', 'roblox', 'discord']
-highlighted: false
-draft: true
+highlighted: true
+draft: false
 alternates:
   - 'en-us/tailoring-an-ai-for-roblox-games'
   - 'pt-br/tailoring-an-ai-for-roblox-games'
 ---
 
-## What's coming
+## First of all, hello!
+
+Welcome to my blog! Unironically, this is the first post here. My name is Petri, I'm a fullstack software engineer with 4+ years of experience, the last two in the financial industry.
+
+I post a bit of everything here: fundamentals I'm studying, weird experiments and some fairly niche projects. Today's topic is AI, and I strongly recommend giving it a read, I made it as easy to digest as I could! If an AI term is new to you, there's a quick glossary at the end.
+
+## A short introduction
+
+<PostFigure>
+  ![Animated banner of Lemon, the AI agent that builds Roblox games over
+  Discord](./media/lemon-banner.png)
+</PostFigure>
+
+This project is by far my current favorite, mostly because it combines a bunch of things I truly love. More on that right below.
+
+The idea came on an October night, back when I spent my days setting up **Pepper**, my personal agent that runs 24/7 on **Hermes** (the _harness_ for my agents). I was about to have dinner when it hit me, and I remember dropping everything just to hold on to it:
+
+> What if I used an agent to abstract the code away, so my non-technical friends could build games entirely through Discord?
+
+That's how **Lemon** was born. In this post, I explain how it works inside, which five projects make it up and how you can build something similar.
+
+## Why this project
+
+Three things I really like meet here.
+
+**Games.** I've played games for as long as I can remember, and I always liked creating experiences more than just consuming them. Making a game has always been one of my dreams.
+
+**Getting ideas off the ground.** I have friends with amazing ideas and good game design instincts who never managed to make a game, because that required programming.
+
+**Building agents is fun.** An agent isn't deterministic: it has behaviors you didn't foresee and needs you only find out by using it. It's almost like engineering a person, and that's very different from designing a system.
+
+<PostFigure>
+  ![A friend's Discord messages in Portuguese, with name and picture blurred: he asks to learn how
+  to make Roblox games, asks what he needs to download and how to send the prompts, and ends with
+  "let's make the best game in the world"](./media/discord-friend-asking.png)
+</PostFigure>
+
+## What using Lemon is like
+
+For the people using it, it's simple: a Discord bot, online 24/7 (as long as my homelab laptop is on), that you can call at any time to say what you want to do. Each request becomes a thread, and each thread works on its own copy of the project. That's how the Backrooms game further below started:
+
+<PostFigure>
+  ![Discord message asking Lemon to create a new project called
+  backrooms-test](./media/discord-new-project.png)
+</PostFigure>
+
+Besides the threads, Lemon has its own channels on the server:
+
+- 👾 `roblox-dev`, for working;
+- 🍋 `lemon-updates`, with news about Lemon;
+- 📅 `lemon-routines`, with its routines;
+- ❓ `lemon-faq`, for questions.
+
+<PostFigure>
+  ![List of the server's Discord channels: roblox-dev, lemon-updates, lemon-routines and
+  lemon-faq](./media/discord-channels.png)
+</PostFigure>
+
+Inside the thread, Lemon **doesn't deliver everything at once**. It works in short steps and shows a draft early: a silhouette, a mechanic in gray blocks, two or three options. The group picks the direction, and it refines. Whoever asks only has to think about what matters in a game: how it looks, what makes it fun, what makes someone come back to play.
+
+And it tests every step by playing. These are captures it took itself during playtests, from different games:
+
+<PostFigure>
+  ![Collage of playtest captures taken by Lemon: in the center, a marble hub in the clouds with
+  menus in Portuguese; around it, a dev panel in the Backrooms, an arena with pens, a sword combat
+  test, a night vision filter and a bug that shrank the screen inside a blue
+  frame](./media/playtest-collage.png)
+</PostFigure>
+
+And this was one of the results: a stylized Backrooms game that looks like old camcorder footage.
+
+<PostFigure>
+  <PostVideo
+    src="en-us/tailoring-an-ai-for-roblox-games/media/backrooms-playtest.mp4"
+    label="First-person walk through the yellow corridors of the Backrooms, with the camcorder look, the REC mark and the health and stamina bars"
+  />
+</PostFigure>
+
+## Code isn't the hard part
+
+Lemon exists so people don't have to worry about code. That opens two problems.
+
+**The first is friction.** A programmer tolerates friction: reads an error, runs a command, opens a terminal. Someone who isn't technical has no way to deal with that complexity, and that's not their fault. Nobody should need to know what a tunnel or a port is to test their own game.
+
+**The second is quality.** If nobody in the group looks at the code, and the AI on its own tends to take shortcuts, what stops the project from turning into garbage within a few weeks? Someone has to care about that, and that someone is me. The answer is engineering: a base repository with lint and tests, CI on every PR, and Lemon playing what it made before delivering it.
+
+> How do you take the friction out of everything without giving up quality?
+
+## A cheap model, on purpose
+
+Lemon runs on **DeepSeek Flash**, a mid-tier model, not a frontier one. It's cheap enough to let a group of friends use it freely, but it charges the price in engineering: _you can't trust it all the time._ You need to be more specific, give good and bad examples, and constrain things you'd leave loose with a frontier model.
+
+When that engineering works, **the curves cross**: the model is cheap enough to spend lots of tokens, and the result is good enough to be useful.
+
+### What Lemon has cost so far
+
+Lemon talks to the model through the DeepSeek API, which charges per token and shows usage on a dashboard. November, Lemon's first full month, was the heaviest: **612 million tokens** in 8,260 requests, for **$7.92**.
+
+<PostFigure>
+  ![DeepSeek API usage dashboard for last month: $7.92, 8,260 requests and 612,538,050
+  tokens](./media/deepseek-usage-november.png)
+</PostFigure>
+
+The last 30 days were almost all my final tests before opening it up to the group, with a game here and there: **227 million tokens** in 3,579 requests, for **$3.65**.
+
+<PostFigure>
+  ![DeepSeek API usage dashboard for the last 30 days: $3.65, 3,579 requests and 227,704,876
+  tokens](./media/deepseek-usage-30-days.png)
+</PostFigure>
+
+Since day one, Lemon has cost **$11.66** in total. Less than one month of an AI chat subscription.
+
+To get a sense of what that means, I took the tokens Langfuse recorded since December 7 and worked out how much they would cost, with the same cache ratio, on two Anthropic frontier models:
+
+<PostFigure>
+  ![Bar chart with the same 230 million Lemon tokens since December 7: $2.41 on DeepSeek Flash, what
+  it actually cost; about $49 on Sonnet 5.5, 20 times more; and about $99 on Opus 5.5, 41 times
+  more](./media/chart-model-cost.png)
+</PostFigure>
+
+**About 20 times less than Sonnet 5.5, and 40 times less than Opus 5.5.** That gap is what pays for all the extra engineering a mid-tier model asks for.
+
+## The architecture: five projects, five problems
+
+Lemon didn't come out ready. Adding up its profile in pepper and the four Roblox projects, that's **337 commits** and **86 merged PRs** since late October:
+
+| Project                   | Commits | Merged PRs |
+| ------------------------- | ------: | ---------: |
+| Lemon's profile in pepper |      82 |         39 |
+| roblox-with-swe           |     163 |         37 |
+| lemon-pairing             |      43 |          5 |
+| roblox-assets-mcp         |      33 |          4 |
+| rojo-share                |      16 |          1 |
+
+Every time something got in the group's way, the fix became a separate project. Following a request from Discord to the game, there are five.
+
+**pepper: where Lemon lives.** Hermes runs each agent from a profile, with its personality, instructions, skills and tools. pepper is the repository with my agents' profiles, and Lemon is just one more of them, next to Pepper herself. Changing Lemon's behavior means opening a PR there.
+
+<PostFigure>
+  ![Profiles table in the Pepper README: Pepper, a general assistant on OpenAI, and Lemon, a Roblox
+  game collaborator on Discord, running on DeepSeek](./media/pepper-profiles.png)
+</PostFigure>
+
+**roblox-with-swe: where every game starts.** Without a base, each thread would build the game's structure from scratch, and a mid-tier model would do it differently every time. Every new project starts as a copy of this repository, which already comes with tests, lint and CI.
+
+**rojo-share: how the code gets to Studio.** Lemon writes the code in a container in my homelab, but the tester runs Roblox Studio on their own PC, in another house. rojo-share carries that code over there, live, without anyone setting up a network.
+
+**lemon-pairing: how Lemon plays.** Seeing the code in Studio isn't enough. To know whether it works, Lemon has to hit Play, look at the screen and read the errors, and lemon-pairing connects it to the tester's Studio.
+
+**roblox-assets-mcp: where models, sounds and textures come from.** A game needs a lot more than code. This MCP server lets Lemon search ready-made assets in the Creator Store instead of modeling everything from scratch.
+
+Put together, the pieces look like this:
+
+<PostFigure>
+  ![Architecture diagram: friends talk to Lemon through Discord or Telegram; Lemon runs on Hermes,
+  on a laptop in the lab, with one copy of the game per thread; the code reaches the tester's Studio
+  through rojo-share, Lemon plays in that Studio through the Lemon Pairing relay, opens PRs on
+  GitHub, searches assets in the Creator Store and logs every turn to
+  Langfuse](./media/diagram-architecture.png)
+</PostFigure>
+
+Three of these pieces, rojo-share, lemon-pairing and roblox-with-swe, get their own section right below, because that's where the hardest part is.
+
+## The core problem: Lemon can't play
+
+Lemon runs in a container with no screen, in my homelab, and Roblox Studio doesn't run like that: it lives on the tester's PC. Without a Studio, Lemon can't hit Play, see the game or run Luau at runtime. In other words, it can't close the **feedback loop** that does the most for an agent's quality: _change the code, play, see the error, fix it._
+
+<PostFigure>
+  ![Diagram of Lemon's loop: it changes the code in the thread's copy, Rojo syncs it to Studio, it
+  hits Play in the tester's Studio, takes a screenshot and reads the console, understands the error
+  and goes back to the start. Before Lemon Pairing, the loop stopped at
+  Play](./media/diagram-loop.png)
+</PostFigure>
+
+To close that loop, two bridges to the tester's PC were missing: one for the code to reach Studio, and another for Lemon to play in it. Each one became a project.
+
+### rojo-share: getting the code to Studio
+
+[**Rojo**](https://rojo.space) is what lets you develop for Roblox like regular software: the code lives in files and in Git, and a Studio plugin syncs everything in real time. The problem is that it expects Studio and the server on the same machine, and here the code is in my homelab while Studio is in someone else's house.
+
+**rojo-share** solves it with one command: it starts Rojo, a proxy and a temporary Cloudflare tunnel, and prints a URL to paste into the plugin. _No account, no domain, no open port._ The tunnel drops idle connections, so the proxy sends a ping every 30 seconds inside the same connection, and the session never goes idle. On the tester's side, they just paste the URL into the Rojo plugin:
+
+<PostFigure>
+  ![Roblox Studio with the Rojo plugin panel highlighted in the bottom right corner and magnified in
+  the middle of the screen: a field with address and port, and the Settings and Connect
+  buttons](./media/studio-rojo-plugin.png)
+</PostFigure>
+
+<PostRepo
+  repo="Petri-Hub/rojo-share"
+  description="Starts Rojo behind a temporary tunnel and prints the URL for Studio."
+/>
+
+### Lemon Pairing: letting Lemon play in the tester's Studio
+
+With the code arriving, Lemon still works blind: it changes the game, but doesn't see what changed. But Roblox Studio already has a built-in MCP server, turned on with an option in the Assistant settings:
+
+<PostFigure>
+  ![Assistant settings in Roblox Studio with the option to use Studio as an MCP server turned
+  on](./media/studio-mcp-config.png)
+</PostFigure>
+
+With it, an agent takes screenshots, starts and stops the playtest, moves the character, runs Luau right in the session and reads the console. That's exactly what Lemon needs to play. The problem is that this MCP only exists on the player's PC, and Lemon is in my homelab.
+
+**Lemon Pairing** connects the two. For the tester, it takes three steps:
+
+1. Open the Lemon Pairing app on the PC where Studio is open.
+2. Send `$pair` in the thread.
+3. Click the code Lemon replies with, or paste it into the app.
+
+<PostFigure>
+  ![Lemon's reply in Discord, in Portuguese, to a pairing request, with the requester's name
+  blurred: a blue code, which isn't real, followed by the steps to install Lemon Pairing and connect
+  the chat, and a note that the code works once and expires in 5
+  minutes](./media/discord-pair-code.png)
+</PostFigure>
+
+From then on, Lemon plays in that person's Studio.
+
+Under the hood, `$pair` makes a Hermes plugin generate a single-use code tied to that thread, and the person approves the connection on a local page in the app. The app then connects to the relay in my homelab, and that's how Lemon sees that Studio. **Nobody opens a port at home**, and one thread can pair several Studios, even from different people.
+
+<PostFigure>
+  ![Lemon Pairing diagram: the Discord thread sends $pair; the Lemon plugin in Hermes asks the relay
+  for a single-use code and replies with the link; on the person's PC, the local approval page
+  unlocks the app, which connects to the relay over WebSocket with a signed token and starts the
+  Studio MCP, connected to Roblox Studio](./media/diagram-lemon-pairing.png)
+</PostFigure>
+
+The app runs on Windows and Linux. Besides taking the code, it shows which chats are connected and what Lemon can do in Studio:
+
+<PostFigure>
+  ![Three screens of the Lemon Pairing app: connecting a chat by pasting the pairing code, which is
+  blurred; the home screen with two connected chats; and the list of what Lemon can do, such as
+  taking screenshots, starting and stopping the test, moving the character and reading the
+  console](./media/lemon-pairing-app.png)
+</PostFigure>
+
+<PostRepo
+  repo="Petri-Hub/lemon-pairing"
+  description="The relay and the app that let Lemon play in someone else's Studio."
+/>
+
+The numbers show the effect. Of the **3,212 tool calls** recorded, **1,063 (33%) were in Studio**: 483 Luau runs, 246 times hitting Play or Stop, 192 screenshots, and the rest reading the console and the state of Studio.
+
+> Once Lemon could play, 33% of what it does became playing.
+
+In practice, it looks like this: in the middle of a Backrooms playtest, Lemon saw in its own capture a red box around a mark on the wall, fixed it and checked again from the same angle, without anyone having to tell it.
+
+<PostFigure>
+  ![Before and after in the same session: on the left, an opaque red box around a mark on the yellow
+  Backrooms wall; on the right, the same wall with just the mark](./media/playtest-before-after.png)
+</PostFigure>
+
+## roblox-with-swe: where every game starts
+
+Every new Lemon project starts from the same base repository, which explores how far software engineering practices can go in Roblox: versioned code, lint, automated tests, client and server separation, and Git Flow. The `staging` branch publishes to a playtest world, and `production` publishes the real game:
+
+<PostFigure>
+  ![Diagram of the roblox-with-swe flow: a friend asks for a change on Discord; Lemon works on the
+  thread's branch and opens a PR to staging; CI checks formatting, lint and the Rojo build and runs
+  the tests in Roblox; staging publishes the playtest world, the group plays and approves, and a PR
+  to production publishes the game](./media/diagram-roblox-with-swe.png)
+</PostFigure>
+
+Today it has **37 merged PRs**, about **11.8k lines of Luau** and **143 tests** in 24 files. For Lemon, that means **starting every game on solid ground**, instead of reinventing the structure in every thread.
+
+<PostRepo
+  repo="Petri-Hub/roblox-with-swe"
+  description="The base repository for every new game, with lint, tests, CI and Git Flow."
+/>
+
+## How Lemon works
+
+Lemon has **29 skills**, instruction packages it only loads when the task calls for them. Grouped by what they cover, they look like this:
+
+| Group                | Skills                                                                                                                            | What they cover                                                                      |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| Talking to the group | `onboarding`, `controls`, `feedback`, `session-id`                                                                                | Explaining what Lemon does and how to use it, and taking feedback from players       |
+| Idea and plan        | `create`, `design`, `planning`                                                                                                    | Starting a new game, discussing ideas and planning each change                       |
+| Code                 | `architecture`, `architecture-netcode`, `architecture-rojo`, `implement`, `install`, `document`                                   | Deciding where each part lives, writing the code and keeping the docs                |
+| Testing and delivery | `test`, `serve`, `studio`, `playtest`, `deliver`                                                                                  | Running the tests, bringing the game to Studio, playing and publishing once approved |
+| 3D models            | `modelling`, `modelling-blender`, `modelling-roblox`, `rendering`, `rendering-in-modal`                                           | Modeling in Blender, rendering previews and putting the model in the game            |
+| Textures and assets  | `texture`, `texture-search-in-polyhaven`, `texture-search-in-ambientcg`, `texture-answering`, `assets-search`, `assets-answering` | Finding free textures and Creator Store assets, and showing the group the options    |
+
+With textures and assets, it doesn't choose on its own: it searches, builds previews and lets the group decide. Here it found free wood and plaster textures, applied each one to a sphere and marked its favorites:
+
+<PostFigure>
+  ![Lemon's Discord message, in Portuguese, with five free textures, two wood ones from Poly Haven
+  and three plaster ones from ambientCG, each with a note on where to use it, next to previews of
+  each texture applied to a sphere, with the favorites marked](./media/discord-textures.png)
+</PostFigure>
+
+## Observability and controlled evolution
+
+An agent that has to evolve has to be observable. Lemon sends the _trace_ of every turn to **Langfuse**, on the free plan, through a Hermes plugin. Each conversation becomes a session, with duration, number of turns, cost and tokens:
+
+<PostFigure>
+  ![List of Lemon's sessions in Langfuse, with the duration, number of traces, cost and tokens of
+  each; the biggest has 56 traces, 55 million tokens and cost about
+  $0.56](./media/langfuse-sessions.png)
+</PostFigure>
+
+When something goes wrong, I open the whole session and use Claude or Codex to find the root cause.
+
+But I only know something went wrong if someone tells me, so feedback has as little friction as possible: anyone sends `$feedback` in any thread, and Lemon opens a GitHub issue with the session context. There are already **16 feedback issues**.
+
+<PostFigure>
+  ![Lemon replying on Discord, in Portuguese, that it filed a piece of feedback as a GitHub
+  issue](./media/discord-feedback-issue.png)
+</PostFigure>
+
+And a Lemon routine posts a summary of the feedback issues every day at 5 a.m., with what was opened and what was closed:
+
+<PostFigure>
+  ![Daily summary of the feedback issues posted by Lemon on Discord, in Portuguese: 2 open, 13
+  closed, and links to the open issues on GitHub](./media/discord-feedback-summary.png)
+</PostFigure>
+
+I turned off Hermes's memory and self-evolution. Lemon can propose changes to its own skills, but I'm the one who applies them to the production agent, a _human in the loop_ on purpose. Agents tend to fix the symptom instead of the cause, or to turn a rule for one specific case into a rule forever.
+
+> If I lose control of the instructions, I lose control of the agent's quality.
+
+### From feedback to fix
+
+A good part of that feedback came from me, using Lemon like anyone else in the group. Each issue arrives with the report, the session context and hypotheses about the cause. I read the trace in Langfuse, open a PR on Pepper and apply it to Lemon in production. Of the **16 feedback issues**, **13 are already closed**.
+
+The biggest of those PRs came from a single Backrooms session, the same one where the project in the video above was born. In Langfuse, it looks like this: 75 turns, 139 million tokens read and $1.36, in 3.8 hours of work spread over almost 17 hours.
+
+<PostFigure>
+  ![Backrooms session in Langfuse: 75 traces, $1.358 and 139 million tokens, almost all of them
+  input; below, the request to create the backrooms-test project, with the name blurred, and the
+  first tools Lemon called](./media/langfuse-backrooms-session.png)
+</PostFigure>
+
+Reading that whole session produced a list of avoidable friction that became two new skills, `studio` and `playtest`.
+
+## The numbers
+
+Since Langfuse was turned on, on December 7:
+
+| Metric                | Value                                |
+| --------------------- | ------------------------------------ |
+| Sessions              | 33                                   |
+| Agent turns           | 260                                  |
+| Model calls           | 3,046 (about 12 per turn)            |
+| Tool calls            | 3,212 (about 12 per turn)            |
+| Input / output tokens | 229 million / 1.9 million (120 to 1) |
+| Cost                  | $2.41                                |
+| Turn duration         | median of 23 s, p95 of 7.4 min       |
+
+The ratio of **120 tokens read for every one written** says a lot about an agent's work: it spends almost all its time _reading_ code, logs and screenshots, and little writing.
+
+## What still doesn't work
+
+- **The tunnel has a limit.** Cloudflare rate-limits the creation of temporary tunnels, and I've already hit a 429 error in the middle of a session. The feedback became an issue, and on the same day a PR added a second tunnel, through zrok, as a fallback.
+- **No Mac.** Nobody in the group has a Mac to test Lemon Pairing.
+- **It depends on my laptop.** If the homelab goes down, Lemon goes down.
+- **A mid-tier model is still mid-tier.** A lot of engineering makes up for a lot, but not everything.
+
+## What I'd do differently
+
+If I started a project like this today, I'd change two things.
+
+**Evals from day one.** Today I evaluate Lemon by reading traces and the group's feedback. It works, but it's manual and only shows up after something went wrong. Next time, I'd set up early a set of tasks with the expected result and run it on every instruction change, to know right away whether the agent got better or worse. I looked into it, and Hermes doesn't have a ready-made integration for this yet: the official Langfuse plugin only records traces. But Langfuse has datasets and experiments, so the way would be a script that runs the agent over a dataset and stores each result there.
+
+**An even cheaper model at the start.** Before thinking about the model, I'd focus on behavior: the instructions, the skills, the tools, everything that comes before it. While that base changes every week, each test on a better model is money spent on a version that's going to change. If the agent behaves well on a cheap model, it tends to do even better on a more capable one. The opposite doesn't hold.
+
+In short: start cheap, measure early and only then scale up.
+
+## Today it's Roblox, tomorrow who knows
+
+I picked Roblox for a practical reason: **distribution is free**. A game published there is already in the hands of millions of players, without paying for a store, servers or hosting.
+
+But Roblox is the engine for now, not the destination. Tomorrow it could be Godot, next week Unity or Unreal, and one day, who knows, a game released on Steam.
+
+<PostFigure>
+  ![Staircase diagram: today Roblox, with free distribution; then maybe Godot, Unity or Unreal, and
+  one day a game on Steam. Every step rests on the same base, which carries over to any engine:
+  feedback loop, skills, observability, software engineering and zero friction for whoever just
+  wants to make the game](./media/diagram-next-steps.png)
+</PostFigure>
+
+What changes from one engine to another are the bridges: rojo-share, Lemon Pairing, the base repository and the asset search. The rest comes along. Tuning an agent on a mid-tier model, closing the feedback loop, observing and evolving without losing control and, above all, taking the friction away from whoever just wants to create.
+
+**Every lesson learned now is one more step toward frictionless development of real games.** Maybe even a game that makes money. For now, it's for fun.
+
+## How you can do the same
+
+All the projects are open. If you want to build something similar, start with Pepper, where Lemon's whole profile lives, and grab the other pieces as the gaps show up:
+
+<PostRepo
+  repo="Petri-Hub/pepper"
+  description="The agent profiles on Hermes, including Lemon's, with skills and configuration."
+/>
+
+<PostRepo repo="Petri-Hub/roblox-with-swe" description="The base repository for every new game." />
+
+<PostRepo
+  repo="Petri-Hub/rojo-share"
+  description="Rojo reachable from anywhere, with one command."
+/>
+
+<PostRepo
+  repo="Petri-Hub/lemon-pairing"
+  description="The relay and the app that let the agent play in someone else's Studio."
+/>
+
+<PostRepo repo="Petri-Hub/roblox-assets-mcp" description="Creator Store asset search, over MCP." />
+
+## Quick glossary
+
+- **Harness:** the program around the model that gives it tools, instructions, memory and chat channels. Lemon's is Hermes.
+- **Frontier model:** the most capable, and most expensive, models of the moment. Lemon uses a mid-tier model, on purpose.
+- **Tool call:** when the agent does something outside the model, like running a command, reading a file or taking a screenshot.
+- **MCP (_Model Context Protocol_):** an open standard for exposing tools to agents. Roblox Studio and roblox-assets-mcp speak MCP.
+- **Skill:** an instruction package the agent loads only when the task calls for it, like the one for testing by playing or the one for delivering.
+- **Evals:** automated tests for agents: a set of tasks with the expected result, run on every change to measure whether the agent got better or worse.
+- **Feedback loop:** the cycle of acting, seeing the result and fixing. The shorter and more automatic it is, the better the agent works.
+- **Observability and _trace_:** recording what the agent did, step by step. A _trace_ is the record of one whole turn.
+- **_Human in the loop_:** a person reviews or approves what the agent proposes before it becomes a rule.
+
+## Conclusion: this is just the beginning
+
+Lemon started as a question in October, and today it's a whole system: five projects, 29 skills, a closed feedback loop and a group of friends making games without writing a line of code. The system is ready, and people are starting to create for real.
+
+Where this goes, honestly, I don't know. As the games come out, I'll come back with update posts: what worked, how people use it and what changed in Lemon. So keep an eye on the blog.
+
+And if you read this far, leave a comment below: what you liked, what you'd do differently, what I should have done.
+
+Cheers, and see you next time!

@@ -235,7 +235,7 @@ export const enUs: Strings = {
       harness: 'my AI meta-harness, for quality',
       skills: 'the skills I use with my AI agents',
       intro:
-        'No. I write them myself, by hand: about 90% is my own text, typed in a Notepad, and then I wrap it up with AI. It comes in to help with three things:',
+        'Partly. The ideas, stories and opinions are mine: I type some of it, dictate some of it by voice, and write the rest together with AI. Beyond that, it helps with three things:',
       visuals: {
         title: 'Visuals',
         text: 'Diagrams, images and whatever else makes it a better read and helps you learn.',

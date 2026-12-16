@@ -235,7 +235,7 @@ export const ptBr: Strings = {
       harness: 'meu meta-harness de IA, pra qualidade',
       skills: 'as skills que eu uso com meus agentes de IA',
       intro:
-        'Não. Quem escreve sou eu, na mão: uns 90% é texto meu, digitado num Notepad, e depois eu fecho com a IA. Ela entra pra ajudar em três coisas:',
+        'Em parte. As ideias, as histórias e as opiniões são minhas: uma parte eu digito, outra eu falo por voz, e o resto eu escrevo junto com a IA. Fora isso, ela ajuda em três coisas:',
       visuals: {
         title: 'Material visual',
         text: 'Diagramas, imagens e o que mais deixar a leitura melhor e te ajudar a aprender.',

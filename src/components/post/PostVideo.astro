@@ -1,0 +1,60 @@
+---
+type Props = {
+  src: string
+  label: string
+}
+
+const { src, label } = Astro.props
+
+const videos = import.meta.glob<string>('/src/contents/posts/*/*/media/*.mp4', {
+  import: 'default',
+  eager: true,
+})
+
+const url = videos[`/src/contents/posts/${src}`]
+
+if (!url) {
+  throw new Error(`PostVideo found no video at "src/contents/posts/${src}"`)
+}
+---
+
+<video
+  class="video"
+  src={url}
+  aria-label={label}
+  muted
+  loop
+  playsinline
+  preload="metadata"
+  data-post-video
+></video>
+
+<script>
+  const handlePageLoad = (): void => {
+    const isReducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    document.querySelectorAll<HTMLVideoElement>('[data-post-video]').forEach((video) => {
+      if (isReducedMotion) {
+        video.controls = true
+        return
+      }
+
+      video.play().catch(() => {
+        video.controls = true
+      })
+    })
+  }
+
+  document.addEventListener('astro:page-load', handlePageLoad)
+</script>
+
+<style>
+  .video {
+    display: block;
+    max-width: 100%;
+    max-height: var(--image-max-height, calc(100cqi * 9 / 16));
+    width: auto;
+    height: auto;
+    border-radius: 6px;
+  }
+</style>

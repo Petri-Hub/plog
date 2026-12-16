@@ -139,18 +139,18 @@ Rules:
 
 ## 5. Typography
 
-| Role               | Font                                      | Use                                                                                     |
-| ------------------ | ----------------------------------------- | --------------------------------------------------------------------------------------- |
-| Titles             | Cormorant Garamond, weight 600 (logo 700) | Logo, hero headline, section titles, post titles, card and list titles, quotes (italic) |
-| Text               | Google Sans                               | Body text at 1.125rem with generous line height, interface text                         |
-| Handwriting        | Excalifont                                | Notes, meta lines, labels, header tools, small links, desk papers, sticky notes         |
-| Code and printouts | The system monospace                      | Inline code, code blocks, terminal-style papers on the desk                             |
+| Role               | Font                                      | Use                                                                             |
+| ------------------ | ----------------------------------------- | ------------------------------------------------------------------------------- |
+| Titles             | Cormorant Garamond, weight 600 (logo 700) | Logo, hero headline, section titles, post titles, card and list titles, quotes  |
+| Text               | Google Sans                               | Body text at 1.125rem with generous line height, interface text                 |
+| Handwriting        | Excalifont                                | Notes, meta lines, labels, header tools, small links, desk papers, sticky notes |
+| Code and printouts | The system monospace                      | Inline code, code blocks, terminal-style papers on the desk                     |
 
 Approximate sizes, from largest to smallest: hero headline 2.3–3.5rem; post title 1.9–2.6rem; section title 1.9–2.35rem; post headings 1.95rem (second level) and 1.45rem (third level); list titles 1.4rem; card titles 1.38rem; handwritten notes about 1–1.05rem; meta lines about 0.92rem.
 
 Conventions:
 
-- **Crimson titles are things you can open or read.** Section titles stay in ink.
+- **Crimson titles are things you can open or read.** Section titles on the home page stay in ink. Headings inside a post are crimson, since they are what you read.
 - **Meta lines use a middle dot.** Date, reading time and tags are separated by a muted "·": "Aug 14, 2026 · 4 min read · #networks #homelab".
 - **Handwritten notes are lowercase, short and slightly tilted** (1–3°). Section head notes tilt less the longer they are, from 2° down to 1°.
 - **The logo** is "PLOG" in letter-spaced crimson serif with "petri's log" handwritten in brown underneath, tilted −2°, followed by a muted "·" and the About link.
@@ -205,19 +205,21 @@ Four notes in a row on the kraft band, each in a different color and tilt: a han
 
 ### Post content
 
-| Element        | Treatment                                                                                   |
-| -------------- | ------------------------------------------------------------------------------------------- |
-| Headings       | Ink serif; they appear in the contents paper.                                               |
-| Links          | Ink text with a blue underline that turns crimson and wavy on hover.                        |
-| Inline code    | Monospace on raised paper with a thin outline.                                              |
-| Bulleted lists | Handwritten blue dashes.                                                                    |
-| Numbered lists | Numbers in hand-drawn blue circles.                                                         |
-| Quotes         | Large italic serif with a blue line on the left and a handwritten source.                   |
-| Code blocks    | Raised paper with a dashed outline, a handwritten file label and a copy button.             |
-| Tables         | Handwritten column headers, dashed row lines, aligned numbers.                              |
-| Diagrams       | Hand-drawn sketches with a handwritten caption ("fig. 1 · …").                              |
-| Dividers       | A handwritten "* * *".                                                                      |
-| Footnotes      | Astro's standard footnotes at the end of the post, in small muted text after a dashed line. |
+| Element          | Treatment                                                                                                                                                                                  |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Headings         | Crimson serif, like the post title; they appear in the contents paper.                                                                                                                     |
+| Links            | Ink text with a blue underline that turns crimson and wavy on hover.                                                                                                                       |
+| Link lists       | Small handwritten blue links, one under the other, after a paragraph or figure, like the About page's.                                                                                     |
+| Repository cards | A low card across the column: raised paper, dashed border and the hatched shadow of the home cards, with the GitHub mark, the repository name, a description and a handwritten "GitHub ↗". |
+| Inline code      | Monospace on raised paper with a thin outline.                                                                                                                                             |
+| Bulleted lists   | Handwritten blue dashes.                                                                                                                                                                   |
+| Numbered lists   | Handwritten blue numbers joined by a dashed blue guide, like steps on a track.                                                                                                             |
+| Quotes           | Large upright serif, weight 600, between dashed guide lines, a crimson quote mark in the margin and a handwritten source.                                                                  |
+| Code blocks      | Raised paper with a dashed outline, a handwritten file label and a copy button.                                                                                                            |
+| Tables           | Handwritten column headers, dashed row lines, aligned numbers.                                                                                                                             |
+| Diagrams         | Hand-drawn sketches with a handwritten caption ("fig. 1 · …").                                                                                                                             |
+| Dividers         | A handwritten "* * *".                                                                                                                                                                     |
+| Footnotes        | Astro's standard footnotes at the end of the post, in small muted text after a dashed line.                                                                                                |
 
 ### Contents paper and TL;DR note (post only)
 

@@ -1,5 +1,5 @@
 ---
-import AboutLinks from './AboutLinks.astro'
+import HandLinks from '@/components/shared/HandLinks.astro'
 import Column from '@/components/shared/Column.astro'
 import type { Strings } from '@/types/i18n.types'
 
@@ -50,18 +50,18 @@ const aiLinks = [
     <h2>{who.title}</h2>
     <p>{who.experience}</p>
     <p>{who.work}</p>
-    <AboutLinks links={whoLinks} />
+    <HandLinks links={whoLinks} />
 
     <h2>{likes.title}</h2>
     <p>
       {likes.beforeEmphasis} <em>{likes.emphasis}</em>. {likes.childhood}
     </p>
     <p>{likes.software}</p>
-    <AboutLinks links={likesLinks} />
+    <HandLinks links={likesLinks} />
 
     <h2>{topics.title}</h2>
     <p>{topics.text}</p>
-    {highlightsUrl && <AboutLinks links={[{ label: topics.link, url: highlightsUrl }]} />}
+    {highlightsUrl && <HandLinks links={[{ label: topics.link, url: highlightsUrl }]} />}
 
     <h2>{things.title}</h2>
     <ul>
@@ -81,7 +81,7 @@ const aiLinks = [
         </li>
       ))}
     </ul>
-    <AboutLinks links={aiLinks} />
+    <HandLinks links={aiLinks} />
 
     <h2>{thanks.title}</h2>
     <p>{thanks.text}</p>

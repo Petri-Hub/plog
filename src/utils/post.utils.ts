@@ -77,6 +77,18 @@ export const toReadingMinutes = ({ id, body }: Post): number => {
   return Math.max(1, Math.ceil(words / 200))
 }
 
+const toPlainMarkdown = (body: string): string => {
+  return body
+    .replaceAll(/<\/?(PostFigure|PostLinks)>/g, '')
+    .replaceAll(
+      /<PostRepo\s+repo="([^"]+)"\s+description="([^"]+)"\s*\/>/g,
+      '[$1](https://github.com/$1): $2',
+    )
+    .replaceAll(/<PostVideo[^>]*label="([^"]*)"[^>]*\/>/g, '_$1_')
+    .replaceAll(/\n{3,}/g, '\n\n')
+    .trim()
+}
+
 export const toPostMarkdown = (post: Post, site: URL): string => {
   const { id, data, body } = post
 
@@ -103,7 +115,11 @@ export const toPostMarkdown = (post: Post, site: URL): string => {
     metadata.push(`- Tags: ${data.tags.join(', ')}`)
   }
 
-  return [`# ${data.title}`, `> ${data.description}`, metadata.join('\n'), body.trim(), ''].join(
-    '\n\n',
-  )
+  return [
+    `# ${data.title}`,
+    `> ${data.description}`,
+    metadata.join('\n'),
+    toPlainMarkdown(body),
+    '',
+  ].join('\n\n')
 }

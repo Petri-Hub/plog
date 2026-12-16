@@ -1,5 +1,6 @@
 ---
 import PostLayout from '@/layouts/PostLayout.astro'
+import PostContent from '@/components/post/PostContent.astro'
 import {
   getAdjacentPosts,
   getPostContent,
@@ -30,5 +31,5 @@ const searchPosts = await getRecentPosts('en-us')
 ---
 
 <PostLayout post={post} headings={headings} adjacent={adjacent} searchPosts={searchPosts}>
-  <Content />
+  <PostContent body={Content} />
 </PostLayout>

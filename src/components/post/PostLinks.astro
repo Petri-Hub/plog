@@ -1,0 +1,19 @@
+---
+import HandLinks from '@/components/shared/HandLinks.astro'
+
+const toLinks = (html: string): { label: string; url: string; destination: string }[] => {
+  return [...html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].map(
+    ([, url, label]) => {
+      return { label: label.replaceAll(/\s+/g, ' '), url, destination: url }
+    },
+  )
+}
+
+const links = toLinks(await Astro.slots.render('default'))
+
+if (links.length === 0) {
+  throw new Error('PostLinks found no Markdown links in its content')
+}
+---
+
+<HandLinks links={links} />
